@@ -1357,7 +1357,10 @@ const CHI_PROMPTS={"New pass": {"title": "Corncobs", "text": "Sketch the Marina 
 function chi1(st){if(!st.budget||st.budget.chi==='c1'||!Array.isArray(st.tiles))return 0;
   st.tiles.forEach(t=>{if(t&&t.type==='create'&&CHI_PROMPTS[t.title]){const r=CHI_PROMPTS[t.title];t.title=r.title;t.text=r.text}});
   st.budget.chi='c1';return 1}
-function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);n+=bk2(st);n+=chi1(st);
+// 12 tape measures on hand: up to 6 per game day, so the everyone-wins gift never runs dry
+function tp2(st){if(!st.budget||st.budget.tp2==='t2'||!Array.isArray(st.catalog))return 0;
+  st.catalog.forEach(c=>{if(c.id==='tape'){c.stock=12;c.perDay=6}});st.budget.tp2='t2';return 1}
+function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);n+=bk2(st);n+=chi1(st);n+=tp2(st);
   (st.tiles||[]).forEach((t,i)=>{if(t&&(t.type==='hold'||t.type==='swap')){st.tiles[i]={type:'raffle',title:'Upgrade',text:''};n++}});
   (st.players||[]).forEach(p=>{if(p.hold){p.hold=false;n++}});
   if(st.budget&&Array.isArray(st.budget.lines)&&!st.budget.sketchSeason){st.budget.sketchSeason=true;
