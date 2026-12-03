@@ -772,14 +772,14 @@ const T=(type,title,text)=>({type,title,text});
 const POOLS={
   create:[
     T('create','Chicago fave','Sketch your favorite building in Chicago. You have 24 hours. Pin it to the studio wall.'),
-    T('create','New pass','Redesign the boarding pass on one sheet. 15 minutes. The studio votes next Thursday.'),
+    T('create','Corncobs','Sketch the Marina City towers, the two corncobs on the river. 10 minutes.'),
     T('create','Off hand','Draw a building with your non-dominant hand. Show it with pride.'),
     T('create','Gate seat','Design a gate seat in five lines or fewer.'),
-    T('create','Commute','Photograph one great detail on your commute. Share it next Thursday.'),
-    T('create','Paper plane','Fold a paper airplane. Longest flight across the studio wins a bonus roll.'),
+    T('create','The L','Draw an L train rounding a corner of the Loop, tracks and all. 10 minutes.'),
+    T('create','The Bean','Sketch Cloud Gate and what you see reflected in it. 10 minutes.'),
     T('create','From memory','Sketch an airport you have flown through, from memory only.'),
     T('create','Studio code','Give our studio a three-letter airport code and design its logo.'),
-    T('create','Save or raze','Name one Chicago building you would save and one you would tear down. 30 seconds each.'),
+    T('create','Save it','Sketch the one Chicago building you would protect forever, and write one line on why.'),
     T('create','Desk view','Draw the view from your desk. 10 minutes.'),
     T('create','Sign redo','Redesign one airport wayfinding sign you think is confusing.'),
     T('create','Tail art','Design a tail livery for a Studio 2 airline.'),
@@ -794,11 +794,11 @@ const POOLS={
     T('create','Box plane','Draw an airplane made only of rectangles.'),
     T('create','The chair','Sketch the chair you are sitting in. Five minutes.'),
     T('create','Window seat','Sketch the view out an airplane window from memory: wing, clouds, the city below. 10 minutes.'),
-    T('create','Show & tell','Bring in something that inspired you (a book, photo, model, film or object) and show it off to the studio next Thursday.'),
+    T('create','Fire survivor','Sketch the old Water Tower on Michigan Avenue, one of the few buildings that survived the Great Chicago Fire. 10 minutes.'),
     T('create','Concourse','Draw a one-point perspective down a concourse. Five minutes.'),
     T('create','Spotted','Keep an eye out for something aviation this week: a plane overhead, a tail, a hangar, a tower. Sketch it and pin it up next Thursday.'),
     T('create','Thumbnails','Six thumbnail sketches of a terminal roof in six minutes. The studio picks the best one.'),
-    T('create','Avgeek find','Find one piece of aviation inspiration this week (a photo, article, video or airport detail) and share it with the studio next Thursday.'),
+    T('create','Big two','Sketch the Willis Tower or the John Hancock Center, the two buildings in the year-end raffle. 10 minutes.'),
   ],
   social:[
     T('social','Coffee run','Grab a coffee with someone outside your discipline. Ask what they are drawing this week.'),
@@ -1211,7 +1211,7 @@ function placeTape(){if(S.budget&&S.budget.draw==='r1')return false;if(!S.catalo
   if(best<0)return false;S.tiles[best]={type:'prize',title:'Tape measure',text:'',prize:'tape'};return true}
 // Nov 2026 board update: three more mini tape measures and six new sketch and show-and-tell squares, all on old trivia squares
 const SHOW_TELL=['Show & tell','Avgeek find'];
-const BOARD_V2={tape:[17,42,95],tasks:{13:'Window seat',27:'Show & tell',39:'Concourse',55:'Spotted',73:'Thumbnails',89:'Avgeek find'}};
+const BOARD_V2={tape:[17,42,95],tasks:{13:'Window seat',27:'Fire survivor',39:'Concourse',55:'Spotted',73:'Thumbnails',89:'Big two'}};
 function boardV2(){if(!S.budget||S.budget.boardV>=2)return false;S.budget.boardV=2;let n=0;
   BOARD_V2.tape.forEach(i=>{if(S.tiles[i]&&S.tiles[i].type==='customs'){S.tiles[i]={type:'prize',title:'Tape measure',text:'',prize:'tape'};n++}});
   Object.entries(BOARD_V2.tasks).forEach(([i,title])=>{i=+i;const q=POOLS.create.find(t=>t.title===title);if(q&&S.tiles[i]&&S.tiles[i].type==='customs'){S.tiles[i]={...q};n++}});
@@ -1352,7 +1352,12 @@ function var1(st){if(!st.budget||st.budget.vr==='v1'||!Array.isArray(st.perks))r
 function bk2(st){if(!st.budget||st.budget.bk2==='b2'||!Array.isArray(st.catalog))return 0;
   st.catalog.forEach(c=>{if(c.id==='book101'||c.id==='bookud'){c.name='Design book';c.short='Design book';c.est=27}});
   st.budget.bk2='b2';return 1}
-function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);n+=bk2(st);
+// sketch squares are all sketching, with more Chicago buildings (no boarding pass redesign, no paper plane)
+const CHI_PROMPTS={"New pass": {"title": "Corncobs", "text": "Sketch the Marina City towers, the two corncobs on the river. 10 minutes."}, "Commute": {"title": "The L", "text": "Draw an L train rounding a corner of the Loop, tracks and all. 10 minutes."}, "Paper plane": {"title": "The Bean", "text": "Sketch Cloud Gate and what you see reflected in it. 10 minutes."}, "Show & tell": {"title": "Fire survivor", "text": "Sketch the old Water Tower on Michigan Avenue, one of the few buildings that survived the Great Chicago Fire. 10 minutes."}, "Save or raze": {"title": "Save it", "text": "Sketch the one Chicago building you would protect forever, and write one line on why."}, "Avgeek find": {"title": "Big two", "text": "Sketch the Willis Tower or the John Hancock Center, the two buildings in the year-end raffle. 10 minutes."}};
+function chi1(st){if(!st.budget||st.budget.chi==='c1'||!Array.isArray(st.tiles))return 0;
+  st.tiles.forEach(t=>{if(t&&t.type==='create'&&CHI_PROMPTS[t.title]){const r=CHI_PROMPTS[t.title];t.title=r.title;t.text=r.text}});
+  st.budget.chi='c1';return 1}
+function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);n+=bk2(st);n+=chi1(st);
   (st.tiles||[]).forEach((t,i)=>{if(t&&(t.type==='hold'||t.type==='swap')){st.tiles[i]={type:'raffle',title:'Upgrade',text:''};n++}});
   (st.players||[]).forEach(p=>{if(p.hold){p.hold=false;n++}});
   if(st.budget&&Array.isArray(st.budget.lines)&&!st.budget.sketchSeason){st.budget.sketchSeason=true;
