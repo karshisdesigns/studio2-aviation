@@ -1224,7 +1224,7 @@ const P800={
     {id:'bookud',name:'Chicago architecture book',short:'Arch book',icon:'book',est:20,tier:'prize',stock:3},
     {id:'pens',name:'Moleskine Art sketchbook, color cover',short:'Nice sketchbook',icon:'book',est:26,tier:'special',stock:2,perDay:1},
     {id:'coffee25',name:'$20 coffee card',short:'$20 coffee',icon:'card',est:20,tier:'special',stock:1}],
-  perks:[{id:'sketchbook',name:'Sketchbook (5.5 x 8 in)',icon:'book',est:5,stock:24},{id:'coffee',name:'$20 coffee card',icon:'card',est:20,stock:10,perDay:5}],
+  perks:[{id:'sketchbook',name:'Sketchbook (pick a size and color)',icon:'book',est:5,stock:24},{id:'coffee',name:'$20 coffee card',icon:'card',est:20,stock:10,perDay:5}],
   mega:{name:'LEGO Architecture New York City (21066)',est:140},
   quarters:{1:['Announced in 2027',0],2:['Announced in 2027',0],3:['Announced in 2027',0],4:['Announced in 2027',0]},
   lines:[{cat:'grand',name:'Studio Champion (holds a Control Tower after the last game of 2026): the title, and bragging rights',amount:0,per:'once'},
@@ -1343,7 +1343,12 @@ function hk1(st){if(!st.budget||st.budget.hk==='h1'||!st.mega||!Array.isArray(st
   const ink=st.mega.sets.find(x=>/inKind/i.test(x.name))||{name:'$100 inKind dinner card',est:75},cof=st.mega.sets.find(x=>/\$10 coffee/i.test(x.name))||{name:'Two $10 coffee cards for the coffee shop downstairs',est:0};
   st.mega.sets=[{name:'Willis Tower building set (1,235 pieces)',est:57,url:'https://www.amazon.com/dp/B0DR5LLW6N'},{name:'John Hancock Center building set (1,284 pieces)',est:50,url:'https://www.amazon.com/s?k=CSNRHG+John+Hancock+Center+building+blocks'},ink,cof];
   st.mega.est=st.mega.sets.reduce((a,x)=>a+(+x.est||0),0);st.mega.name=st.mega.sets.length+' grand prizes';st.budget.hk='h1';return 1}
-function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);
+// sketchbooks come in a mix of sizes and colors, so winners pick one
+function var1(st){if(!st.budget||st.budget.vr==='v1'||!Array.isArray(st.perks))return 0;const old=new Set();
+  st.perks.forEach(x=>{if(x.id==='sketchbook'){old.add(x.name);x.name='Sketchbook (pick a size and color)'}});
+  (st.players||[]).forEach(p=>{(p.cards||[]).forEach(x=>{if(old.has(x.c))x.c='Sketchbook (pick a size and color)'});(p.perks||[]).forEach(x=>{if(old.has(x.c))x.c='Sketchbook (pick a size and color)'})});
+  st.budget.vr='v1';return 1}
+function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);
   (st.tiles||[]).forEach((t,i)=>{if(t&&(t.type==='hold'||t.type==='swap')){st.tiles[i]={type:'raffle',title:'Upgrade',text:''};n++}});
   (st.players||[]).forEach(p=>{if(p.hold){p.hold=false;n++}});
   if(st.budget&&Array.isArray(st.budget.lines)&&!st.budget.sketchSeason){st.budget.sketchSeason=true;
