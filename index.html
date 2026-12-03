@@ -1334,7 +1334,11 @@ function org1(st){if(!st.budget||st.budget.org==='o1'||!st.mega||!Array.isArray(
 function nd2(st){if(!st.budget||st.budget.nd2==='n2'||!st.mega)return 0;
   st.mega.next={name:'LEGO Architecture Notre-Dame de Paris (21061)',when:'Summer 2027 drawing',img:'IMG:lego21061',fit:'contain',url:'https://www.lego.com/en-us/product/notre-dame-de-paris-21061',pick:'LEGO Architecture Notre-Dame de Paris, 21061'};
   st.budget.nd2='n2';return 1}
-function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);
+// raffle 3rd prize: two $10 cards for the coffee shop downstairs
+function tw1(st){if(!st.budget||st.budget.tw==='t1'||!st.mega||!Array.isArray(st.mega.sets)||st.mega.sets.length<3)return 0;
+  st.mega.sets[2]={name:'Two $10 coffee cards for the coffee shop downstairs',est:0};
+  st.mega.est=st.mega.sets.reduce((a,x)=>a+(+x.est||0),0);st.budget.tw='t1';return 1}
+function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);
   (st.tiles||[]).forEach((t,i)=>{if(t&&(t.type==='hold'||t.type==='swap')){st.tiles[i]={type:'raffle',title:'Upgrade',text:''};n++}});
   (st.players||[]).forEach(p=>{if(p.hold){p.hold=false;n++}});
   if(st.budget&&Array.isArray(st.budget.lines)&&!st.budget.sketchSeason){st.budget.sketchSeason=true;
@@ -2625,7 +2629,7 @@ function tourBeats(){const tape=S.tiles.findIndex((t,i)=>i>0&&t.prize==='tape'),
   {chip:['Coffee chat',C.blue],shot:{tile:so},ring:'social',text:`Blue squares are Coffee chats. Grab a coffee with someone you don't usually sit with, and the card covers two. This is how a studio becomes a team.`},
   {chip:['Trivia',C.green],shot:{tile:cu},ring:'customs',text:`Green squares are Trivia: airports, architects and Chicago. Answer out loud. The studio is your judge.`},
   {chip:['Prizes',C.sun],shot:{tile:pr},ring:'prize',text:`Gold squares hold prizes, from a mini tape measure to an architecture book. The three Terminals pay out the big ones.`},
-  {chip:['Upgrade tickets',C.purple],shot:{tile:rf},ring:'raffle',text:`Finish a Sketch square or land on a rainbow square to win a raffle ticket, one per game day. Tickets go into the Final Boarding Call, where three grand prizes are drawn at the end of the year: the Willis Tower set, a $100 dinner card and a $20 coffee card.`},
+  {chip:['Upgrade tickets',C.purple],shot:{tile:rf},ring:'raffle',text:`Finish a Sketch square or land on a rainbow square to win a raffle ticket, one per game day. Tickets go into the Final Boarding Call, where three grand prizes are drawn at the end of the year: the Willis Tower set, a $100 dinner card and two $10 coffee cards.`},
   {chip:['Control Tower',C.purple],shot:{tile:tw,dist:6.5},ring:'tower',text:`The taxiway loops and crosses itself, over bridges and around the tower. Land on a Control Tower and you're Studio Champion, until someone takes it from you.`},
   {chip:['Tailwinds',C.orange],shot:{tile:tl},ring:['tailwind','bonus'],text:`Some squares push you ahead with a tailwind or let you roll again.`},
   {chip:['Check-In',C.ink],shot:{tile:0,dist:5},ring:'start',text:`Pass Check-In and you just keep going. There's no last square, only the next Thursday.`},
