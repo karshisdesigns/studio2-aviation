@@ -1559,6 +1559,7 @@ function makePiece(){
   add(FG.torso,0,.29,0,1.26);add(FG.sh,0,.39,0,1.26,0,.55);
   add(FG.arm,-.108,.3,0,1.4,-.22);add(FG.arm,.108,.3,0,1.4,.22);
   add(FG.head,0,.52,0,1.28);
+  if(XMAS){const hat=hatModel();hat.position.set(.008,.575,0);fig.add(hat)}
   const label=new THREE.Sprite(new THREE.SpriteMaterial({depthTest:false,transparent:true}));label.renderOrder=10;
   g.add(label);g.rotation.y=.5;W3.scene.add(g);return{g,fig,mat,label,key:'',gkey:'',acc:null,cur:null,target:{x:0,z:0},hop:null}}
 function gearModel(kind,col){const g=new THREE.Group(),acc=[C.sun,C.lime,C.orange,C.wash,C.sky].includes(col)?C.purple:C.sun;
@@ -1656,6 +1657,36 @@ function ticketModel(){const g=new THREE.Group();g.add(box(.38,.21,.03,C.pink));
   g.add(at(ball(.035,C.sun,.01),-.05,0,.025));return g}
 function miniDie(){const geo=new THREE.BoxGeometry(.22,.22,.22),mats=[3,4,2,5,1,6].map(n=>new THREE.MeshToonMaterial({map:pipTex(n)}));
   const g=new THREE.Group(),m=new THREE.Mesh(geo,mats);m.castShadow=true;g.add(m);const o=new THREE.Mesh(geo,OUTM());o.scale.setScalar(1.2);g.add(o);return g}
+// holiday decor: Santa hats on every pawn and Christmas trees around the board, Nov 20 to Jan 6 (?xmas=1 / ?xmas=0 to force)
+const XMAS=(()=>{try{const q=location.search+location.hash;if(/xmas=0/.test(q))return false;if(/xmas=1/.test(q))return true}catch(e){}
+  const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11||(m===0&&n<=6)||(m===10&&n>=20)})();
+function treeModel(k){const g=new THREE.Group(),G1='#077A33',G2='#045424';
+  g.add(at(cyl(.3,.33,.035,C.paper,24),0,.018,0));
+  g.add(at(cyl(.045,.055,.16,'#7A4A2A',10),0,.1,0));
+  const tiers=[[.3,.32,.27,G2],[.235,.28,.45,G1],[.165,.23,.62,G2]];
+  const orn=[C.red,C.sky,C.pink,C.orange,C.purple,C.paper];
+  tiers.forEach(([r,h,y,col],ti)=>{g.add(at(cyl(0,r,h,col,18),0,y,0));
+    const n=ti===2?3:5;for(let j=0;j<n;j++){const a=(j/n)*Math.PI*2+ti*.7+k,rr=r*.72,oy=y-h*.2;
+      g.add(at(ball(.032,orn[(j+ti+k)%orn.length],.009),Math.sin(a)*rr,oy,Math.cos(a)*rr))}});
+  const st=part(new THREE.OctahedronGeometry(.055,0),C.sun,1.3);st.position.y=.775;st.scale.set(1,1.25,.55);g.add(st);
+  return g}
+function hatModel(){const g=new THREE.Group();
+  const cone=at(cyl(0,.074,.15,'#D0182A',16,.012),0,.07,0);g.add(cone);
+  g.add(at(part(new THREE.TorusGeometry(.072,.022,8,20),C.paper,1.18),0,0,0).rotateX(Math.PI/2));
+  g.add(at(ball(.026,C.paper,.008),0,.15,0));
+  g.rotation.z=-.32;g.rotation.x=-.12;return g}
+function xmasTrees(root){
+  const ex=[...(G.marks||[]).map(m=>({x:m.x,y:m.y,r:m.r})),...titleBox()],cand=freeGrid(ex,20).filter(q=>q.c>=34),spots=[];
+  // small trees in the roomiest open spots on the board
+  for(let it=0;it<10;it++){let best=null;for(const q of cand){let d=1e9;for(const p of spots)d=Math.min(d,Math.hypot(p.x-q.x,p.y-q.y));const sc=Math.min(d,600)+q.c*2;if(d>=190&&(!best||sc>best.sc))best={...q,sc}}
+    if(!best)break;spots.push(best)}
+  let k=0;spots.forEach(q=>{const t=treeModel(k++),x=wx(q.x),z=wz(q.y),s=Math.max(.75,Math.min(1.25,q.c/42));t.scale.setScalar(s);t.position.set(x,hAt(x,z),z);t.rotation.y=k;root.add(t)});
+  // a little forest at each end of the board and beside the runway
+  const hw=BW*SC/2,hd=BH*SC/2;
+  [[-1],[1]].forEach(([sd])=>{
+    [[.75,-hd*.62,1.5],[1.35,-hd*.15,1.9],[.8,hd*.3,1.55],[1.5,hd*.72,1.3],[2.05,-hd*.45,1.2],[2.1,hd*.25,1.05]].forEach(([dx,z,s])=>{
+      const t=treeModel(k++);t.scale.setScalar(s);t.position.set(sd*(hw+dx),0,z);t.rotation.y=k;root.add(t)})});
+  W3.xmasTrees=spots.length}
 function buildProps(){
   if(!W3.ok)return;if(W3.props)W3.scene.remove(W3.props);W3.anim=W3.anim||[];W3.anim.length=0;W3.floats=[];
   const root=new THREE.Group();W3.props=root;W3.scene.add(root);
@@ -1667,6 +1698,7 @@ function buildProps(){
   const th=G.holes.find(h=>h.tower);if(th){const rr=(th.r-ROAD/2-9)*SC,g=new THREE.Group();g.position.set(wx(th.x),0,wz(th.y));
     g.add(at(cyl(rr*.46,rr*.5,.08,C.paper,40),0,.04,0));g.add(at(cyl(rr*.36,rr*.36,.1,C.purple,40),0,.05,0));
     const tw=towerModel();tw.scale.setScalar(Math.min(2.1,Math.max(1.4,rr*1.7)));tw.position.y=.09;g.add(tw);root.add(g);W3.bigTower=g}
+  if(XMAS)xmasTrees(root);
   // floating items over the squares worth landing on
   const gifts=[[C.sun,C.red],[C.sky,C.sun],[C.lime,C.purple],[C.orange,C.paper],[C.pink,C.blue],[C.red,C.sun],[C.purple,C.lime]];let gk=0;
   S.tiles.forEach((t,i)=>{let mdl=null;
