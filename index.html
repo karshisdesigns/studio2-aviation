@@ -7,6 +7,7 @@
 <meta name="description" content="Studio 2 Aviation, the SCB Studio 2 Thursday happy hour board game.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <title>Studio 2 Aviation</title>
+<meta name="claude:search" content="Studio 2 Aviation is a bright, cartoon-style office board game shown on a TV, played by rolling from phones. Each player picks a name, taps Boarding call, rolls and stops a die, then reads the square they land on. Includes a swipeable picture guide to how to play, prizes and a year-end raffle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800;900&family=Rammetto+One&display=swap">
@@ -467,6 +468,42 @@ body.phone-mode .hud-top,body.phone-mode .dock{visibility:hidden}
 .ph-prizes b{display:block;font-size:16px}.ph-prizes span{font-size:12px;font-weight:800;opacity:.7}.ph-prizes p{margin:6px 0 0;font-weight:700;font-size:14px}
 .ph-got{margin-top:8px;font:inherit;font-size:12px;font-weight:900;padding:6px 10px;border:2.5px solid var(--ink);border-radius:999px;background:var(--wash)}
 .ph-link{display:block;margin:18px auto 0;font:inherit;font-weight:900;background:none;border:0;text-decoration:underline}
+/* Phone How to play: a swipeable deck of six picture cards, opened on first visit and from the ? button */
+.ph-help{font:inherit;font-weight:900;font-size:13px;min-height:36px;padding:4px 12px 4px 5px;border:3px solid var(--ink);border-radius:999px;background:var(--sun);box-shadow:2px 2px 0 var(--ink);display:inline-flex;align-items:center;gap:6px;flex:none}
+.ph-help b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;line-height:1}
+.ph-top{flex-wrap:wrap;row-gap:6px}#ph-status{font-size:11px}
+.ph-new{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 14px;font:inherit;text-align:left;background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:10px 12px;box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.ph-new svg{width:64px;height:44px;flex:none}.ph-new b{display:block;font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1}.ph-new span{font-weight:700;font-size:14px;opacity:.75}
+.phh{position:fixed;inset:0;z-index:80;background:var(--sun);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.phh-top{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+.phh-top h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0;flex:1}
+.phh-n{font-weight:900;font-size:14px}
+.phh-x{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);font:inherit;font-weight:900;font-size:20px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.phh-deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.phh-deck::-webkit-scrollbar{display:none}
+.phh-card{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:6px 16px 8px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;overflow-y:auto}
+.phh-in{width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px}
+.phh-art{background:var(--paper);border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:10px;position:relative}
+.phh-art svg{display:block;width:100%;height:auto;max-height:34vh}
+.phh-step{position:absolute;left:-6px;top:-10px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:18px;-webkit-text-stroke:1px var(--ink)}
+.phh-card h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,8vw,34px);line-height:1.05;margin:6px 0 0;text-wrap:balance}
+.phh-card p{font-size:18px;font-weight:700;line-height:1.4;margin:0}
+.phh-leg{list-style:none;margin:0;padding:10px 12px;display:grid;gap:9px}
+.phh-leg li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:600;line-height:1.3}
+.phh-leg li b{display:block;font-size:16px;font-weight:900}
+.phh-sq{width:46px;height:46px;border-radius:12px;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}.phh-sq svg{width:26px;height:26px}
+.phh-foot{display:flex;align-items:center;gap:10px;padding:8px 16px 14px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+.phh-dots{display:flex;gap:7px;flex:1;justify-content:center}.phh-dots i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper)}.phh-dots i.on{background:var(--ink);width:26px;border-radius:999px}
+.phh-b{font:inherit;font-weight:900;font-size:17px;min-height:52px;min-width:96px;padding:8px 18px;border:4px solid var(--ink);border-radius:999px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.phh-b.go{background:var(--red);color:#fff}.phh-b:disabled{visibility:hidden}
+.phh-b:focus-visible,.phh-x:focus-visible,.ph-help:focus-visible,.ph-new:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.phh-die{transform-origin:150px 90px;animation:phhroll 2.4s ease-in-out infinite}@keyframes phhroll{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.phh-die{animation:none}.phh-deck{scroll-behavior:auto}}
+@media (max-height:640px){.phh-art svg{max-height:26vh}.phh-card p{font-size:16px}.phh-leg li{font-size:14px}}
+/* where you are in a turn: four steps above the big button */
+.ph-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px;padding:0;list-style:none;counter-reset:st}
+.ph-steps li{counter-increment:st;font-size:12px;font-weight:900;text-align:center;padding:6px 2px;border:2.5px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.55);opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-steps li::before{content:counter(st) ". "}.ph-steps li.done{opacity:.85;background:var(--paper)}.ph-steps li.done::before{content:"\2713  "}
+.ph-steps li.now{opacity:1;background:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--red)}
 .ph-codebox{display:flex;gap:6px;margin-top:8px}.ph-code{width:110px;font:inherit;font-size:16px;padding:6px 10px;border:2.5px solid var(--ink);border-radius:10px}.ph-ok{font-size:13px;color:var(--green)}
 .ph-dot.has-face,.co-dot.has-face{padding:0;overflow:hidden;background:#fff}
 .ph-dot.has-face img,.co-dot.has-face img{width:100%;height:100%;object-fit:cover;display:block}
@@ -594,7 +631,7 @@ body.phone-mode .hud-top,body.phone-mode .dock{visibility:hidden}
   <div id="qr-code"></div>
   <div class="qr-steps"><div><b>1</b>Scan the code</div><div><b>2</b>Pick your name</div><div><b>3</b>Tap Roll, then stop the die</div></div>
   <p class="qr-count">0 phones connected</p><p class="qr-note">No app or sign-in needed: scan, pick your name and roll. Prizes you win are saved to your name and show up on your phone with how to collect them.</p></div></div>
-<div class="phone" id="phone" hidden><div class="ph-top"><div class="ph-logo"><span style="color:#E8262E">S</span><span style="color:#FF8A1E">T</span><span style="color:#FFD21F">U</span><span style="color:#14A04A">D</span><span style="color:#3CC4F0">I</span><span style="color:#1E5AD6">O</span> <span style="color:#FF5FA8">2</span></div><button class="ph-board" data-ph="board" type="button">See the board</button><div id="ph-status"></div></div><div id="ph-body"></div></div>
+<div class="phone" id="phone" hidden><div class="ph-top"><div class="ph-logo"><span style="color:#E8262E">S</span><span style="color:#FF8A1E">T</span><span style="color:#FFD21F">U</span><span style="color:#14A04A">D</span><span style="color:#3CC4F0">I</span><span style="color:#1E5AD6">O</span> <span style="color:#FF5FA8">2</span></div><button class="ph-help" data-ph="how" type="button"><b aria-hidden="true">?</b>How to play</button><button class="ph-board" data-ph="board" type="button">See the board</button><div id="ph-status"></div></div><div id="ph-body"></div><div id="ph-how" class="phh" hidden role="dialog" aria-modal="true" aria-labelledby="phh-title"></div></div>
 <div class="bigdie" id="bigdie" hidden aria-hidden="true"><div class="bd-rays"></div><div class="bd-wrap" id="bd-wrap"><div class="cube" id="cube"></div></div><div class="bd-num" id="bd-num"></div><div class="bd-hint" id="bd-hint">Tap the die to stop it!</div></div>
 <div class="steps" id="steps" aria-hidden="true"></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
@@ -935,6 +972,9 @@ const SKETCH_LINE='Best Sketch of the Year (studio vote on every sketch at year 
 const QUARTERS=[{q:1,name:'Winter De-icing Draw',prize:'$50 restaurant gift card',est:50},{q:2,name:'Spring Takeoff Draw',prize:'Architecture walking tour for two',est:60},{q:3,name:'Summer Layover Draw',prize:'$75 rooftop dinner gift card',est:75},{q:4,name:'Holiday Hangar Draw',prize:'$50 gift card',est:50}];
 const curQ=()=>{const d=new Date();return{q:Math.floor(d.getMonth()/3)+1,key:`${d.getFullYear()}-Q${Math.floor(d.getMonth()/3)+1}`}};
 const qOf=n=>S.quarters.find(x=>x.q===n)||S.quarters[0];
+// 2026: the year-end raffle is the only drawing. Quarterly draws keep their slots for 2027; set QDRAWS true to bring them back
+const QDRAWS=false;
+const qLive=()=>{if(!QDRAWS)return null;const q=qOf(curQ().q);return q&&+q.est>0?q:null};
 function defaultBudget(){const L=(cat,name,amount,per,note='')=>({id:uid(),cat,name,amount,per,note});
   return{v:2,weeks:48,attendance:70,contingency:10,lines:[
     L('grand','Studio Champion of the Year (Control Tower holder at year end): dinner for two',150,'year'),
@@ -1103,7 +1143,7 @@ function resolveLanding(p,n,effects){
     p.pos=t.to;const msg=`${t.type==='tailwind'?'Jumped ahead':'Went back'} to square ${t.to}.`;effects.push(msg);summary+=' '+msg;}
   else if(t.type==='tower'){S.champion={id:p.id,name:p.name,date:today()};effects.push(`${p.name} is the new Studio Champion.`);summary=`${p.name} landed on the Control Tower and took the title.`}
   else if(t.type==='swap'){effects.push('Pick a player to trade places with.')}
-  else if(t.type==='raffle'){if(giveTicket(p,at)){outTix=true;summary=`${p.name} won a raffle ticket for the ${qOf(curQ().q).name} and the Final Boarding Call.`}else{effects.push(p.small?'The studio lead sits out the raffle.':(p.tk||[]).some(x=>x.d===today())?'You already have a raffle ticket today. One per person each game day.':`Today's ${tixCap()} raffle tickets are all claimed.`);summary=`${p.name} landed on an upgrade square after today's raffle tickets were claimed.`}}
+  else if(t.type==='raffle'){if(giveTicket(p,at)){outTix=true;summary=`${p.name} won a raffle ticket for the ${qLive()?qLive().name+' and the ':''}Final Boarding Call.`}else{effects.push(p.small?'The studio lead sits out the raffle.':(p.tk||[]).some(x=>x.d===today())?'You already have a raffle ticket today. One per person each game day.':`Today's ${tixCap()} raffle tickets are all claimed.`);summary=`${p.name} landed on an upgrade square after today's raffle tickets were claimed.`}}
   else if(hasPrize(t)){const pz=prizeFor(t,p);if(!pz.none){prize=pz;p.won=(p.won||0)+(+pz.est||0);(p.cards=p.cards||[]).push({d:today(),c:pz.name});summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at} and won: ${pz.name}.`}
     else{emptyPz=pz.none!=='limit';if(giveTicket(p,at)){outTix=true;effects.push(pz.none==='limit'?'You already won a prize today, so this one is a raffle ticket. Spread the love!':'Those prizes are all claimed, so you get a raffle ticket instead.');summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at} and won a raffle ticket${pz.none==='limit'?' (one prize per day)':' (prizes all claimed)'}.`}
       else{effects.push(pz.none==='limit'?'You already won a prize today. Spread the love!':'Those prizes are all claimed today.');summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at}${pz.none==='limit'?' (one prize per day)':' (prizes all claimed)'}.`}}}
@@ -1134,7 +1174,7 @@ function openTile(i,land){
   if(!land&&(t.type==='tailwind'||t.type==='goaround')&&Number.isInteger(t.to))b+=`<div class="effect">${t.type==='tailwind'?'Jumps ahead':'Goes back'} to square ${t.to}</div>`;
   if(!land&&t.type==='tower'&&S.champion)b+=`<div class="effect">Held by ${esc(S.champion.name)}</div>`;
   const sealed=land&&(land.prize||land.raffle);
-  if(land&&land.raffle){const pl=S.players.find(x=>x.id===land.pid),tk=pl?pl.tickets||0:1,all=S.players.reduce((a,x)=>a+(x.tickets||0),0);b+=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>Upgrade ticket</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div class="gc-amt">${tk} upgrade ticket${tk===1?'':'s'}</div></div><div class="gc-to">In the ${esc(qOf(curQ().q).name)} this quarter and the Final Boarding Call at year end. No limit on tickets.</div></div>`}
+  if(land&&land.raffle){const pl=S.players.find(x=>x.id===land.pid),tk=pl?pl.tickets||0:1,all=S.players.reduce((a,x)=>a+(x.tickets||0),0);b+=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>Upgrade ticket</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div class="gc-amt">${tk} upgrade ticket${tk===1?'':'s'}</div></div><div class="gc-to">${qLive()?`In the ${esc(qLive().name)} this quarter and the Final Boarding Call at year end.`:'In the Final Boarding Call, our year-end drawing.'} One ticket per person each game day.</div></div>`}
   if(land&&land.prize){const pz=land.prize;b+=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>${land.special?'Special prize':'Prize pass'}</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${pz.icon}"/></svg><div class="gc-amt">${esc(pz.name)}</div></div><div class="gc-to">Won by ${esc(land.name)} · ${esc(fmtDate(today()))}${pz.est?` · est. $${pz.est}`:''}</div></div>`}
   const pk0=perkOf(t),pk=pk0&&pk0.id!=='sketchbook'&&(capped(pk0)||(typeof pk0.stock==='number'&&pk0.stock<=0))?((S.perks||[]).find(x=>x.id==='sketchbook')||pk0):pk0;const ownSB=!!(land&&pk&&pk.id==='sketchbook'&&hasSB(S.players.find(x=>x.id===land.pid)));
   if(pk&&ownSB)b+=`<div class="perk"><span class="sw" style="background:${C.sun}"><svg viewBox="0 0 24 24"><use href="#i-${pk.icon}"/></svg></span><div><span class="fk">Drawing task · tap Done! when it's drawn</span><b>Draw it in your sketchbook</b><span class="fk" style="display:block;margin-top:2px;text-transform:none;letter-spacing:0">You already won your sketchbook. This one earns a raffle ticket.</span></div></div>`;
@@ -2225,7 +2265,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b
 const sw=(fill,fg,icon)=>`<span class="sw" style="background:${fill==='url(#rbw)'?TYPES.raffle.css:fill}"><svg viewBox="0 0 24 24" style="color:${fg}"><use href="#i-${icon}"/></svg></span>`;
 const SECTIONS=[
   {id:'players',name:'Players',icon:'bubble',fill:C.blue,fg:'#fff',desc:'Add, rename or remove people; who is up next'},
-  {id:'prizes',name:'Prizes',icon:'star',fill:C.sun,fg:C.ink,desc:'Prize list, values, seasonal draws and winners'},
+  {id:'prizes',name:'Prizes',icon:'star',fill:C.sun,fg:C.ink,desc:'Prize list, values, the year-end raffle and winners'},
   {id:'giftwall',name:'Gift Wall',icon:'frame',fill:C.pink,fg:C.ink,desc:'Photos, links and exact items on the prize cards'},
   {id:'squares',name:'Squares',icon:'flag',fill:C.green,fg:'#fff',desc:'Tap any square on the board to change it'},
   {id:'budget',name:'Budget',icon:'card',fill:C.ink,fg:C.sun,desc:'Yearly prize budget'},
@@ -2272,7 +2312,7 @@ function renderTab(){
     const autoRows=a=>a.map(x=>`<tr><td>${esc(x.c.name)}<span class="bn">${Math.round(x.n*10)/10} square${x.n===1?'':'s'} · ~${x.wins.toFixed(0)} wins × $${x.c.est||0}${typeof x.c.stock==='number'?` · ${x.c.stock} in stock`:''}</span></td><td class="amt">${$$f(x.cost)}</td></tr>`).join('');
     const manRows=k=>grp(k).map(l=>editMode?`<tr><td><input data-bl-name="${l.id}" value="${esc(l.name)}" aria-label="Line item"><span class="bn"><input data-bl-amt="${l.id}" value="${l.amount}" inputmode="numeric" class="bamt" aria-label="Amount"> <select data-bl-per="${l.id}" aria-label="How often">${['week','month','quarter','year','once'].map(o=>`<option value="${o}"${o===l.per?' selected':''}>${o==='once'?'one time':'per '+o}</option>`).join('')}</select> <button class="xbtn" type="button" data-bl-x="${l.id}" aria-label="Remove line">×</button></span></td><td class="amt">${$$f(lineCost(l))}</td></tr>`:`<tr><td>${esc(l.name)}<span class="bn">$${l.amount} ${l.per==='once'?'one time':'per '+l.per}</span></td><td class="amt">${$$f(lineCost(l))}</td></tr>`).join('');
     const sec=(title,key,rows,addable)=>`<div class="dsec"><h3>${title}<span class="bsum">${$$f(totals[key])}</span></h3><table class="btab"><tbody>${rows||'<tr><td class="small">Nothing here yet</td><td></td></tr>'}</tbody></table>${addable&&editMode?`<button class="btn btn-sm" type="button" data-bl-add="${key}">+ Add line</button>`:''}</div>`;
-    h+=sec('Grand prizes','grand',`<tr><td>Final Boarding Call (year-end drawing): ${esc(S.mega.name)}<span class="bn">Change it in the Prizes tab</span></td><td class="amt">${$$f(fb.cost)}</td></tr>`+S.quarters.map(x=>`<tr><td>Q${x.q} ${esc(x.name)}: ${esc(x.prize)}<span class="bn">Seasonal draw, set in the Prizes tab</span></td><td class="amt">${$$f(+x.est||0)}</td></tr>`).join('')+manRows('grand'),true);
+    h+=sec('Grand prizes','grand',`<tr><td>Final Boarding Call (year-end drawing): ${esc(S.mega.name)}<span class="bn">Change it in the Prizes tab</span></td><td class="amt">${$$f(fb.cost)}</td></tr>`+S.quarters.map(x=>`<tr><td>Q${x.q} ${esc(x.name)}: ${esc(x.prize)}<span class="bn">${QDRAWS?'Seasonal draw':'Saved for a 2027 drawing'}, set in the Prizes tab</span></td><td class="amt">${$$f(+x.est||0)}</td></tr>`).join('')+manRows('grand'),true);
     h+=sec('Terminal specials','special',autoRows(spc),false);
     h+=sec('Prize squares','prize',autoRows(reg),false);
     h+=sec('Task rewards','perks',autoRows(pr),false);
@@ -2297,13 +2337,15 @@ function renderTab(){
     const idx=S.catalog.map((c,i)=>[c,i]);
     const tix=S.players.filter(p=>p.tickets).sort((a,b)=>b.tickets-a.tickets),allT=tix.reduce((a,p)=>a+p.tickets,0),rq=S.tiles.map((t,i)=>t.type==='raffle'?i:-1).filter(i=>i>=0);
     const cq=curQ(),Q=qOf(cq.q),qt=S.players.filter(p=>p.qt&&p.qt[cq.key]).sort((a,b)=>b.qt[cq.key]-a.qt[cq.key]),qAll=qt.reduce((a,p)=>a+p.qt[cq.key],0);
-    h+=`<div class="dsec"><h3>Upgrade ticket drawings</h3><p class="small" style="margin:0 0 10px">Every upgrade ticket goes into this quarter's seasonal draw and the year-end Final Boarding Call. No limit on tickets: land on an upgrade square as often as you can.</p>
+    if(!QDRAWS){h+=`<div class="dsec"><h3>Raffle drawings</h3><p class="small" style="margin:0 0 10px">This year there is one drawing: the Final Boarding Call on the last studio Thursday of the year. Every raffle ticket goes into it. One ticket per person each game day.</p>
+      <ul class="pzl">${S.quarters.map((x,i)=>`<li class="pz">${sw(C.wash,C.ink,'ticket')}${editMode?`<input data-q-name="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Draw name"><input data-q-est="${i}" value="${x.est||0}" inputmode="numeric" class="est" aria-label="Estimated value in dollars"><span></span><span class="pz-sq" style="grid-column:2/5"><input data-q-prize="${i}" value="${esc(x.prize)}" maxlength="50" aria-label="Prize"></span>`:`<span class="pz-n">Q${x.q} 2027</span><span class="pz-sq">Space saved for a 2027 drawing</span>`}</li>`).join('')}</ul></div>`}
+    else{h+=`<div class="dsec"><h3>Upgrade ticket drawings</h3><p class="small" style="margin:0 0 10px">Every upgrade ticket goes into this quarter's seasonal draw and the year-end Final Boarding Call. No limit on tickets: land on an upgrade square as often as you can.</p>
       <div class="raffle-hero" style="margin-bottom:12px"><div><span class="small" style="margin:0;opacity:.8">This quarter · ${esc(cq.key.replace('-',' '))}</span><b class="big">${esc(Q.name)}</b><p style="margin:4px 0 0;font-weight:800">${esc(Q.prize)}</p>
       <p class="small" style="margin-top:6px">${qAll} ticket${qAll===1?'':'s'} in this draw.</p>
       ${Q.winner&&Q.winner.key===cq.key?`<p style="margin:8px 0 0;font-weight:900">Winner: ${esc(Q.winner.name)} · ${esc(fmtDate(Q.winner.d))}</p>`:''}
       ${qt.length?`<ul class="odds">${qt.slice(0,8).map(p=>`<li><span class="dot" style="background:${p.color}"></span><span style="min-width:0;flex:0 1 9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><span class="bar"><i style="width:${Math.round(p.qt[cq.key]/qAll*100)}%"></i></span><span class="pct">${Math.round(p.qt[cq.key]/qAll*100)}%</span></li>`).join('')}</ul>`:''}
       ${editMode&&qAll?`<div style="margin-top:10px"><button class="btn btn-sm btn-ink" type="button" id="draw-q">${armed==='drawq'?'Tap again to draw':'Draw this quarter\'s winner'}</button></div>`:''}</div></div>
-      <ul class="pzl">${S.quarters.map((x,i)=>`<li class="pz">${sw(x.q===cq.q?C.pink:C.wash,C.ink,'ticket')}${editMode?`<input data-q-name="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Draw name"><input data-q-est="${i}" value="${x.est||0}" inputmode="numeric" class="est" aria-label="Estimated value in dollars"><span></span><span class="pz-sq" style="grid-column:2/5"><input data-q-prize="${i}" value="${esc(x.prize)}" maxlength="50" aria-label="Prize"></span>`:`<span class="pz-n">Q${x.q} · ${esc(x.name)}</span><span class="pz-v"${unlocked?'':' hidden'}>$${x.est||0}</span><span class="pz-sq">${esc(x.prize)}${x.winner?` · won by ${esc(x.winner.name)}`:x.q===cq.q?' · drawing now':''}</span>`}</li>`).join('')}</ul></div>`;
+      <ul class="pzl">${S.quarters.map((x,i)=>`<li class="pz">${sw(x.q===cq.q?C.pink:C.wash,C.ink,'ticket')}${editMode?`<input data-q-name="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Draw name"><input data-q-est="${i}" value="${x.est||0}" inputmode="numeric" class="est" aria-label="Estimated value in dollars"><span></span><span class="pz-sq" style="grid-column:2/5"><input data-q-prize="${i}" value="${esc(x.prize)}" maxlength="50" aria-label="Prize"></span>`:`<span class="pz-n">Q${x.q} · ${esc(x.name)}</span><span class="pz-v"${unlocked?'':' hidden'}>$${x.est||0}</span><span class="pz-sq">${esc(x.prize)}${x.winner?` · won by ${esc(x.winner.name)}`:x.q===cq.q?' · drawing now':''}</span>`}</li>`).join('')}</ul></div>`;}
     h+=`<div class="dsec"><h3>Final Boarding Call</h3><div class="raffle-hero"><div><span class="small" style="margin:0;opacity:.8">${megaSets().length>1?megaSets().length+' grand prizes':'First Class prize'}, drawn the last studio Thursday of the year</span>
       ${megaSets().map((x,i)=>{const w=(S.mega.won||[])[i];return editMode?`<div class="field" style="margin-top:6px"><label for="mg-n${i}">${ORD[i]||'Next'} prize</label><input id="mg-n${i}" data-mg-name="${i}" value="${esc(x.name)}" maxlength="60"></div><div class="field" style="margin-top:4px"><label for="mg-e${i}">Estimated value ($)</label><input id="mg-e${i}" data-mg-est="${i}" value="${x.est||0}" inputmode="numeric"></div>`:`<b class="big" style="display:block">${megaSets().length>1?ORD[i]+': ':''}${esc(x.name)}</b>${w?`<span class="small" style="display:block;margin:0 0 4px;font-weight:900">Won by ${esc(w.name)}</span>`:''}`}).join('')}${S.mega.next?`<span class="small" style="display:block;margin:6px 0 0;font-weight:800">Up next: ${esc(S.mega.next.name)} · ${esc(S.mega.next.when)}</span>`:''}
       <p class="small" style="margin-top:6px">Finish a Sketch, Trivia or Coffee chat square, or land on an upgrade square (${rq.length?'squares '+rq.join(', '):'none on the board yet'}) to win a raffle ticket. One ticket per person each game day.${tixCap()!=null?` Only ${tixCap()} tickets in all each game day.`:''} ${allT} ticket${allT===1?'':'s'} in the drawing.</p>
@@ -2319,23 +2361,23 @@ function renderTab(){
   if(tab==='how'){
     const counts={};S.tiles.forEach(t=>counts[t.type]=(counts[t.type]||0)+1);
     h+=`<div class="dsec"><button class="btn btn-ink" type="button" id="how-tour" style="width:100%;font-size:17px;padding:12px">&#9654; Take the tour: The Ride</button><p class="small" style="margin:6px 0 0">A two-minute guided flight around the board, narrated with a Southern voice from ElevenLabs. Tap Voice to turn the narrator off and read the captions yourself.</p></div><div class="dsec"><h3>A turn, step by step</h3><ol class="steps-list">
-      <li><b>Scan the QR code</b> in the bar at the bottom to play from your phone, or pick your name there and tap <b>Roll</b>.</li>
-      <li><b>Tap the die</b> to stop it. Your number pops up.</li>
+      <li><b>Scan the QR code</b> in the corner, pick your name and tap <b>Boarding call</b>, then <b>Roll</b>. No phone? Pick your name in the bar at the bottom and tap <b>Roll</b>.</li>
+      <li><b>Tap STOP THE DIE</b> on your phone (or tap the die on the big screen). Your number pops up.</li>
       <li><b>First roll only:</b> your piece leaves Gate A with a boarding pass to a random seat.</li>
       <li><b>Watch your piece hop</b> one square per number, then the square lights up.</li>
       <li><b>Read your card.</b> Prizes open as a sealed pass: tap it. Tasks: do it, then tap <b>Done! Collect</b>.</li>
-      <li>The bar shows who's up next. One roll per person each Thursday.</li></ol>
+      <li>The bar shows who's up next. One roll per person each Thursday, and one prize per person a day.</li></ol>
       <p class="small">Glowing rings on the board mark the good stuff: gold for prizes, orange for Terminal specials, pink for upgrade tickets.</p></div>
     <div class="dsec rules">
       <div class="rule r1"><div class="big">THU</div><h4>One roll every Thursday</h4><p>Everyone waits at Gate A until their first roll, then drops onto the board. One roll each Thursday after that.</p></div>
-      <div class="rule" style="background:${TYPES.raffle.css}"><div class="big">TIX</div><h4 style="text-shadow:0 0 6px #141414">Upgrade tickets</h4><p style="text-shadow:0 0 6px #141414">${S.tiles.filter(t=>t.type==='raffle').length} upgrade squares earn tickets, no limit. Each one enters this quarter's seasonal draw and the year-end Final Boarding Call (${esc(S.mega.name)}).</p></div>
+      <div class="rule" style="background:${TYPES.raffle.css}"><div class="big">TIX</div><h4 style="text-shadow:0 0 6px #141414">Raffle tickets</h4><p style="text-shadow:0 0 6px #141414">Rainbow Upgrade squares, plus finished Sketch, Trivia and Coffee chat squares, earn raffle tickets: one per person each game day. Every ticket goes into the Final Boarding Call at year end (${esc(megaSets().map(x=>String(x.name).replace(/^Two /,'two ')).join(', '))}).</p></div>
       <div class="rule" style="background:${C.lime}"><div class="big">ART</div><h4>Two sketch awards</h4><p><b>Sketch of the Season:</b> at the end of each quarter the studio votes on that season's sketches. <b>Best Sketch of the Year:</b> on the last Thursday of the year every sketch competes for the grand prize.</p></div>
       <div class="rule r2"><div class="big">${G.count}×</div><h4>No finish line</h4><p>${N} squares on a looping taxiway with a bridge at every crossing. Pass Check-In and keep going.</p></div>
       <div class="rule r5"><div class="big">T1–T3</div><h4>Terminals pay out big</h4><p>Three Terminal squares hold the special prizes.</p></div>
       <div class="rule r3"><div class="big">TWR</div><h4>Take the tower</h4><p>Land on a Control Tower and you are Studio Champion until someone else lands there.</p></div>
       <div class="rule r4"><div class="big">ALL</div><h4>Built for everyone</h4><p>Architects, designers, graphics, marketing, and senior managers all play.</p></div></div>`;
     h+=`<div class="dsec"><h3>The squares</h3><div class="legend">${LEGEND_ORDER.filter(k=>counts[k]).map(k=>{const t=TYPES[k];return `<span class="chip" title="${esc(t.blurb)}">${sw(t.css||t.fill,t.fg,t.icon)}${t.name}<span class="n">${counts[k]}</span></span>`}).join('')}</div></div>`;
-    h+=`<div class="dsec"><h3>On the studio table</h3><div class="card"><p style="margin:0">Printed on a <b>120 × 48 in</b> canvas for the 10 × 4 ft table. Squares print at about <b>${(TILE*2/UPI).toFixed(1)} in</b>, roomy for a 3D-printed piece with a 1.5 in base. This page keeps score, so the canvas can be rolled up between Thursdays.</p></div></div>`;
+    if(!PUBLIC_HOW)h+=`<div class="dsec"><h3>On the studio table</h3><div class="card"><p style="margin:0">Printed on a <b>120 × 48 in</b> canvas for the 10 × 4 ft table. Squares print at about <b>${(TILE*2/UPI).toFixed(1)} in</b>, roomy for a 3D-printed piece with a 1.5 in base. This page keeps score, so the canvas can be rolled up between Thursdays.</p></div></div>`;
   }
   if(tab==='settings'){
     const sync={live:['Live for everyone','Every roll saves to one shared game. Anyone with the link sees the same board.'],new:['Live for everyone','The shared game starts with the first roll.'],connecting:['Connecting…','Looking for the shared game.'],slow:['Still connecting','The shared game has not answered yet. Rolls are kept on this device until it does.'],readonly:['View only','You can watch the shared game. Ask the owner for edit access to roll.'],error:['Not saved for everyone','Something went wrong saving the shared game. Rolls are kept on this device.'],local:['This device only','Open the published page while signed in to play the shared game.']}[syncState]||['This device only',''];
@@ -2478,7 +2520,7 @@ function gwItems(){const ICON2KIND={tape:'tape',book:'book',pin:'pin',spa:'spa',
       how:sk?'Studio vote at year end':paren?paren[0].toUpperCase()+paren.slice(1):'Year-end award',
       meta:champ?(S.champion?`Holding it now: ${S.champion.name}`:'Up for grabs'):ff&&lapLead&&lapLead.laps?`Leading: ${lapLead.name} (${lapLead.laps} lap${lapLead.laps===1?'':'s'})`:sk?'Every sketch of the year is in the running':'Up for grabs',bg:champ?C.purple:sk?C.green:C.sky,acc:C.sun,gold:true}))});
   secs.push({id:'grand',name:'Grand prizes',note:'Awarded at the end of the year.',items:grand});
-  const cq=curQ();secs.push({id:'seasonal',name:'Seasonal prizes',note:'Every quarter: a sketch vote, plus a draw from that season\'s upgrade tickets.',items:seasonSk.concat(S.quarters.map(x=>R(x,'q'+x.q,{tag:`Q${x.q} draw`,kind:'q'+x.q,title:x.prize,sub:x.name,blurb:`Drawn at the end of Q${x.q} from that season's upgrade tickets.`,how:'Land on an upgrade square',meta:x.winner?`Won by ${x.winner.name}`:x.q===cq.q?'Drawing this quarter':x.q<cq.q?'Season closed':'Coming up',bg:[C.sky,C.lime,C.orange,C.red][x.q-1],acc:C.sun,live:x.q===cq.q})))});
+  const cq=curQ();secs.push({id:'seasonal',name:'Seasonal prizes',note:QDRAWS?'Every quarter: a sketch vote, plus a draw from that season\'s upgrade tickets.':'This year every raffle ticket goes into the year-end Final Boarding Call. Seasonal drawings may come back in 2027.',items:seasonSk.concat(S.quarters.map(x=>R(x,'q'+x.q,QDRAWS?{tag:`Q${x.q} draw`,kind:'q'+x.q,title:x.prize,sub:x.name,blurb:`Drawn at the end of Q${x.q} from that season's upgrade tickets.`,how:'Land on an upgrade square',meta:x.winner?`Won by ${x.winner.name}`:x.q===cq.q?'Drawing this quarter':x.q<cq.q?'Season closed':'Coming up',bg:[C.sky,C.lime,C.orange,C.red][x.q-1],acc:C.sun,live:x.q===cq.q}:{tag:`Q${x.q} 2027`,kind:'q'+x.q,title:'Space saved for a 2027 drawing',sub:'Not drawn this year',blurb:'This year every raffle ticket goes into the year-end Final Boarding Call.',how:'To be announced',meta:'Coming in 2027',bg:[C.sky,C.lime,C.orange,C.red][x.q-1],acc:C.sun,live:false})))});
   const where=id=>{const c=S.catalog.find(x=>x.id===id);return S.tiles.map((t,i)=>c&&onSquare(c,t)?i:-1).filter(i=>i>=0)};
   secs.push({id:'terminal',name:'Terminal specials',note:'Land on a Terminal square.',items:S.catalog.filter(c=>c.tier==='special').map(c=>{const w=where(c.id);return R(c,c.id,{tag:'Terminal special',kind:ICON2KIND[c.icon]||'gift',title:c.name,blurb:c.blurb||GW_BLURB[c.id]||'A special prize from the Studio 2 game.',how:'Random draw on a Terminal',meta:(typeof c.stock==='number'?(c.stock?`${c.stock} left · `:'All claimed · '):'')+(w.length?w.map(i=>S.tiles[i].title).join(', '):'Not on the board yet'),bg:bg(),acc:C.red})})});
   secs.push({id:'prize',name:'Prize squares',note:'Land on a gold Mystery prize square and the game draws one at random from what is left.',items:S.catalog.filter(c=>c.tier!=='special').map(c=>{const w=where(c.id);return R(c,c.id,{tag:'Prize square',kind:ICON2KIND[c.icon]||'gift',title:c.name,blurb:c.blurb||GW_BLURB[c.id]||'A prize from the Studio 2 game.',how:'Random draw on a Mystery prize square',meta:(typeof c.stock==='number'?(c.stock?`${c.stock} left · `:'All claimed · '):'')+(w.length?`On ${w.length} square${w.length===1?'':'s'}`:'Not on the board yet'),bg:bg(),acc:[C.blue,C.red,C.green,C.purple][bi%4]})})});
@@ -2606,16 +2648,84 @@ const HOW=[[/coffee/i,'The game host hands you the card. Use it with someone you
 const howTo=name=>HOW.find(([re])=>re.test(name))[1];
 function phoneOpen(){return PHONE&&!$('#phone').hidden}
 function setPhone(on){PHONE=on;lsSet('hp-mode',on?'phone':'board');$('#phone').hidden=!on;document.body.classList.toggle('phone-mode',on);if(ROOM)ROOM.presence({role:on?'phone':(phoneLike()?'viewer':'board'),pid:on?(myPid()||null):null}).catch(()=>{});electLeader();if(on)renderPhone()}
+/* ---------- phone How to play: six picture cards ---------- */
+const HOW_SEEN='hp-how-seen';
+const HOWART={
+name:`<svg viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="14" y="44" width="76" height="76" rx="8" fill="#fff"/><g fill="#141414" stroke="none"><rect x="24" y="54" width="20" height="20" rx="3"/><rect x="60" y="54" width="20" height="20" rx="3"/><rect x="24" y="90" width="20" height="20" rx="3"/><rect x="52" y="84" width="8" height="8"/><rect x="66" y="96" width="8" height="8"/><rect x="58" y="104" width="6" height="6"/><rect x="74" y="84" width="6" height="6"/></g>
+<path d="M98 82h28M116 70l12 12-12 12"/>
+<rect x="140" y="6" width="112" height="168" rx="20" fill="#fff"/><path d="M182 18h28"/>
+<rect x="152" y="36" width="88" height="28" rx="10" fill="#fff" stroke-width="3.5"/><rect x="152" y="72" width="88" height="28" rx="10" fill="#FFD21F" stroke-width="3.5"/><rect x="152" y="108" width="88" height="28" rx="10" fill="#fff" stroke-width="3.5"/><rect x="152" y="144" width="88" height="20" rx="8" fill="#fff" stroke-width="3.5" stroke-dasharray="6 5"/>
+<circle cx="167" cy="50" r="8" fill="#3CC4F0" stroke-width="3"/><circle cx="167" cy="86" r="8" fill="#FF5FA8" stroke-width="3"/><circle cx="167" cy="122" r="8" fill="#14A04A" stroke-width="3"/>
+<path d="M181 50h40M181 86h46M181 122h34" stroke-width="4"/>
+<path d="M248 112c6-4 12-2 14 4l10 24c3 8-1 17-9 20l-12 4c-7 2-14-1-17-8l-10-20c-2-4 1-8 5-7l8 3-6-24c-1-4 2-7 6-7s6 3 7 6z" fill="#fff" stroke-width="4"/>
+<path d="M232 70l-8-8M246 64v-10M258 70l8-8" stroke="#E8262E" stroke-width="4"/></g></svg>`,
+call:`<svg viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="150" y="12" width="138" height="92" rx="10" fill="#1E5AD6"/><rect x="160" y="22" width="118" height="72" rx="5" fill="#fff" stroke-width="3.5"/><path d="M205 104l-8 18M235 104l8 18M190 124h60"/>
+<circle cx="219" cy="52" r="18" fill="#FF5FA8" stroke-width="4"/><path d="M211 48h1M227 48h1" stroke-width="5"/><path d="M211 58c5 5 12 5 17 0" stroke-width="3.5"/>
+<rect x="183" y="74" width="72" height="14" rx="7" fill="#FFD21F" stroke-width="3"/>
+<rect x="8" y="114" width="180" height="54" rx="27" fill="#FFD21F"/>
+<path d="M24 135v12a3 3 0 0 0 3 3h7l14 11V121l-14 11h-7a3 3 0 0 0-3 3z" fill="#fff" stroke-width="4"/><path d="M56 133a10 10 0 0 1 0 16M64 127a18 18 0 0 1 0 28" stroke-width="4"/>
+<path d="M118 102c10-40 34-60 66-64M172 30l12 8-10 12" stroke-width="4.5"/></g>
+<text x="76" y="148" font-family="Gabarito,system-ui,sans-serif" font-weight="900" font-size="16" fill="#141414" textLength="102" lengthAdjust="spacingAndGlyphs">Boarding call</text></svg>`,
+roll:`<svg viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="6" y="64" width="96" height="52" rx="26" fill="#E8262E"/><path d="M106 90h14M114 82l8 8-8 8" stroke-width="4.5"/>
+<g class="phh-die"><rect x="122" y="62" width="56" height="56" rx="12" fill="#fff"/><g fill="#141414" stroke="none"><circle cx="136" cy="76" r="5"/><circle cx="150" cy="90" r="5"/><circle cx="164" cy="104" r="5"/><circle cx="164" cy="76" r="5"/><circle cx="136" cy="104" r="5"/></g></g>
+<path d="M182 90h14M190 82l8 8-8 8" stroke-width="4.5"/><rect x="200" y="58" width="94" height="64" rx="32" fill="#14A04A"/>
+<path d="M130 40c6-8 14-12 20-12s14 4 20 12M164 34l6 6-8 3M136 140c6 8 14 12 20 12s14-4 20-12M142 146l-6-6 8-3" stroke-width="3.5"/></g>
+<g font-family="Rammetto One,Arial Black,sans-serif" font-size="19" fill="#fff" stroke="#141414" stroke-width="1" text-anchor="middle"><text x="54" y="97">ROLL</text><text x="247" y="98">STOP</text></g></svg>`,
+prize:`<svg viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="20" y="8" width="104" height="164" rx="18" fill="#fff"/><rect x="32" y="40" width="80" height="92" rx="12" fill="#FFD21F" stroke-width="4"/>
+<path d="M72 58l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#fff" stroke-width="3.5"/><path d="M46 116h52" stroke-width="4"/>
+<path d="M134 92h20M146 82l10 10-10 10" stroke-width="4.5"/>
+<rect x="172" y="82" width="104" height="80" rx="6" fill="#E8262E"/><rect x="164" y="64" width="120" height="26" rx="6" fill="#FF5FA8"/><path d="M224 64v98" stroke-width="5"/>
+<path d="M224 62c-10-20-36-22-34-6 2 10 22 8 34 6zM224 62c10-20 36-22 34-6-2 10-22 8-34 6z" fill="#FFD21F" stroke-width="4"/></g></svg>`,
+raffle:`<svg viewBox="0 0 300 180" aria-hidden="true"><defs><linearGradient id="phh-rb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#E8262E"/><stop offset=".25" stop-color="#FF8A1E"/><stop offset=".5" stop-color="#FFD21F"/><stop offset=".75" stop-color="#14A04A"/><stop offset="1" stop-color="#1E5AD6"/></linearGradient></defs>
+<g fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-16 80 110)"><path d="M18 84h110v14a10 10 0 0 0 0 20v14H18v-14a10 10 0 0 0 0-20z" fill="#fff"/></g>
+<g transform="rotate(-4 90 100)"><path d="M26 74h110v14a10 10 0 0 0 0 20v14H26v-14a10 10 0 0 0 0-20z" fill="url(#phh-rb)"/><path d="M110 78v40" stroke-dasharray="5 6" stroke-width="3.5"/></g>
+<path d="M150 98h18M160 88l10 10-10 10" stroke-width="4.5"/>
+<path d="M188 168V64h22v-16h18v-22h14v22h16v32h12v88z" fill="#141414"/><path d="M226 26V8M240 26V12" stroke-width="4"/>
+<g stroke="#FFD21F" stroke-width="3"><path d="M196 80h8M196 96h8M196 112h8M196 128h8M196 144h8M218 64h8M218 80h8M218 96h8M218 112h8M218 128h8M218 144h8M240 80h8M240 96h8M240 112h8M240 128h8M240 144h8M262 96h6M262 112h6M262 128h6M262 144h6"/></g>
+<path d="M176 168h112" stroke-width="5"/></g></svg>`};
+const HOWSQ=[['prize','Prize','Win what is printed on the square.'],['create','Sketch','Draw the prompt, then tap Done! Your first one wins a sketchbook.'],['customs','Trivia','Do the trivia card, then tap Done!'],['social','Coffee chat','Grab a coffee with someone new. A coffee card covers you both.'],['raffle','Upgrade','The rainbow square: a raffle ticket, right away.']];
+function howCards(){const sets=megaSets().map(x=>String(x.name||'').replace(/^Two /,'two ')).filter(Boolean);const names=sets.length>1?sets.slice(0,-1).join(', ')+' and '+sets[sets.length-1]:(sets[0]||'a grand prize');
+  const leg=`<ul class="phh-leg">${HOWSQ.map(([k,n,d])=>{const t=TYPES[k];return `<li><span class="phh-sq" style="background:${t.css||t.fill}"><svg viewBox="0 0 24 24" style="color:${k==='raffle'?C.ink:t.fg}"><use href="#i-${t.icon}"/></svg></span><span><b>${n}</b>${d}</span></li>`}).join('')}</ul>`;
+  return [
+    {art:HOWART.name,t:'Pick your name',p:'Scan the QR code on the big screen, then tap your name. Not on the list? Add yourself at the bottom.'},
+    {art:HOWART.call,t:'Tap Boarding call',p:'Your face pops up on the big screen, so the studio knows it is your turn.'},
+    {art:HOWART.roll,t:'Roll, then STOP',p:'Tap Roll. The die spins on the big screen. Tap STOP THE DIE and your piece hops ahead.'},
+    {art:leg,t:'Read your square',p:'Your card shows up on your phone. Sketch, Trivia and Coffee chat also earn a raffle ticket when you tap Done!'},
+    {art:HOWART.prize,t:'Collect your prize',p:'Show your phone to the host to pick it up. One roll each Thursday, and one prize per person a day.'},
+    {art:HOWART.raffle,t:'Win the big raffle',p:`You can earn one raffle ticket each Thursday. They all go into the Final Boarding Call, drawn the last studio Thursday of the year: ${names}.`}]}
+let HOWI=0;
+function openHow(at){const w=$('#ph-how');if(!w)return;const cards=howCards();HOWI=0;
+  w.innerHTML=`<div class="phh-top"><h2 id="phh-title">How to play</h2><span class="phh-n" id="phh-n" aria-live="polite"></span><button class="phh-x" type="button" data-hh="x" aria-label="Close How to play">&#10005;</button></div>
+  <div class="phh-deck" id="phh-deck" tabindex="0" aria-label="How to play cards">${cards.map((c,i)=>`<section class="phh-card" aria-roledescription="card" aria-label="${i+1} of ${cards.length}: ${esc(c.t)}"><div class="phh-in"><div class="phh-art"><span class="phh-step" aria-hidden="true">${i+1}</span>${c.art}</div><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p></div></section>`).join('')}</div>
+  <div class="phh-foot"><button class="phh-b" type="button" data-hh="prev">Back</button><div class="phh-dots" aria-hidden="true">${cards.map(()=>'<i></i>').join('')}</div><button class="phh-b go" type="button" data-hh="next">Next</button></div>`;
+  w.hidden=false;document.body.style.overflow='hidden';const d=$('#phh-deck');let raf=0;
+  d.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(d.scrollLeft/Math.max(1,d.clientWidth));if(i!==HOWI){HOWI=i;howSync()}})},{passive:true});
+  d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();howGo(HOWI+1)}else if(e.key==='ArrowLeft'){e.preventDefault();howGo(HOWI-1)}});
+  howSync();if(at)howGo(at,true);setTimeout(()=>{const b=w.querySelector('[data-hh="next"]');b&&b.focus({preventScroll:true})},60)}
+function howSync(){const w=$('#ph-how'),n=w.querySelectorAll('.phh-card').length;$('#phh-n').textContent=`${HOWI+1} of ${n}`;
+  w.querySelectorAll('.phh-dots i').forEach((x,i)=>x.classList.toggle('on',i===HOWI));
+  w.querySelector('[data-hh="prev"]').disabled=HOWI===0;w.querySelector('[data-hh="next"]').textContent=HOWI>=n-1?"Let's fly":'Next'}
+function howGo(i,instant){const d=$('#phh-deck');if(!d)return;const n=d.children.length;if(i>=n){closeHow();return}i=Math.max(0,i);d.children[i].scrollIntoView({behavior:instant||RM?'auto':'smooth',block:'nearest',inline:'start'});HOWI=i;howSync()}
+function closeHow(){const w=$('#ph-how');if(!w||w.hidden)return;w.hidden=true;w.innerHTML='';document.body.style.overflow='';lsSet(HOW_SEEN,'1');const b=$('.ph-help');b&&b.focus({preventScroll:true})}
+$('#ph-how').addEventListener('click',e=>{const b=e.target.closest('[data-hh]');if(!b)return;const k=b.dataset.hh;if(k==='x')closeHow();else if(k==='prev')howGo(HOWI-1);else if(k==='next')howGo(HOWI+1)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ph-how').hidden)closeHow()});
 function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;const me=S.players.find(p=>p.id===myPid());
   const conn=ROOM&&ROOM.connected(),board=boardOnline();
   $('#ph-status').innerHTML=!ROOM?'<i class="off"></i>Connecting…':!conn?'<i class="off"></i>Connecting…':board?'<i class="on"></i>Big screen connected':'<i class="off"></i>Big screen not open yet';
   if(!me&&PJ&&PJ.id===myPid()){if(Date.now()-PJ.t<20000){el._h='';el.innerHTML=`<h2 class="ph-h">Adding you…</h2><p class="ph-none">Saving ${esc(PJ.name)} to the game. This takes a second.</p>`;clearTimeout(PJ.tm);PJ.tm=setTimeout(renderPhone,1500);return}
     lsSet('hp-me',null);PJ={...PJ,failed:true}}
-  if(!me){el._h='';const q=phPick.trim().toLowerCase();const others=new Set(ROOM?ROOM.peers().filter(x=>!x.sameTab&&x.presence&&x.presence.role==='phone'&&x.presence.pid).map(x=>x.presence.pid):[]);
+  if(!me){const q=phPick.trim().toLowerCase();const others=new Set(ROOM?ROOM.peers().filter(x=>!x.sameTab&&x.presence&&x.presence.role==='phone'&&x.presence.pid).map(x=>x.presence.pid):[]);
     const list=S.players.filter(p=>!q||p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
-    el.innerHTML=`<h2 class="ph-h">Who's playing?</h2><input class="ph-search" id="ph-search" placeholder="Find your name" value="${esc(phPick)}" autocomplete="off">
+    const P=`<button class="ph-new" type="button" data-ph="how"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="3" y="3" width="58" height="38" rx="9" fill="#E8262E" stroke="#141414" stroke-width="4"/><path d="M26 13l14 9-14 9z" fill="#fff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg><span><b>New here? How to play</b><span>Six quick pictures, 30 seconds</span></span></button><h2 class="ph-h">Who's playing?</h2><input class="ph-search" id="ph-search" placeholder="Find your name" value="${esc(phPick)}" autocomplete="off">
     <div class="ph-list">${list.map(p=>`<button class="ph-who" data-pick="${esc(p.id)}">${dotHTML(p,'ph-dot')}${esc(p.name)}${others.has(p.id)?'<small>on another phone</small>':''}</button>`).join('')||`<p class="ph-none">No one named “${esc(phPick.trim())}” yet.</p>`}</div>
     <div class="ph-join"><b>Not on the list?</b><p>Add yourself and you start at Gate A.</p><form id="ph-join-f"><input id="ph-join-n" maxlength="24" placeholder="First and last name" autocomplete="name" value="${esc(list.length?'':phPick.trim())}"><button type="submit">Add me</button></form>${PJ&&PJ.failed?'<span class="ph-err">That did not save. Check the big screen is open, then try again.</span>':''}</div>`;
+    if(el._h===P)return;const jn=$('#ph-join-n'),jv=jn&&el.contains(jn)?jn.value:null,jf=jn&&document.activeElement===jn;el.innerHTML=P;el._h=P;
+    if(jv!=null&&jv!==''){const j2=$('#ph-join-n');j2.value=jv;if(jf)j2.focus()}
     const s=$('#ph-search');s.oninput=()=>{phPick=s.value;renderPhone();const s2=$('#ph-search');s2.focus();s2.setSelectionRange(s2.value.length,s2.value.length)};
     $('#ph-join-f').onsubmit=e=>{e.preventDefault();phJoin($('#ph-join-n').value)};return}
   const fn=me.name.split(/\s+/)[0],L=LAST||{},mine=L.pid===me.id,inQ=(L.q||[]).indexOf(me.id),flew=me.lastRoll===today()&&!mine;let act='';
@@ -2626,29 +2736,32 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
       <div class="ph-btns">${c.btns.map(b=>`<button class="ph-btn${b.id==='m-close'?' ink':''}" data-act="${esc(b.id)}"${b.dis?' disabled':''}>${esc(b.label)}</button>`).join('')}</div></div>`}
   else if(inQ>=0)act=`<div class="ph-watch">You're in line: ${inQ+1}${inQ===0?' (next up!)':''}</div>`;
   else if(flew)act=`<div class="ph-watch">You flew today. See you next Thursday!</div>`;
-  else if(me.hold)act=`<p class="ph-msg">Ground stop: rolling uses your turn to sit this Thursday out.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
+  else if(me.hold)act=`<p class="ph-msg">Ground stop: you sit out this Thursday. Tap Roll to check in, and you fly again next Thursday.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
   else if(L.pid&&!mine)act=`<p class="ph-msg">Someone is rolling now. Tap Roll to get in line.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
-  else if(phCalled!==me.id)act=`<button class="ph-big ph-call" data-ph="call"${board&&conn?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Boarding call</button><p class="ph-msg">${board?'Puts you on the big screen. Then you roll.':'Open the game on the studio screen first.'}</p>`;
+  else if(phCalled!==me.id)act=`<button class="ph-big ph-call" data-ph="call"${board&&conn?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Boarding call</button><p class="ph-msg">${board?'Puts you on the big screen. Then you roll.':'Waiting for the big screen. Ask the host to open the game on the studio TV.'}</p>`;
   else act=`<p class="ph-msg">You're on the big screen. Your turn!</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button><button class="ph-link" data-ph="call">Boarding call again</button>`;
+  const stp=mine&&L.phase==='spin'?3:mine&&(L.phase==='move'||L.phase==='card')?4:(inQ>=0||flew||me.hold||(L.pid&&!mine))?0:phCalled!==me.id?1:2;
+  const steps=stp?`<ol class="ph-steps" aria-label="Your turn">${['Board','Roll','Stop','Square'].map((x,i)=>`<li class="${i+1<stp?'done':i+1===stp?'now':''}"${i+1===stp?' aria-current="step"':''}>${x}</li>`).join('')}</ol>`:'';
   const note=L.note&&L.note.pid===me.id?`<p class="ph-msg">${esc(L.note.text)}</p>`:'';
   const items=[...(me.cards||[]).map((x,i)=>({x,i,kind:'cards'})),...(me.perks||[]).map((x,i)=>({x,i,kind:'perks'})).filter(o=>!o.x.draw)].sort((a,b)=>String(b.x.d).localeCompare(String(a.x.d)));
   const cq=curQ(),qt=(me.qt||{})[cq.key]||0;
   const pf=faceOf(me),sq=me.started?S.tiles[me.pos]||{}:null,sty=sq?TYPES[sq.type]||TYPES.blank:null,fm=PHF.pid===me.id&&PHF.msg?PHF.msg:'';
-  const H=`<div class="ph-me"><button class="ph-av" type="button" data-ph="face" aria-label="${pf?'Change your photo':'Add your face'}">${dotHTML(me,'ph-dot big')}<span class="ph-cam">${CAM_ICON}</span></button><div><h2>${esc(me.name)}</h2><p>${me.started?`Square ${me.pos} · ${me.laps||0} lap${me.laps===1?'':'s'}`:'Waiting at Gate A'} · ${me.tickets||0} upgrade ticket${me.tickets===1?'':'s'}</p>
+  const H=`<div class="ph-me"><button class="ph-av" type="button" data-ph="face" aria-label="${pf?'Change your photo':'Add your face'}">${dotHTML(me,'ph-dot big')}<span class="ph-cam">${CAM_ICON}</span></button><div><h2>${esc(me.name)}</h2><p>${me.started?`Square ${me.pos} · ${me.laps||0} lap${me.laps===1?'':'s'}`:'Waiting at Gate A'} · ${me.tickets||0} raffle ticket${me.tickets===1?'':'s'}</p>
       <div class="ph-tools"><button class="ph-chipbtn" type="button" data-ph="face"${PHF.busy?' disabled':''}>${pf?'Change photo':'Add your face'}</button>${pf?'<button class="ph-chipbtn ghost" type="button" data-ph="noface">Remove</button>':''}</div>${fm?`<div class="ph-face-msg">${esc(fm)}</div>`:pf?'':'<div class="ph-face-msg">Add a selfie and it rides on your traveler on the big screen.</div>'}</div></div>
     ${me.started?`<button class="ph-pass" type="button" data-ph="pass" aria-label="Open my boarding pass"><span class="pps-rb"></span><span class="pps-m"><span class="pps-k">My boarding pass</span><b>Square ${me.pos}</b><span class="pps-t">${esc(sty.name)}${sq.title&&sq.title!==sty.name?' · '+esc(sq.title):''}</span></span><span class="pps-r"><span class="pps-k">Seat</span><b>${me.pos}</b><span class="pps-open">Open</span></span></button>`:''}
-    ${note}<div class="ph-act">${act}</div>
+    ${note}<div class="ph-act">${steps}${act}</div>
     <h3 class="ph-sub">${me.started?'Where you landed':'The board'}</h3><div class="pm-card" id="pm-slot"></div>
     ${me.tickets?`<div class="ph-tix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div><b>You're in the year-end raffle</b><span>${me.tickets} raffle ticket${me.tickets===1?'':'s'}${(me.tk||[]).length?' · won '+me.tk.map(x=>fmtDate(x.d)+(x.sq!=null?' on #'+x.sq:'')).join(', '):''}</span><span>${megaSets().length>1?megaSets().length+' prizes are drawn the last studio Thursday of the year: '+esc(megaSets().map(x=>x.name).join(', ')):'Drawn the last studio Thursday of the year: '+esc(S.mega.name)}</span>${S.mega.next?`<span>Up next: ${esc(S.mega.next.name)} · ${esc(S.mega.next.when)}</span>`:''}${(S.mega.won||[]).some(x=>x.id===me.id)?`<b class="ph-tix-win">You won: ${esc(S.mega.won.find(x=>x.id===me.id).prize)}!</b>`:''}</div></div>`:''}
-    <h3 class="ph-sub">Your prizes</h3>${items.length?`<ul class="ph-prizes">${items.map(({x,i,kind})=>`<li class="${x.got?'got':''}"><b>${esc(x.c)}</b><span>${esc(fmtDate(x.d))}${x.sq!=null?` · square #${x.sq}`:''}</span><p>${x.got?'Collected. Enjoy!':esc(howTo(x.c))}</p>${x.got?'':`<button class="ph-got" data-got="${kind}:${i}">Host: mark collected</button>`}</li>`).join('')}</ul>`:'<p class="ph-msg">No prizes yet. Land on a gold square, a Terminal, or finish a Sketch or Coffee chat to win one.</p>'}
-    <p class="ph-msg small">Upgrade tickets: ${qt} in the ${esc(((S.quarters||QUARTERS)[cq.q-1]||QUARTERS[cq.q-1]).name)}, ${me.tickets||0} in the Final Boarding Call.</p>
+    <h3 class="ph-sub">Your prizes</h3>${items.length?`<ul class="ph-prizes">${items.map(({x,i,kind})=>`<li class="${x.got?'got':''}"><b>${esc(x.c)}</b><span>${esc(fmtDate(x.d))}${x.sq!=null?` · square #${x.sq}`:''}</span><p>${x.got?'Collected. Enjoy!':esc(howTo(x.c))}</p>${x.got?'':`<button class="ph-got" data-got="${kind}:${i}">Host: mark collected</button>`}</li>`).join('')}</ul>`:'<p class="ph-msg">No prizes yet. Gold squares and Terminals win prizes. Sketch, Trivia and Coffee chat squares pay out when you tap Done!</p>'}
+    <p class="ph-msg small">Raffle tickets: ${me.tickets||0} in the Final Boarding Call${qLive()?`, ${qt} in the ${esc(qLive().name)}`:''}. One per person each game day.</p>
     <button class="ph-link" data-ph="switch">Not ${esc(fn)}? Switch player</button>`;
   if(el._h!==H){el.innerHTML=H;el._h=H}
   const slot=$('#pm-slot');if(slot){const m=phMap();if(m.el.parentNode!==slot)slot.appendChild(m.el);pmUpdate(me)}
   const sel=$('#ph-sel');if(sel)sel.onchange=()=>{sel.dataset.v=sel.value}}
 $('#phone').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const me=myPid();
   if(t.dataset.pick){lsSet('hp-me',t.dataset.pick);if(ROOM)ROOM.presence({pid:t.dataset.pick}).catch(()=>{});renderPhone();return}
-  const ph=t.dataset.ph;if(ph==='switch'){lsSet('hp-me',null);phPick='';phCalled=null;renderPhone();return}
+  const ph=t.dataset.ph;if(ph==='how'){openHow();return}
+  if(ph==='switch'){lsSet('hp-me',null);phPick='';phCalled=null;renderPhone();return}
   if(ph==='board'){if(W3.skipped){lsSet('hp-mode','board');location.hash='';location.reload();return}setPhone(false);return}
   if(ph==='face'){if(!PHF.busy)$('#ph-face-in').click();return}
   if(ph==='noface'){setFace(me,null);PHF.msg='Photo removed.';phRefresh();return}
@@ -2874,7 +2987,7 @@ function showPass(ps,opt={}){const me=S.players.find(p=>p.id===ps.pid);if(!me)re
 function phonePass(L){if(L&&L.phase==='card'&&!$('#pp').hidden&&!phonePass.c){phonePass.c=1;clearTimeout(passT);passT=setTimeout(()=>{$('#pp').hidden=true;phonePass.c=0},2500)}if(!L||!L.pass||L.pass.pid!==myPid())return;const key=L.pass.pid+':'+L.pass.seat+':'+L.pass.at;if(key===passSeen)return;passSeen=key;showPass(L.pass)}
 $('#dock-qr').onclick=openQR;$('#qr-close').onclick=()=>{$('#qr-modal').hidden=true};$('#qr-modal').addEventListener('click',e=>{if(e.target.id==='qr-modal')$('#qr-modal').hidden=true});
 window.addEventListener('resize',renderQRCorner);$('#m-phone').onclick=menuGo(()=>setPhone(true));
-if(PHONE)setPhone(true);renderQRCorner();setInterval(renderQRCorner,60000);startRoom();
+if(PHONE){setPhone(true);if(!lsGet(HOW_SEEN))openHow()}renderQRCorner();setInterval(renderQRCorner,60000);startRoom();
 
 })();
 </script>
