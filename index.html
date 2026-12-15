@@ -478,6 +478,8 @@ body.phone-mode .hud-top,body.phone-mode .dock{visibility:hidden}
 .phh-top{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
 .phh-top h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0;flex:1}
 .phh-n{font-weight:900;font-size:14px}
+.phh-v{height:44px;padding:0 14px;border-radius:22px;border:3px solid var(--ink);background:var(--sun);font:inherit;font-weight:900;font-size:15px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}.phh-v[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.phh-cap{max-width:528px;width:calc(100% - 32px);margin:0 auto 4px;box-sizing:border-box;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:2px 2px 0 var(--ink)}.phh-cap b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .phh-x{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);font:inherit;font-weight:900;font-size:20px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
 .phh-deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.phh-deck::-webkit-scrollbar{display:none}
 .phh-card{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:6px 16px 8px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;overflow-y:auto}
@@ -2769,9 +2771,9 @@ function howCards(){const sets=megaSets().map(x=>String(x.name||'').replace(/^Tw
     {art:HOWART.raffle,t:'Win the big raffle',p:`You can earn one raffle ticket each game day, and at the last game of the year every turn in each raffle round wins one. The host hands you a paper ticket for each one, and the Final Boarding Call is drawn in person from those tickets at that game: ${names}.`}]}
 let HOWI=0;
 function openHow(at){const w=$('#ph-how');if(!w)return;const cards=howCards();HOWI=0;
-  w.innerHTML=`<div class="phh-top"><h2 id="phh-title">How to play</h2><span class="phh-n" id="phh-n" aria-live="polite"></span><button class="phh-x" type="button" data-hh="x" aria-label="Close How to play">&#10005;</button></div>
+  w.innerHTML=`<div class="phh-top"><h2 id="phh-title">How to play</h2><span class="phh-n" id="phh-n" aria-live="polite"></span><button class="phh-v" type="button" data-hh="v" aria-pressed="false">&#128264; Listen</button><button class="phh-x" type="button" data-hh="x" aria-label="Close How to play">&#10005;</button></div>
   <div class="phh-deck" id="phh-deck" tabindex="0" aria-label="How to play cards">${cards.map((c,i)=>`<section class="phh-card" aria-roledescription="card" aria-label="${i+1} of ${cards.length}: ${esc(c.t)}"><div class="phh-in"><div class="phh-art"><span class="phh-step" aria-hidden="true">${i+1}</span>${c.art}</div><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p></div></section>`).join('')}</div>
-  <div class="phh-foot"><button class="phh-b" type="button" data-hh="prev">Back</button><div class="phh-dots" aria-hidden="true">${cards.map(()=>'<i></i>').join('')}</div><button class="phh-b go" type="button" data-hh="next">Next</button></div>`;
+  <div class="phh-cap" id="phh-cap" aria-live="polite" hidden></div><div class="phh-foot"><button class="phh-b" type="button" data-hh="prev">Back</button><div class="phh-dots" aria-hidden="true">${cards.map(()=>'<i></i>').join('')}</div><button class="phh-b go" type="button" data-hh="next">Next</button></div>`;
   w.hidden=false;document.body.style.overflow='hidden';const d=$('#phh-deck');let raf=0;
   d.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(d.scrollLeft/Math.max(1,d.clientWidth));if(i!==HOWI){HOWI=i;howSync()}})},{passive:true});
   d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();howGo(HOWI+1)}else if(e.key==='ArrowLeft'){e.preventDefault();howGo(HOWI-1)}});
@@ -2780,8 +2782,15 @@ function howSync(){const w=$('#ph-how'),n=w.querySelectorAll('.phh-card').length
   w.querySelectorAll('.phh-dots i').forEach((x,i)=>x.classList.toggle('on',i===HOWI));
   w.querySelector('[data-hh="prev"]').disabled=HOWI===0;w.querySelector('[data-hh="next"]').textContent=HOWI>=n-1?"Let's fly":'Next'}
 function howGo(i,instant){const d=$('#phh-deck');if(!d)return;const n=d.children.length;if(i>=n){closeHow();return}i=Math.max(0,i);d.children[i].scrollIntoView({behavior:instant||RM?'auto':'smooth',block:'nearest',inline:'start'});HOWI=i;howSync()}
-function closeHow(){const w=$('#ph-how');if(!w||w.hidden)return;w.hidden=true;w.innerHTML='';document.body.style.overflow='';lsSet(HOW_SEEN,'1');const b=$('.ph-help');b&&b.focus({preventScroll:true})}
-$('#ph-how').addEventListener('click',e=>{const b=e.target.closest('[data-hh]');if(!b)return;const k=b.dataset.hh;if(k==='x')closeHow();else if(k==='prev')howGo(HOWI-1);else if(k==='next')howGo(HOWI+1)});
+let HV=false;
+function hvBtn(on){const b=document.querySelector('[data-hh="v"]');if(b){b.setAttribute('aria-pressed',String(on));b.innerHTML=on?'&#9632; Stop':'&#128264; Listen'}}
+function hvStop(){HV=false;tHush();hvBtn(false);const c=$('#phh-cap');if(c)c.hidden=true}
+function hvBeat(k){const B=tourBeats();if(!HV||k>=B.length){hvStop();return}const b=B[k],c=$('#phh-cap');
+  if(c){c.hidden=false;c.innerHTML=`<b>${esc(b.chip?b.chip[0]:'')} &middot; ${k+1} of ${B.length}</b>${esc(b.text)}`}
+  tPlay(k,b.text,()=>{if(HV)setTimeout(()=>hvBeat(k+1),600)})}
+function hvToggle(){if(HV){hvStop();return}HV=true;hvBtn(true);hvBeat(0)}
+function closeHow(){hvStop();const w=$('#ph-how');if(!w||w.hidden)return;w.hidden=true;w.innerHTML='';document.body.style.overflow='';lsSet(HOW_SEEN,'1');const b=$('.ph-help');b&&b.focus({preventScroll:true})}
+$('#ph-how').addEventListener('click',e=>{const b=e.target.closest('[data-hh]');if(!b)return;const k=b.dataset.hh;if(k==='x')closeHow();else if(k==='v')hvToggle();else if(k==='prev')howGo(HOWI-1);else if(k==='next')howGo(HOWI+1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ph-how').hidden)closeHow()});
 function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;const me=S.players.find(p=>p.id===myPid());
   const conn=ROOM&&ROOM.connected(),board=boardOnline();
