@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFD21F">
-<meta name="description" content="Studio 2 Aviation, the SCB Studio 2 Thursday happy hour board game.">
+<meta name="description" content="Studio 2 Aviation, the SCB Studio 2 happy hour board game.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <title>Studio 2 Aviation</title>
 <meta name="claude:search" content="Studio 2 Aviation is a bright, cartoon-style office board game shown on a TV, played by rolling from phones. Each player picks a name, taps Boarding call, rolls and stops a die, then reads the square they land on. Includes a swipeable picture guide to how to play, prizes and a year-end raffle.">
@@ -671,7 +671,7 @@ const TYPES={
   swap:{name:'Seat swap',fill:C.lav,fg:C.ink,icon:'swap',blurb:'Trade places with any player.'},
   tailwind:{name:'Tailwind',fill:C.orange,fg:C.ink,icon:'plane',blurb:'Jump ahead.'},
   goaround:{name:'Go-around',fill:C.pink,fg:C.ink,icon:'loop',blurb:'Circle back.'},
-  hold:{name:'Ground stop',fill:C.sky,fg:C.ink,icon:'stop',blurb:'Skip your next Thursday roll.'},
+  hold:{name:'Ground stop',fill:C.sky,fg:C.ink,icon:'stop',blurb:'Skip your next roll.'},
   raffle:{name:'Upgrade ticket',fill:C.paper,fg:C.ink,icon:'ticket',blurb:'Earn an upgrade ticket for the Final Boarding Call, our year-end drawing.',css:'linear-gradient(135deg,#E8262E 0 20%,#FF8A1E 20% 40%,#FFD21F 40% 60%,#14A04A 60% 80%,#1E5AD6 80%)',head:C.wash},
   blank:{name:'Cruising',fill:C.paper,fg:C.ink,icon:'cloud',blurb:'Blank square. Enjoy the view.'},
 };
@@ -880,7 +880,7 @@ const POOLS={
   swap:[T('raffle','Upgrade','')],
   terminal:[T('terminal','Terminal','')],
   raffle:[T('raffle','Upgrade','')],
-  hold:[T('hold','Weather hold','Thunderstorms over the field. Skip your next Thursday roll.'),T('hold','De-icing','Waiting on de-icing. Skip your next Thursday roll.')],
+  hold:[T('hold','Weather hold','Thunderstorms over the field. Skip your next roll.'),T('hold','De-icing','Waiting on de-icing. Skip your next roll.')],
   blank:['Clear skies.','Seatbelt sign is off.','Smooth air. Refill your water.','Window seat. Enjoy it.','Tray tables up.','Above the clouds.','Peanuts or pretzels?','The captain says hello.','Nap time.','Sunset out the window.'].map(t=>T('blank','Cruising',t)),
   tower:[T('tower','Tower','You have the tower. You are Studio Champion until someone else lands here.')],
 };
@@ -921,7 +921,7 @@ const prizeOf=t=>isMyst(t)?mystOf(t):(S.catalog.find(c=>c.id===t.prize)||S.catal
 const onSquare=(c,t)=>hasPrize(t)&&(t.prize===c.id||(t.prize==='mystery'&&poolOf(c)==='prize')||(t.prize==='mysterybig'&&poolOf(c)==='terminal'));
 const smallOK=n=>/coffee|tape/i.test(n||'');
 const hasSB=p=>!!p&&[...(p.perks||[]),...(p.cards||[])].some(x=>/sketchbook/i.test(x.c||''));
-function drawPrize(t,p){const td=today();if((p.cards||[]).some(x=>x.d===td))return{none:'limit'};
+function drawPrize(t,p){const td=today();if((p.cards||[]).filter(x=>x.d===td).length>=Math.max(1,rrRound()))return{none:'limit'};
   const mine=new Set((p.cards||[]).map(x=>x.c));
   for(const pool of (t.prize==='mysterybig'?['terminal','prize']:['prize'])){let it=S.catalog.filter(c=>poolOf(c)===pool&&drawW(c)>0&&(!p.small||smallOK(c.name)));if(!it.length)continue;
     const fresh=it.filter(c=>!mine.has(c.name));if(fresh.length)it=fresh;
@@ -1134,7 +1134,7 @@ function tilesSVG(skip){
     h+='</g>';});
   return h;}
 const logIt=m=>{S.log.unshift({d:today(),m});S.log=S.log.slice(0,60)};
-function nextPlayer(){const td=today(),n=S.players.length;if(!n)return;const i=S.players.findIndex(p=>p.id===S.current);for(let k=1;k<=n;k++){const q=S.players[(i+k)%n];if(q.lastRoll!==td){S.current=q.id;return}}}
+function nextPlayer(){rrNext();const td=today(),n=S.players.length;if(!n)return;const i=S.players.findIndex(p=>p.id===S.current);for(let k=1;k<=n;k++){const q=S.players[(i+k)%n];if(q.lastRoll!==td){S.current=q.id;return}}}
 function isJump(t,at){return(t.type==='tailwind'||t.type==='goaround')&&Number.isInteger(t.to)&&t.to>=0&&t.to<N&&t.to!==at}
 function stepForward(p,effects){p.pos=(p.pos+1)%N;if(p.pos===0){p.laps++;effects.push(`Passed Check-In. Passport stamp number ${p.laps}.`)}}
 function resolveLanding(p,n,effects){
@@ -1147,14 +1147,15 @@ function resolveLanding(p,n,effects){
   else if(hasPrize(t)){const pz=prizeFor(t,p);if(!pz.none){prize=pz;p.won=(p.won||0)+(+pz.est||0);(p.cards=p.cards||[]).push({d:today(),c:pz.name});summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at} and won: ${pz.name}.`}
     else{emptyPz=pz.none!=='limit';if(giveTicket(p,at)){outTix=true;effects.push(pz.none==='limit'?'You already won a prize today, so this one is a raffle ticket. Spread the love!':'Those prizes are all claimed, so you get a raffle ticket instead.');summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at} and won a raffle ticket${pz.none==='limit'?' (one prize per day)':' (prizes all claimed)'}.`}
       else{effects.push(pz.none==='limit'?'You already won a prize today. Spread the love!':'Those prizes are all claimed today.');summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at}${pz.none==='limit'?' (one prize per day)':' (prizes all claimed)'}.`}}}
-  else if(t.type==='hold'){p.hold=true;effects.push('Skip your next Thursday roll.')}
+  else if(t.type==='hold'){p.hold=true;effects.push('Skip your next roll.')}
   else if(t.type==='bonus'){effects.push('Roll again right now.')}
   // everyone's a winner: a turn that would end with nothing in hand gives a mini tape measure, if you haven't won anything yet today
-  const wonToday=(p.cards||[]).some(x=>x.d===today())||(p.perks||[]).some(x=>x.d===today());
+  const wonToday=[...(p.cards||[]),...(p.perks||[])].filter(x=>x.d===today()).length>=Math.max(1,rrRound());
   if(!prize&&!wonToday&&(t.type==='raffle'||t.type==='tower'||t.type==='start'||(isJump(t,at)&&!perkOf(S.tiles[p.pos]))||emptyPz)){
     const sb=(S.perks||[]).find(x=>x.id==='sketchbook'),tp=S.catalog.find(c=>c.id==='tape');let g=null,line='';
     if(sb&&!p.small&&!hasSB(p)&&takeStock(sb)){g=sb;line='Everyone wins today: take home a sketchbook and a sketch card too.'}else if(tp&&takeStock(tp)){g=tp;line='Everyone wins today: take home a mini tape measure too.'}
     if(g){prize=g;(p.cards=p.cards||[]).push({d:today(),c:g.name,gift:true});p.won=(p.won||0)+(+g.est||0);effects.push(line);summary+=` Boarding gift: ${g.name}.`}}
+  if(!outTix&&rrTicket(p,at)){outTix=true;effects.push(`Raffle round ${rrRound()}: every flight wins a raffle ticket for the Final Boarding Call.`);summary+=` Raffle round ticket.`}
   p.lastRoll=today();logIt(summary);return{at,prize,bonus:t.type==='bonus',swap:t.type==='swap',special:t.type==='terminal'&&!outTix,raffle:outTix}}
 const modal=$('#modal');let lastFocus=null;
 function showModal(){lastFocus=document.activeElement;modal.hidden=false;const f=modal.querySelector('input,select:not([disabled]),textarea,.sheet-foot button');f&&f.focus()}
@@ -1170,11 +1171,11 @@ function openTile(i,land){
   let b='';
   if(land)b+=`<p class="landed">${esc(land.name)} rolled a ${land.roll}.</p>`;
   if(!(land&&(land.prize||land.raffle)))b+=`<p class="prompt">${t.type==='raffle'?`Land here to earn an upgrade ticket for the Final Boarding Call, our year-end drawing. This year's First Class prize: ${esc(S.mega.name)}.`:pz?`${t.type==='terminal'?'Special prize. ':''}Land here to win: ${esc(pz.name)}.${pz.est?` Estimated value $${pz.est}.`:''}`:esc(t.text||ty.blurb)}</p>`;
-  if(t.type==='create')b+=SHOW_TELL.includes(t.title)?`<div class="effect"><span>Grab prompt card #${i} and bring your find to next Thursday's happy hour. The studio wants to see it.</span></div>`:`<div class="effect"><span>Grab prompt card #${i}, write <b>#${i}</b> on your sketch and keep the card in your sketchbook. At the end of the year the whole studio votes on the best one.</span></div>`;
+  if(t.type==='create')b+=SHOW_TELL.includes(t.title)?`<div class="effect"><span>Grab prompt card #${i} and bring your find to the next happy hour. The studio wants to see it.</span></div>`:`<div class="effect"><span>Grab prompt card #${i}, write <b>#${i}</b> on your sketch and keep the card in your sketchbook. At the end of the year the whole studio votes on the best one.</span></div>`;
   if(!land&&(t.type==='tailwind'||t.type==='goaround')&&Number.isInteger(t.to))b+=`<div class="effect">${t.type==='tailwind'?'Jumps ahead':'Goes back'} to square ${t.to}</div>`;
   if(!land&&t.type==='tower'&&S.champion)b+=`<div class="effect">Held by ${esc(S.champion.name)}</div>`;
   const sealed=land&&(land.prize||land.raffle);
-  if(land&&land.raffle){const pl=S.players.find(x=>x.id===land.pid),tk=pl?pl.tickets||0:1,all=S.players.reduce((a,x)=>a+(x.tickets||0),0);b+=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>Upgrade ticket</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div class="gc-amt">${tk} upgrade ticket${tk===1?'':'s'}</div></div><div class="gc-to">${qLive()?`In the ${esc(qLive().name)} this quarter and the Final Boarding Call at year end.`:'In the Final Boarding Call, our year-end drawing.'} One ticket per person each game day.</div></div>`}
+  if(land&&land.raffle){const pl=S.players.find(x=>x.id===land.pid),tk=pl?pl.tickets||0:1,all=S.players.reduce((a,x)=>a+(x.tickets||0),0);b+=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>Upgrade ticket</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div class="gc-amt">${tk} upgrade ticket${tk===1?'':'s'}</div></div><div class="gc-to">${qLive()?`In the ${esc(qLive().name)} this quarter and the Final Boarding Call at year end.`:'In the Final Boarding Call, our year-end drawing.'} ${rrOn()?`Raffle round ${rrRound()} of ${rrOf()}: one ticket per person each round.`:'One ticket per person each game day.'}</div></div>`}
   if(land&&land.prize){const pz=land.prize;b+=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>${land.special?'Special prize':'Prize pass'}</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${pz.icon}"/></svg><div class="gc-amt">${esc(pz.name)}</div></div><div class="gc-to">Won by ${esc(land.name)} · ${esc(fmtDate(today()))}${pz.est?` · est. $${pz.est}`:''}</div></div>`}
   const pk0=perkOf(t),pk=pk0&&pk0.id!=='sketchbook'&&(capped(pk0)||(typeof pk0.stock==='number'&&pk0.stock<=0))?((S.perks||[]).find(x=>x.id==='sketchbook')||pk0):pk0;const ownSB=!!(land&&pk&&pk.id==='sketchbook'&&hasSB(S.players.find(x=>x.id===land.pid)));
   if(pk&&ownSB)b+=`<div class="perk"><span class="sw" style="background:${C.sun}"><svg viewBox="0 0 24 24"><use href="#i-${pk.icon}"/></svg></span><div><span class="fk">Drawing task · tap Done! when it's drawn</span><b>Draw it in your sketchbook</b><span class="fk" style="display:block;margin-top:2px;text-transform:none;letter-spacing:0">You already won your sketchbook. This one earns a raffle ticket.</span></div></div>`;
@@ -1206,9 +1207,9 @@ function hostGive(pid,v){const p=S.players.find(x=>x.id===pid);if(!p||!v)return 
   logIt(`Host's pick: ${p.name} gets a ${it.name}.`);save();renderAll();toast(`${it.name} for ${p.name.split(/\s+/)[0]}`);return true}
 function collectPerk(pl,t,i,pk){let k=pk;if(pl.small&&!smallOK(k.name)){const tp=(S.catalog||[]).find(c=>c.id==='tape'),cf=(S.perks||[]).find(x=>x.id==='coffee');k=tp&&!capped(tp)&&(typeof tp.stock!=='number'||tp.stock>0)?tp:(cf||tp||k)}
   const sqName=`#${i} "${t.title||TYPES[t.type].name}"`,fn=pl.name.split(/\s+/)[0];
-  if(k.id==='sketchbook'&&hasSB(pl)){const tk=giveTicket(pl,i);(pl.perks=pl.perks||[]).push({d:today(),c:'Drawing',sq:i,t:t.title||'',k:t.type,draw:true});
+  if(k.id==='sketchbook'&&hasSB(pl)){const tk=!rrOn()&&giveTicket(pl,i);(pl.perks=pl.perks||[]).push({d:today(),c:'Drawing',sq:i,t:t.title||'',k:t.type,draw:true});
     logIt(`${pl.name} finished ${sqName}. They already have their sketchbook, so this one was a drawing task${tk?' and earned a raffle ticket':''}.`);toast(tk?`Drawing done: raffle ticket for ${fn}`:`Drawing done, ${fn}`);return null}
-  let got=takeStock(k);if(!got&&!pl.small&&k.id!=='sketchbook'&&!hasSB(pl)){const sb=(S.perks||[]).find(x=>x.id==='sketchbook');if(sb&&takeStock(sb)){k=sb;got=true}}if(!got){const tp=(S.catalog||[]).find(c=>c.id==='tape');if(tp&&takeStock(tp)){k=tp;got=true}}if(got)(pl.perks=pl.perks||[]).push({d:today(),c:k.name,sq:i,t:t.title||'',k:t.type});if(got&&['create','customs','social'].includes(t.type)){const tk=giveTicket(pl,i);logIt(`${pl.name} finished #${i} "${t.title||TYPES[t.type].name}" and collected a ${k.name}${tk?' and a raffle ticket':''}.`);toast(`${k.name}${tk?' + raffle ticket':''} for ${pl.name.split(/\s+/)[0]}`)}else if(got){logIt(`${pl.name} finished #${i} "${t.title||TYPES[t.type].name}" and collected a ${k.name}.`);toast(`${k.name} for ${pl.name.split(/\s+/)[0]}`)}else{const tk=giveTicket(pl,i);logIt(`${pl.name} finished #${i} "${t.title||TYPES[t.type].name}". Today's ${k.name} prizes are gone${tk?', so they got a raffle ticket':''}.`);toast(tk?`Raffle ticket for ${pl.name.split(/\s+/)[0]}`:`Today's ${k.name} prizes are all claimed`)}return got?k:null}
+  let got=takeStock(k);if(!got&&!pl.small&&k.id!=='sketchbook'&&!hasSB(pl)){const sb=(S.perks||[]).find(x=>x.id==='sketchbook');if(sb&&takeStock(sb)){k=sb;got=true}}if(!got){const tp=(S.catalog||[]).find(c=>c.id==='tape');if(tp&&takeStock(tp)){k=tp;got=true}}if(got)(pl.perks=pl.perks||[]).push({d:today(),c:k.name,sq:i,t:t.title||'',k:t.type});if(got&&['create','customs','social'].includes(t.type)){const tk=!rrOn()&&giveTicket(pl,i);logIt(`${pl.name} finished #${i} "${t.title||TYPES[t.type].name}" and collected a ${k.name}${tk?' and a raffle ticket':''}.`);toast(`${k.name}${tk?' + raffle ticket':''} for ${pl.name.split(/\s+/)[0]}`)}else if(got){logIt(`${pl.name} finished #${i} "${t.title||TYPES[t.type].name}" and collected a ${k.name}.`);toast(`${k.name} for ${pl.name.split(/\s+/)[0]}`)}else{const tk=!rrOn()&&giveTicket(pl,i);logIt(`${pl.name} finished #${i} "${t.title||TYPES[t.type].name}". Today's ${k.name} prizes are gone${tk?', so they got a raffle ticket':''}.`);toast(tk?`Raffle ticket for ${pl.name.split(/\s+/)[0]}`:`Today's ${k.name} prizes are all claimed`)}return got?k:null}
 function b2note(){const n=document.createElement('p');n.className='small';n.style.margin='0';n.textContent='Show this card to the game host to collect.';$('#m-body').appendChild(n)}
 function editTile(i){
   const t=S.tiles[i],ty=TYPES[t.type]||TYPES.blank;setHead(t.type,'Edit square',i===0?'START':'SQ '+i);
@@ -1293,12 +1294,20 @@ function plan800(st){if(!st.budget||st.budget.plan==='p800'||!Array.isArray(st.t
   st.budget.lines=P800.lines.map(l=>({id:uid(),note:'',...l}));st.budget.weeks=2;st.budget.attendance=100;st.budget.contingency=0;st.budget.plan='p800';return 1}
 // stock: a prize or reward with a count pays out until it runs out; after that the player gets an upgrade ticket instead
 function givenToday(name){const td=today();let n=0;(S.players||[]).forEach(p=>{(p.cards||[]).forEach(x=>{if(x.d===td&&x.c===name)n++});(p.perks||[]).forEach(x=>{if(x.d===td&&x.c===name)n++})});return n}
-const capped=o=>!!o&&typeof o.perDay==='number'&&givenToday(o.name)>=o.perDay;
+const capped=o=>!rrOn()&&!!o&&typeof o.perDay==='number'&&givenToday(o.name)>=o.perDay;
 function takeStock(o){if(!o)return true;if(capped(o))return false;if(typeof o.stock!=='number')return true;if(o.stock<=0)return false;o.stock--;return true}
 function tixCap(){return S.budget&&typeof S.budget.tixPerDay==='number'?S.budget.tixPerDay:null}
 function tixToday(){const td=today();return(S.players||[]).reduce((a,p)=>a+(p.tk||[]).filter(x=>x.d===td).length,0)}
-function canTicket(p){if(p&&p.small)return false;const c=tixCap(),td=today();if((p.tk||[]).some(x=>x.d===td))return false;return c==null||tixToday()<c}
-function giveTicket(p,sq){if(!canTicket(p))return false;p.tickets=(p.tickets||0)+1;const cq=curQ();p.qt=p.qt||{};p.qt[cq.key]=(p.qt[cq.key]||0)+1;(p.tk=p.tk||[]).push({d:today(),sq:sq??null});return true}
+function canTicket(p){if(p&&p.small)return false;const c=tixCap(),td=today();if(rrOn()){const r=rrRound();return!(p.tk||[]).some(x=>x.d===td&&(x.r||1)===r)}if((p.tk||[]).some(x=>x.d===td))return false;return c==null||tixToday()<c}
+function giveTicket(p,sq){if(!canTicket(p))return false;p.tickets=(p.tickets||0)+1;const cq=curQ();p.qt=p.qt||{};p.qt[cq.key]=(p.qt[cq.key]||0)+1;const e={d:today(),sq:sq??null};if(rrOn())e.r=rrRound();(p.tk=p.tk||[]).push(e);return true}
+// raffle rounds: the last game of the year plays in rounds; every turn in a round wins a raffle ticket, and prize limits lift so every prize goes home
+const RR_DAY='2026-12-16';let rrQuiet=false;
+function rrOn(){return!!(S&&S.rr&&S.rr.d===today())}
+function rrRound(){return rrOn()?Math.max(1,+S.rr.round||1):0}
+function rrOf(){return rrOn()?Math.max(1,+S.rr.rounds||2):0}
+function rrTicket(p,sq){if(!rrOn()||rrQuiet||!p||p.small)return false;return giveTicket(p,sq)}
+function rrNext(force){if(!rrOn())return false;const td=today(),r=rrRound();if(r>=rrOf())return false;if(!force&&S.players.some(x=>x.lastRoll!==td))return false;
+  S.rr.round=r+1;S.players.forEach(x=>{if(x.lastRoll===td)x.lastRoll=null});logIt(`Raffle round ${r+1} of ${rrOf()} is boarding. Everyone flies again.`);if(typeof toast==='function')toast(`Round ${r+1}! Everyone rolls again`);return true}
 function drawR1(st){if(!st.budget||st.budget.plan!=='p800'||st.budget.draw==='r1'||!Array.isArray(st.catalog))return 0;
   const W={tape:['prize',1],book101:['prize',3],bookud:['prize',3],pens:['terminal',1],coffee25:['terminal',1]};
   st.catalog.forEach(c=>{const w=W[c.id];if(w){c.pool=w[0];c.weight=w[1]}});
@@ -1431,6 +1440,7 @@ function normalize(){
   if(!Array.isArray(S.tiles)||S.tiles.length!==N)S.tiles=buildTiles();
   if(!Array.isArray(S.log))S.log=[];
   S.players.forEach(p=>{p.tickets=p.tickets||0;if(p.started==null)p.started=!!(p.lastRoll||p.laps||p.pos)});
+  if(!S.rr)S.rr={d:RR_DAY,rounds:2,round:1};
   if(!S.mega||!S.mega.name)S.mega={name:'LEGO Architecture Notre-Dame de Paris',est:230};
   if(S.mega.name==='LEGO Architecture large set'&&S.mega.est===250){S.mega.name='LEGO Architecture Notre-Dame de Paris';S.mega.est=230}
   S.catalog.forEach(c=>{if(c.id==='lego'&&c.est===60)c.est=80;if(c.id==='book'&&c.est===40)c.est=43});
@@ -1954,7 +1964,7 @@ function animRunway(dt,T2){if(!W3.rw)return;(W3.airAnim||[]).forEach(f=>f(T2));
 function bannerTex(){const k=document.createElement('canvas');k.width=1280;k.height=220;const x=k.getContext('2d');
   x.fillStyle=C.paper;x.fillRect(0,0,1280,220);x.lineWidth=14;x.strokeStyle=C.ink;x.strokeRect(7,7,1266,206);
   RB.forEach((c,i)=>{x.fillStyle=c;x.fillRect(14+i*157,14,157,16);x.fillRect(14+i*157,190,157,16)});
-  const msg='STUDIO 2 AVIATION  ·  THURSDAY GAME DAY';x.font='900 84px "Arial Black", Gabarito, sans-serif';x.textBaseline='middle';
+  const msg='STUDIO 2 AVIATION  ·  HAPPY HOUR GAME DAY';x.font='900 84px "Arial Black", Gabarito, sans-serif';x.textBaseline='middle';
   let w=x.measureText(msg).width,sc=Math.min(1,1180/w);x.save();x.translate(640,112);x.scale(sc,1);let cx=-w/2;
   [...msg].forEach((ch,i)=>{const cw=x.measureText(ch).width;x.lineWidth=12;x.strokeStyle=C.ink;x.strokeText(ch,cx,0);x.fillStyle=ch.trim()?RB[i%RB.length]:C.ink;x.fillText(ch,cx,0);cx+=cw});x.restore();
   const t=new THREE.CanvasTexture(k);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
@@ -2108,10 +2118,10 @@ function renderHud(){
   const p=curPlayer();$('#who-dot').style.background=p?p.color:C.paper;$('#who-name').textContent=p?p.name:'Add a player';
   const td=today(),rolled=S.players.filter(x=>x.lastRoll===td).length,dn=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
   const live=syncState==='live'||syncState==='new';
-  $('#today-pill').innerHTML=`<span class="sd${live?'':' off'}" title="${live?'Saved for everyone':'Saved on this device'}"></span>${esc(dn)} · ${rolled} of ${S.players.length} rolled`;
+  $('#today-pill').innerHTML=`<span class="sd${live?'':' off'}" title="${live?'Saved for everyone':'Saved on this device'}"></span>${esc(dn)}${rrOn()?` · Raffle round ${rrRound()} of ${rrOf()}`:''} · ${rolled} of ${S.players.length} rolled`;
   const ch=$('#champ-pill');if(S.champion){ch.hidden=false;ch.innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tower"/></svg>Champion: ${esc(S.champion.name)}`}else ch.hidden=true;
   const left=S.players.filter(x=>x.lastRoll!==td).length;
-  if(!busy){if(!left)setMsg('Everyone has rolled today. See you next Thursday!');
+  if(!busy){if(!left)setMsg(rrOn()?'Every round has flown and every flight won a raffle ticket. Time for the Final Boarding Call!':'Everyone has rolled today. See you next game day!');
     else if(p&&p.lastRoll===td)setMsg(`${p.name.split(/\s+/)[0]} already rolled. Tap the name to pick who's next.`);
     else if(p)setMsg(p.hold?`${p.name} is on a ground stop: tap Roll to sit this one out.`:p.started?`Up next: ${p.name}. Tap Roll!`:`Up next: ${p.name}, boarding from Gate A. Tap Roll!`);
     else setMsg('Add players in the Back Room.')}
@@ -2191,7 +2201,7 @@ async function doRoll(opt){
   if(busy)return;const p=curPlayer();if(!p){toast('Add a player first');return}
   if(p.lastRoll===today()&&!(opt&&opt.bonus)&&!editMode){toast(`${p.name.split(/\s+/)[0]} already rolled today. Pick who's next.`);openPicker();return}
   busy=true;$('#btn-roll').disabled=true;
-  if(p.hold){p.hold=false;p.lastRoll=today();logIt(`${p.name} sat out a ground stop.`);setMsg(`Ground stop. ${p.name} sits out this Thursday.`);nextPlayer();endRoll();return}
+  if(p.hold){p.hold=false;const rt=rrTicket(p,p.pos);p.lastRoll=today();logIt(`${p.name} sat out a ground stop${rt?' and still got the round\'s raffle ticket':''}.`);setMsg(`Ground stop. ${p.name} sits out this turn${rt?', but still wins a raffle ticket':''}.`);nextPlayer();endRoll();return}
   const first=!p.started;
   const fn=p.name.split(/\s+/)[0];setMsg(`Tap the die to stop it, ${fn}!`);
   const n=1+rand(6);await rollDie(n);
@@ -2225,13 +2235,13 @@ $('#btn-roll').addEventListener('click',()=>doRoll());
 function rollEveryone(){
   if(busy)return;const t=today(),left=S.players.filter(p=>p.lastRoll!==t);
   if(!left.length){toast('Everyone has rolled today');return}
-  left.forEach(p=>{
+  rrQuiet=true;left.forEach(p=>{
     if(p.hold){p.hold=false;p.lastRoll=t;logIt(`${p.name} sat out a ground stop.`);return}
     if(!p.started){p.pos=boardingSeat();p.started=true;logIt(`${p.name} boarded at seat ${p.pos}.`)}
     for(let leg=0;leg<2;leg++){const n=1+rand(6),eff=[];for(let k=0;k<n;k++)stepForward(p,eff);const r=resolveLanding(p,n,eff);
       if(r.swap){const o=S.players.filter(x=>x!==p);if(o.length){const q=o[rand(o.length)];if(!q.started){q.pos=boardingSeat();q.started=true}[p.pos,q.pos]=[q.pos,p.pos];logIt(`${p.name} swapped seats with ${q.name}.`)}}
       if(!r.bonus)break}});
-  save();syncPieces();renderHud();if(drawerOpen)renderTab();toast(`Rolled for ${left.length} player${left.length===1?'':'s'}`)}
+  rrQuiet=false;rrNext();save();syncPieces();renderHud();if(drawerOpen)renderTab();toast(`Rolled for ${left.length} player${left.length===1?'':'s'}`)}
 
 /* ---------- player picker ---------- */
 function openPicker(){
@@ -2323,7 +2333,7 @@ function renderTab(){
     rows.sort((a,b)=>(a.x.sq??999)-(b.x.sq??999)||String(a.x.d).localeCompare(b.x.d));const ppl=new Set(rows.map(r=>r.p.id)).size;
     const qKey=d=>{const t=new Date(String(d)+'T12:00:00');return isNaN(t)?'':`${t.getFullYear()}-Q${Math.floor(t.getMonth()/3)+1}`},cqk=curQ().key,inQ=rows.filter(r=>qKey(r.x.d)===cqk).length;
     h+=`<div class="stat-row"><div class="stat"><b>${rows.length}</b><span>This year</span></div><div class="stat"><b>${inQ}</b><span>This season</span></div><div class="stat"><b>${ppl}</b><span>Artists</span></div></div>
-      <p class="small">Every Sketch square has a numbered prompt card. Players write the square number on their drawing and keep the card in their sketchbook. Two votes: at the end of each quarter, pick the <b>Sketch of the Season</b> from that quarter's sketches. On the last Thursday of the year, line every sketch up by number and vote for <b>Best Sketch of the Year</b>.</p>
+      <p class="small">Every Sketch square has a numbered prompt card. Players write the square number on their drawing and keep the card in their sketchbook. Two votes: at the end of each quarter, pick the <b>Sketch of the Season</b> from that quarter's sketches. At the last game of the year, line every sketch up by number and vote for <b>Best Sketch of the Year</b>.</p>
       <ol class="log">${rows.map(r=>`<li><time>${esc(fmtDate(r.x.d))}</time><b>#${r.x.sq??'?'}</b> ${esc(r.x.t||'Sketch')}${qKey(r.x.d)?` <span class="tagp${qKey(r.x.d)===cqk?' done':''}">${qKey(r.x.d).slice(5)}</span>`:''} · <span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.p.color};border:2px solid #141414;vertical-align:middle"></span> ${esc(r.p.name)}</li>`).join('')||'<li>No sketches yet. They show up here when someone taps Done! Collect on a Sketch square.</li>'}</ol>`}
   if(tab==='log')h+=`<ol class="log">${S.log.slice(0,60).map(l=>`<li><time>${esc(fmtDate(l.d))}</time>${esc(l.m)}</li>`).join('')||'<li>No flights yet. Roll to start the log.</li>'}</ol>`;
   if(tab==='prizes'){
@@ -2337,7 +2347,7 @@ function renderTab(){
     const idx=S.catalog.map((c,i)=>[c,i]);
     const tix=S.players.filter(p=>p.tickets).sort((a,b)=>b.tickets-a.tickets),allT=tix.reduce((a,p)=>a+p.tickets,0),rq=S.tiles.map((t,i)=>t.type==='raffle'?i:-1).filter(i=>i>=0);
     const cq=curQ(),Q=qOf(cq.q),qt=S.players.filter(p=>p.qt&&p.qt[cq.key]).sort((a,b)=>b.qt[cq.key]-a.qt[cq.key]),qAll=qt.reduce((a,p)=>a+p.qt[cq.key],0);
-    if(!QDRAWS){h+=`<div class="dsec"><h3>Raffle drawings</h3><p class="small" style="margin:0 0 10px">This year there is one drawing: the Final Boarding Call on the last studio Thursday of the year. Every raffle ticket goes into it. One ticket per person each game day.</p>
+    if(!QDRAWS){h+=`<div class="dsec"><h3>Raffle drawings</h3><p class="small" style="margin:0 0 10px">This year there is one drawing: the Final Boarding Call at the last game of the year. Every raffle ticket goes into it. ${rrOn()?'Raffle rounds today: every turn wins a ticket, one per person each round.':'One ticket per person each game day.'}</p>
       <ul class="pzl">${S.quarters.map((x,i)=>`<li class="pz">${sw(C.wash,C.ink,'ticket')}${editMode?`<input data-q-name="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Draw name"><input data-q-est="${i}" value="${x.est||0}" inputmode="numeric" class="est" aria-label="Estimated value in dollars"><span></span><span class="pz-sq" style="grid-column:2/5"><input data-q-prize="${i}" value="${esc(x.prize)}" maxlength="50" aria-label="Prize"></span>`:`<span class="pz-n">Q${x.q} 2027</span><span class="pz-sq">Space saved for a 2027 drawing</span>`}</li>`).join('')}</ul></div>`}
     else{h+=`<div class="dsec"><h3>Upgrade ticket drawings</h3><p class="small" style="margin:0 0 10px">Every upgrade ticket goes into this quarter's seasonal draw and the year-end Final Boarding Call. No limit on tickets: land on an upgrade square as often as you can.</p>
       <div class="raffle-hero" style="margin-bottom:12px"><div><span class="small" style="margin:0;opacity:.8">This quarter · ${esc(cq.key.replace('-',' '))}</span><b class="big">${esc(Q.name)}</b><p style="margin:4px 0 0;font-weight:800">${esc(Q.prize)}</p>
@@ -2346,9 +2356,9 @@ function renderTab(){
       ${qt.length?`<ul class="odds">${qt.slice(0,8).map(p=>`<li><span class="dot" style="background:${p.color}"></span><span style="min-width:0;flex:0 1 9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><span class="bar"><i style="width:${Math.round(p.qt[cq.key]/qAll*100)}%"></i></span><span class="pct">${Math.round(p.qt[cq.key]/qAll*100)}%</span></li>`).join('')}</ul>`:''}
       ${editMode&&qAll?`<div style="margin-top:10px"><button class="btn btn-sm btn-ink" type="button" id="draw-q">${armed==='drawq'?'Tap again to draw':'Draw this quarter\'s winner'}</button></div>`:''}</div></div>
       <ul class="pzl">${S.quarters.map((x,i)=>`<li class="pz">${sw(x.q===cq.q?C.pink:C.wash,C.ink,'ticket')}${editMode?`<input data-q-name="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Draw name"><input data-q-est="${i}" value="${x.est||0}" inputmode="numeric" class="est" aria-label="Estimated value in dollars"><span></span><span class="pz-sq" style="grid-column:2/5"><input data-q-prize="${i}" value="${esc(x.prize)}" maxlength="50" aria-label="Prize"></span>`:`<span class="pz-n">Q${x.q} · ${esc(x.name)}</span><span class="pz-v"${unlocked?'':' hidden'}>$${x.est||0}</span><span class="pz-sq">${esc(x.prize)}${x.winner?` · won by ${esc(x.winner.name)}`:x.q===cq.q?' · drawing now':''}</span>`}</li>`).join('')}</ul></div>`;}
-    h+=`<div class="dsec"><h3>Final Boarding Call</h3><div class="raffle-hero"><div><span class="small" style="margin:0;opacity:.8">${megaSets().length>1?megaSets().length+' grand prizes':'First Class prize'}, drawn the last studio Thursday of the year</span>
+    h+=`<div class="dsec"><h3>Final Boarding Call</h3><div class="raffle-hero"><div><span class="small" style="margin:0;opacity:.8">${megaSets().length>1?megaSets().length+' grand prizes':'First Class prize'}, drawn at the last game of the year</span>
       ${megaSets().map((x,i)=>{const w=(S.mega.won||[])[i];return editMode?`<div class="field" style="margin-top:6px"><label for="mg-n${i}">${ORD[i]||'Next'} prize</label><input id="mg-n${i}" data-mg-name="${i}" value="${esc(x.name)}" maxlength="60"></div><div class="field" style="margin-top:4px"><label for="mg-e${i}">Estimated value ($)</label><input id="mg-e${i}" data-mg-est="${i}" value="${x.est||0}" inputmode="numeric"></div>`:`<b class="big" style="display:block">${megaSets().length>1?ORD[i]+': ':''}${esc(x.name)}</b>${w?`<span class="small" style="display:block;margin:0 0 4px;font-weight:900">Won by ${esc(w.name)}</span>`:''}`}).join('')}${S.mega.next?`<span class="small" style="display:block;margin:6px 0 0;font-weight:800">Up next: ${esc(S.mega.next.name)} · ${esc(S.mega.next.when)}</span>`:''}
-      <p class="small" style="margin-top:6px">Finish a Sketch, Trivia or Coffee chat square, or land on an upgrade square (${rq.length?'squares '+rq.join(', '):'none on the board yet'}) to win a raffle ticket. One ticket per person each game day.${tixCap()!=null?` Only ${tixCap()} tickets in all each game day.`:''} ${allT} ticket${allT===1?'':'s'} in the drawing.</p>
+      <p class="small" style="margin-top:6px">Finish a Sketch, Trivia or Coffee chat square, or land on an upgrade square (${rq.length?'squares '+rq.join(', '):'none on the board yet'}) to win a raffle ticket. ${rrOn()?`Raffle rounds today: every turn wins a ticket, one per person each round.`:`One ticket per person each game day.`}${!rrOn()&&tixCap()!=null?` Only ${tixCap()} tickets in all each game day.`:''} ${allT} ticket${allT===1?'':'s'} in the drawing.</p>
       ${S.raffleWinner&&megaSets().length===1?`<p style="margin:8px 0 0;font-weight:900">Winner: ${esc(S.raffleWinner.name)} · ${esc(fmtDate(S.raffleWinner.d))}</p>`:''}
       ${tix.length?`<ul class="odds">${tix.slice(0,10).map(p=>`<li><span class="dot" style="background:${p.color}"></span><span style="min-width:0;flex:0 1 9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><span class="bar"><i style="width:${Math.round(p.tickets/allT*100)}%"></i></span><span class="pct">${Math.round(p.tickets/allT*100)}%</span></li>`).join('')}</ul>`:''}
       ${editMode&&allT&&(S.mega.won||[]).length<megaSets().length?`<div style="margin-top:10px"><button class="btn btn-sm btn-ink" type="button" id="draw-raffle">${armed==='draw'?'Tap again to draw':megaSets().length>1?`Draw the ${ORD[(S.mega.won||[]).length]} prize`:'Draw the winner'}</button></div>`:''}</div></div></div>`;
@@ -2366,12 +2376,12 @@ function renderTab(){
       <li><b>First roll only:</b> your piece leaves Gate A with a boarding pass to a random seat.</li>
       <li><b>Watch your piece hop</b> one square per number, then the square lights up.</li>
       <li><b>Read your card.</b> Prizes open as a sealed pass: tap it. Tasks: do it, then tap <b>Done! Collect</b>.</li>
-      <li>The bar shows who's up next. One roll per person each Thursday, and one prize per person a day.</li></ol>
+      <li>The bar shows who's up next. One roll per person each game day, and one prize per person a day. At the last game, everyone rolls two raffle rounds.</li></ol>
       <p class="small">Glowing rings on the board mark the good stuff: gold for prizes, orange for Terminal specials, pink for upgrade tickets.</p></div>
     <div class="dsec rules">
-      <div class="rule r1"><div class="big">THU</div><h4>One roll every Thursday</h4><p>Everyone waits at Gate A until their first roll, then drops onto the board. One roll each Thursday after that.</p></div>
+      <div class="rule r1"><div class="big">1×</div><h4>One roll each game day</h4><p>Everyone waits at Gate A until their first roll, then drops onto the board. One roll each game day after that.</p></div>
       <div class="rule" style="background:${TYPES.raffle.css}"><div class="big">TIX</div><h4 style="text-shadow:0 0 6px #141414">Raffle tickets</h4><p style="text-shadow:0 0 6px #141414">Rainbow Upgrade squares, plus finished Sketch, Trivia and Coffee chat squares, earn raffle tickets: one per person each game day. Every ticket goes into the Final Boarding Call at year end (${esc(megaSets().map(x=>String(x.name).replace(/^Two /,'two ')).join(', '))}).</p></div>
-      <div class="rule" style="background:${C.lime}"><div class="big">ART</div><h4>Two sketch awards</h4><p><b>Sketch of the Season:</b> at the end of each quarter the studio votes on that season's sketches. <b>Best Sketch of the Year:</b> on the last Thursday of the year every sketch competes for the grand prize.</p></div>
+      <div class="rule" style="background:${C.lime}"><div class="big">ART</div><h4>Two sketch awards</h4><p><b>Sketch of the Season:</b> at the end of each quarter the studio votes on that season's sketches. <b>Best Sketch of the Year:</b> at the last game of the year every sketch competes for the grand prize.</p></div>
       <div class="rule r2"><div class="big">${G.count}×</div><h4>No finish line</h4><p>${N} squares on a looping taxiway with a bridge at every crossing. Pass Check-In and keep going.</p></div>
       <div class="rule r5"><div class="big">T1–T3</div><h4>Terminals pay out big</h4><p>Three Terminal squares hold the special prizes.</p></div>
       <div class="rule r3"><div class="big">TWR</div><h4>Take the tower</h4><p>Land on a Control Tower and you are Studio Champion until someone else lands there.</p></div>
@@ -2386,6 +2396,7 @@ function renderTab(){
       <div class="set-item"><div><b>Roll for everyone left today</b><p>Handy at the end of the day for anyone who missed their turn.</p></div><button class="btn btn-sm" type="button" id="s-all">Roll</button></div>
       <div class="set-item"><div><b>This is the studio screen</b><p>${isMain()?'This screen runs the game, even if the link is open somewhere else.':'Turn on for the TV. It stays in charge of the game, even if someone opens the link on a laptop.'}</p></div><button class="btn btn-sm" type="button" id="s-main">${isMain()?'On':'Turn on'}</button></div>
       <div class="set-item"><div><b>Full screen</b><p>Great for the studio TV.</p></div><button class="btn btn-sm" type="button" id="s-fs">Go</button></div>
+      <div class="set-item"><div><b>Raffle rounds${rrOn()?`: round ${rrRound()} of ${rrOf()}`:''}</b><p>${rrOn()?`On today. Every turn wins a raffle ticket, one per person each round, and prize limits are lifted so every prize goes home. The next round starts by itself once everyone has flown.`:`For the last game of the year: everyone rolls ${(S.rr&&S.rr.rounds)||2} rounds and every turn wins a raffle ticket.`}</p></div>${rrOn()&&rrRound()<rrOf()?`<button class="btn btn-sm" type="button" id="s-rrnext">${armed==='rrnext'?'Tap to confirm':'Start round '+(rrRound()+1)}</button>`:''}${editMode?`<button class="btn btn-sm" type="button" id="s-rr">${rrOn()?'Turn off':'Turn on today'}</button>`:''}</div>
       ${editMode?`<div class="set-item"><div><b>Roll again today</b><p>For test runs. Everyone who already rolled today gets another turn. Their squares and prizes stay.</p></div><button class="btn btn-sm" type="button" id="s-again">${armed==='again'?'Tap to confirm':'Reset'}</button></div>`:''}${editMode?`<div class="set-item"><div><b>New season</b><p>Everyone back to Gate A in the terminal. Clears the log, champion, prize tallies, and raffle tickets. Squares and prizes stay.</p></div><button class="btn btn-sm" type="button" id="s-season">${armed==='season'?'Tap to confirm':'Start'}</button></div>
       <div class="set-item"><div><b>Reset everything</b><p>Fresh board, default prizes, and the full Studio 2 roster.</p></div><button class="btn btn-sm btn-danger" type="button" id="s-reset">${armed==='reset'?'Tap to confirm':'Reset'}</button></div>`:''}
     </div>`;
@@ -2412,6 +2423,8 @@ function renderTab(){
   on('#s-fs',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Full screen is not available here')}});
   on('#s-edit',()=>{if(editMode){setEdit(false);toast('Edit mode off')}else requireUnlock(()=>{setEdit(true);toast('Edit mode on. Tap any square to change it.')})});
   on('#s-main',()=>{const v=!isMain();lsSet('hp-main',v?'1':null);if(ROOM)ROOM.presence({since:effSince()}).catch(()=>{});renderTab();toast(v?'This is now the studio screen':'Studio screen turned off')});
+  on('#s-rrnext',()=>{if(armed!=='rrnext'){armed='rrnext';renderTab();return}armed=null;if(rrNext(true)){lastSent='';nextPlayer();save();renderHud()}renderTab()});
+  on('#s-rr',()=>{if(rrOn())S.rr.d=null;else S.rr={d:today(),rounds:(S.rr&&S.rr.rounds)||2,round:1};save();renderHud();renderTab();toast(rrOn()?'Raffle rounds are on for today':'Raffle rounds are off')});
   on('#s-again',()=>{if(armed!=='again'){armed='again';renderTab();return}armed=null;const td=today();let n=0;S.players.forEach(p=>{if(p.lastRoll===td){p.lastRoll=null;n++}});save();renderHud();renderTab();lastSent='';toast(n?`${n} player${n===1?'':'s'} can roll again`:'Nobody has rolled today')});
   on('#s-season',()=>{if(armed!=='season'){armed='season';renderTab();return}armed=null;S.players.forEach(p=>{p.pos=0;p.laps=0;p.hold=false;p.lastRoll=null;p.won=0;p.cards=[];p.perks=[];p.started=false;p.tickets=0;p.qt={}});S.log=[];S.champion=null;S.raffleWinner=null;if(S.mega)S.mega.won=[];S.quarters.forEach(x=>x.winner=null);save();syncPieces();renderHud();renderTab();toast('New season started')});
   on('#s-reset',()=>{if(armed!=='reset'){armed='reset';renderTab();return}armed=null;S=null;S=sample();normalize();save();renderAll();toast('Everything reset')});}
@@ -2516,7 +2529,7 @@ function gwItems(){const ICON2KIND={tape:'tape',book:'book',pin:'pin',spa:'spa',
     const champ=/champion/i.test(ttl),ff=/frequent/i.test(ttl),sk=/sketch/i.test(ttl);
     if(sk&&(l.per==='quarter'||/season/i.test(ttl))){seasonSk.push(R(l,'',{tag:'Seasonal sketch award',kind:'sketch',title:ttl,sub:prize?prize[0].toUpperCase()+prize.slice(1):'',blurb:'At the end of every quarter the studio votes on that season\'s sketches. Four chances a year to win.',how:'Studio vote each quarter',meta:'Every Sketch square this season counts',bg:C.pink,acc:C.sun}));return}
     grand.push(R(l,ff?'ff':'',{tag:'Grand prize',kind:champ?'trophy':ff?'passport':sk?'sketch':'gift',title:ttl,sub:prize?prize[0].toUpperCase()+prize.slice(1):'',
-      blurb:champ?'Hold a Control Tower when the year ends and you are the Studio Champion.':ff?'Fly the most laps around the board this year.':sk?'The big one. On the last Thursday of the year every sketch goes up on the wall and the whole studio votes on the best drawing.':'A year-end grand prize.',
+      blurb:champ?'Hold a Control Tower when the year ends and you are the Studio Champion.':ff?'Fly the most laps around the board this year.':sk?'The big one. At the last game of the year every sketch goes up on the wall and the whole studio votes on the best drawing.':'A year-end grand prize.',
       how:sk?'Studio vote at year end':paren?paren[0].toUpperCase()+paren.slice(1):'Year-end award',
       meta:champ?(S.champion?`Holding it now: ${S.champion.name}`:'Up for grabs'):ff&&lapLead&&lapLead.laps?`Leading: ${lapLead.name} (${lapLead.laps} lap${lapLead.laps===1?'':'s'})`:sk?'Every sketch of the year is in the running':'Up for grabs',bg:champ?C.purple:sk?C.green:C.sky,acc:C.sun,gold:true}))});
   secs.push({id:'grand',name:'Grand prizes',note:'Awarded at the end of the year.',items:grand});
@@ -2595,7 +2608,7 @@ const emit=(t,d)=>{if(ROOM)ROOM.emit(t,d).catch(()=>{})};
 // ---- host side (the big screen)
 function hostRoll(d){const p=S.players.find(x=>x.id===d.pid);if(!p)return;
   if(curRemote===p.id||hostQ.includes(p.id))return;
-  if(p.lastRoll===today()&&!editMode){emit('st',{...hostState(),note:{pid:p.id,text:`${p.name.split(/\s+/)[0]} already flew today. See you next Thursday!`}});return}
+  if(p.lastRoll===today()&&!editMode){emit('st',{...hostState(),note:{pid:p.id,text:`${p.name.split(/\s+/)[0]} ${rrOn()&&rrRound()<rrOf()?'already flew this round. Round '+(rrRound()+1)+' starts once everyone has flown.':'already flew today. See you next game day!'}`}});return}
   if(busy||!modal.hidden||curRemote){hostQ.push(p.id);lastSent='';return}
   hostStart(p.id)}
 function hostStart(pid){const p=S.players.find(x=>x.id===pid);if(!p)return;curRemote=pid;S.current=pid;renderHud();if(drawerOpen)closeDrawer&&closeDrawer();if(gwOpen)closeGiftWall();lastSent='';doRoll()}
@@ -2696,8 +2709,8 @@ function howCards(){const sets=megaSets().map(x=>String(x.name||'').replace(/^Tw
     {art:HOWART.call,t:'Tap Boarding call',p:'Your face pops up on the big screen, so the studio knows it is your turn.'},
     {art:HOWART.roll,t:'Roll, then STOP',p:'Tap Roll. The die spins on the big screen. Tap STOP THE DIE and your piece hops ahead.'},
     {art:leg,t:'Read your square',p:'Your card shows up on your phone. Sketch, Trivia and Coffee chat also earn a raffle ticket when you tap Done!'},
-    {art:HOWART.prize,t:'Collect your prize',p:'Show your phone to the host to pick it up. One roll each Thursday, and one prize per person a day.'},
-    {art:HOWART.raffle,t:'Win the big raffle',p:`You can earn one raffle ticket each Thursday. They all go into the Final Boarding Call, drawn the last studio Thursday of the year: ${names}.`}]}
+    {art:HOWART.prize,t:'Collect your prize',p:'Show your phone to the host to pick it up. One roll each game day, and one prize per person a day.'},
+    {art:HOWART.raffle,t:'Win the big raffle',p:`You can earn one raffle ticket each game day, and at the last game of the year every turn in each raffle round wins one. They all go into the Final Boarding Call, drawn at that game: ${names}.`}]}
 let HOWI=0;
 function openHow(at){const w=$('#ph-how');if(!w)return;const cards=howCards();HOWI=0;
   w.innerHTML=`<div class="phh-top"><h2 id="phh-title">How to play</h2><span class="phh-n" id="phh-n" aria-live="polite"></span><button class="phh-x" type="button" data-hh="x" aria-label="Close How to play">&#10005;</button></div>
@@ -2735,8 +2748,8 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
       ${c.sel?`<select id="ph-sel">${c.sel.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`:''}
       <div class="ph-btns">${c.btns.map(b=>`<button class="ph-btn${b.id==='m-close'?' ink':''}" data-act="${esc(b.id)}"${b.dis?' disabled':''}>${esc(b.label)}</button>`).join('')}</div></div>`}
   else if(inQ>=0)act=`<div class="ph-watch">You're in line: ${inQ+1}${inQ===0?' (next up!)':''}</div>`;
-  else if(flew)act=`<div class="ph-watch">You flew today. See you next Thursday!</div>`;
-  else if(me.hold)act=`<p class="ph-msg">Ground stop: you sit out this Thursday. Tap Roll to check in, and you fly again next Thursday.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
+  else if(flew)act=`<div class="ph-watch">${rrOn()&&rrRound()<rrOf()?`You flew round ${rrRound()} and won a raffle ticket. Round ${rrRound()+1} starts once everyone has flown.`:'You flew today. See you next game day!'}</div>`;
+  else if(me.hold)act=`<p class="ph-msg">Ground stop: you sit out this turn. Tap Roll to check in, and you fly again on your next turn.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
   else if(L.pid&&!mine)act=`<p class="ph-msg">Someone is rolling now. Tap Roll to get in line.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
   else if(phCalled!==me.id)act=`<button class="ph-big ph-call" data-ph="call"${board&&conn?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Boarding call</button><p class="ph-msg">${board?'Puts you on the big screen. Then you roll.':'Waiting for the big screen. Ask the host to open the game on the studio TV.'}</p>`;
   else act=`<p class="ph-msg">You're on the big screen. Your turn!</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button><button class="ph-link" data-ph="call">Boarding call again</button>`;
@@ -2751,7 +2764,7 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
     ${me.started?`<button class="ph-pass" type="button" data-ph="pass" aria-label="Open my boarding pass"><span class="pps-rb"></span><span class="pps-m"><span class="pps-k">My boarding pass</span><b>Square ${me.pos}</b><span class="pps-t">${esc(sty.name)}${sq.title&&sq.title!==sty.name?' · '+esc(sq.title):''}</span></span><span class="pps-r"><span class="pps-k">Seat</span><b>${me.pos}</b><span class="pps-open">Open</span></span></button>`:''}
     ${note}<div class="ph-act">${steps}${act}</div>
     <h3 class="ph-sub">${me.started?'Where you landed':'The board'}</h3><div class="pm-card" id="pm-slot"></div>
-    ${me.tickets?`<div class="ph-tix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div><b>You're in the year-end raffle</b><span>${me.tickets} raffle ticket${me.tickets===1?'':'s'}${(me.tk||[]).length?' · won '+me.tk.map(x=>fmtDate(x.d)+(x.sq!=null?' on #'+x.sq:'')).join(', '):''}</span><span>${megaSets().length>1?megaSets().length+' prizes are drawn the last studio Thursday of the year: '+esc(megaSets().map(x=>x.name).join(', ')):'Drawn the last studio Thursday of the year: '+esc(S.mega.name)}</span>${S.mega.next?`<span>Up next: ${esc(S.mega.next.name)} · ${esc(S.mega.next.when)}</span>`:''}${(S.mega.won||[]).some(x=>x.id===me.id)?`<b class="ph-tix-win">You won: ${esc(S.mega.won.find(x=>x.id===me.id).prize)}!</b>`:''}</div></div>`:''}
+    ${me.tickets?`<div class="ph-tix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div><b>You're in the year-end raffle</b><span>${me.tickets} raffle ticket${me.tickets===1?'':'s'}${(me.tk||[]).length?' · won '+me.tk.map(x=>fmtDate(x.d)+(x.sq!=null?' on #'+x.sq:'')).join(', '):''}</span><span>${megaSets().length>1?megaSets().length+' prizes are drawn at the last game of the year: '+esc(megaSets().map(x=>x.name).join(', ')):'Drawn at the last game of the year: '+esc(S.mega.name)}</span>${S.mega.next?`<span>Up next: ${esc(S.mega.next.name)} · ${esc(S.mega.next.when)}</span>`:''}${(S.mega.won||[]).some(x=>x.id===me.id)?`<b class="ph-tix-win">You won: ${esc(S.mega.won.find(x=>x.id===me.id).prize)}!</b>`:''}</div></div>`:''}
     <h3 class="ph-sub">Your prizes</h3>${items.length?`<ul class="ph-prizes">${items.map(({x,i,kind})=>`<li class="${x.got?'got':''}"><b>${esc(x.c)}</b><span>${esc(fmtDate(x.d))}${x.sq!=null?` · square #${x.sq}`:''}</span><p>${x.got?'Collected. Enjoy!':esc(howTo(x.c))}</p>${x.got?'':`<button class="ph-got" data-got="${kind}:${i}">Host: mark collected</button>`}</li>`).join('')}</ul>`:'<p class="ph-msg">No prizes yet. Gold squares and Terminals win prizes. Sketch, Trivia and Coffee chat squares pay out when you tap Done!</p>'}
     <p class="ph-msg small">Raffle tickets: ${me.tickets||0} in the Final Boarding Call${qLive()?`, ${qt} in the ${esc(qLive().name)}`:''}. One per person each game day.</p>
     <button class="ph-link" data-ph="switch">Not ${esc(fn)}? Switch player</button>`;
