@@ -964,7 +964,7 @@ const initials=n=>{const w=String(n).trim().split(/\s+/).filter(Boolean);if(!w.l
 function LBLS(){const m={},cnt={};S.players.forEach(p=>{const k=initials(p.name);cnt[k]=(cnt[k]||0)+1});
   S.players.forEach(p=>{const k=initials(p.name),w=p.name.trim().split(/\s+/);m[p.id]=cnt[k]>1&&w.length>1?w[0][0].toUpperCase()+(w[0][1]||'').toLowerCase()+w[w.length-1][0].toUpperCase():k});return m}
 const rand=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}};
-const ROSTER=['Aida Alvarado','Sasha Anoshenko','Tobias Dold','Ethan Casalins','Kristine Ilagan','Emily Hummel','Jason Loeb','Ignacio Gonzalez','Tyler Ohnmeis','Alexander Karshis','Daniel Ramos','Sailee Keny','Bianca Mojica','Rafat Motan','Steven Olson','Yueshen Mei','Prajakti Gautam','Jody Buell','Robert Meder','Jeremy Bowen','Bill Jermain','Min Kim','Amin Yazdi','Lingyi Tseng','Michele Jasper','Niket Joshi','Justin Harris','Pierce Allston','Bradley Schnee','Mark Frisch','Arielle Eatherton'];
+const ROSTER=['Aida Alvarado','Sasha Anoshenko','Tobias Dold','Ethan Casalins','Kristine Ilagan','Emily Hummel','Jason Loeb','Ignacio Gonzalez','Tyler Ohnmeis','Alexander Karshis','Daniel Ramos','Sailee Keny','Bianca Mojica','Rafat Motan','Steven Olson','Yueshen Mei','Prajakti Gautam','Jody Buell','Robert Meder','Scott Petersen','Jeremy Bowen','Bill Jermain','Min Kim','Amin Yazdi','Lingyi Tseng','Michele Jasper','Niket Joshi','Justin Harris','Pierce Allston','Bradley Schnee','Mark Frisch','Arielle Eatherton'];
 const PERKS=[{id:'sketchbook',name:'SCB sketchbook (supplied by SCB)',icon:'book',est:0},{id:'coffee',name:'$20 coffee gift card for two',icon:'card',est:20},{id:'notepad',name:'Studio notepad',icon:'pencil',est:2}];
 function assignPerks(tiles,force){const has=id=>S&&S.perks?S.perks.some(x=>x.id===id):true;tiles.forEach(t=>{if(!force&&t.perk!==undefined&&(t.perk===''||has(t.perk)))return;
   if(t.type==='create')t.perk='sketchbook';else if(t.type==='social')t.perk='coffee';else if(t.type==='customs')t.perk='notepad';else delete t.perk})}
@@ -1449,6 +1449,14 @@ function ly1(st){if(!st.budget||st.budget.ly==='y1'||!st.mega||!Array.isArray(st
   if(Array.isArray(st.perks)&&!st.perks.some(x=>x.id==='leye25'))st.perks.push({id:'leye25',name:'$25 coffee card (Lettuce Entertain You)',icon:'card',est:25,stock:1});
   st.budget.ly='y1';return 1}
 // real stock from Alexander's Amazon orders (Dec 3): 16 sketchbooks, 12 keychain tape measures, 4 books
+function cof3(st){if(!st.budget||st.budget.cof3==='c3')return 0;
+  const cf=(st.perks||[]).find(x=>x.id==='coffee');if(cf){cf.stock=11;cf.name='$20 coffee card'}
+  const ly=(st.perks||[]).find(x=>x.id==='leye25');if(ly)ly.stock=1;
+  const c10=(st.perks||[]).find(x=>x.id==='coffee10');if(c10)c10.stock=0;st.budget.cof3='c3';return 1}
+function rost1(st){if(!st.budget||st.budget.rost==='r1'||!Array.isArray(st.players))return 0;
+  if(!st.players.some(p=>/^scott\s+petersen$/i.test(p.name||''))){const used=st.players.map(p=>p.color);
+    st.players.push({id:uid(),name:'Scott Petersen',color:PCOLORS.find(c=>!used.includes(c))||PCOLORS[st.players.length%PCOLORS.length],pos:0,laps:0,hold:false,lastRoll:null,won:0,cards:[],started:false,tickets:0})}
+  st.budget.rost='r1';return 1}
 function inv1(st){if(!st.budget||st.budget.inv==='i1'||!Array.isArray(st.catalog))return 0;
   const sb=(st.perks||[]).find(x=>x.id==='sketchbook');if(sb){sb.stock=16;sb.name='Sketchbook (pick one)'}
   const B=[['book101','The 99% Invisible City',30],['bookud','Massive Change',36],['bkhome','Chicago Homes',25],['bkcolor','Colorful Chicago coloring book',15]];
@@ -1484,7 +1492,7 @@ function lead1(st){if(!st.budget||st.budget.lead==='l1'||!Array.isArray(st.playe
   (st.perks||[]).forEach(k=>{if(k.id==='sketchbook'&&(k.perDay||0)<16)k.perDay=16});st.budget.lead='l1';return 1}
 function tp2(st){if(!st.budget||st.budget.tp2==='t2'||!Array.isArray(st.catalog))return 0;
   st.catalog.forEach(c=>{if(c.id==='tape'){c.stock=12;c.perDay=6}});st.budget.tp2='t2';return 1}
-function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);n+=bk2(st);n+=chi1(st);n+=tp2(st);n+=lead1(st);n+=ly1(st);n+=inv1(st);
+function happyOnly(st){let n=plan800(st);n+=drawR1(st);n+=links1(st);n+=stock2(st);n+=coffee20(st);n+=mix3(st);n+=three1(st);n+=nd1(st);n+=cof1(st);n+=ink1(st);n+=tour1(st);n+=book1(st);n+=nice1(st);n+=cut1(st);n+=sk1(st);n+=wt1(st);n+=fr1(st);n+=org1(st);n+=nd2(st);n+=tw1(st);n+=hk1(st);n+=var1(st);n+=bk2(st);n+=chi1(st);n+=tp2(st);n+=lead1(st);n+=ly1(st);n+=inv1(st);n+=cof3(st);n+=rost1(st);
   (st.tiles||[]).forEach((t,i)=>{if(t&&(t.type==='hold'||t.type==='swap')){st.tiles[i]={type:'raffle',title:'Upgrade',text:''};n++}});
   (st.players||[]).forEach(p=>{if(p.hold){p.hold=false;n++}});
   if(st.budget&&Array.isArray(st.budget.lines)&&!st.budget.sketchSeason){st.budget.sketchSeason=true;
