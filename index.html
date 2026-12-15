@@ -961,8 +961,8 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const fmtDate=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}catch(e){return d}};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const initials=n=>{const w=String(n).trim().split(/\s+/).filter(Boolean);if(!w.length)return'?';if(w.length>1)return(w[0][0]+w[1][0]).toUpperCase();return w[0][0].toUpperCase()+(w[0][1]||'').toLowerCase();};
-function LBLS(){const m={},cnt={};S.players.forEach(p=>{const k=initials(p.name);cnt[k]=(cnt[k]||0)+1});
-  S.players.forEach(p=>{const k=initials(p.name),w=p.name.trim().split(/\s+/);m[p.id]=cnt[k]>1&&w.length>1?w[0][0].toUpperCase()+(w[0][1]||'').toLowerCase()+w[w.length-1][0].toUpperCase():k});return m}
+function LBLS(){const m={},cnt={},first=p=>p.name.trim().split(/\s+/)[0];S.players.forEach(p=>{const k=first(p).toLowerCase();cnt[k]=(cnt[k]||0)+1});
+  S.players.forEach(p=>{const w=p.name.trim().split(/\s+/),f=w[0];m[p.id]=cnt[f.toLowerCase()]>1&&w.length>1?f+' '+w[w.length-1][0].toUpperCase():f});return m}
 const rand=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}};
 const ROSTER=['Aida Alvarado','Sasha Anoshenko','Tobias Dold','Ethan Casalins','Kristine Ilagan','Emily Hummel','Jason Loeb','Ignacio Gonzalez','Tyler Ohnmeis','Alexander Karshis','Daniel Ramos','Sailee Keny','Bianca Mojica','Rafat Motan','Steven Olson','Yueshen Mei','Prajakti Gautam','Jody Buell','Robert Meder','Scott Petersen','Jeremy Bowen','Bill Jermain','Min Kim','Amin Yazdi','Lingyi Tseng','Michele Jasper','Niket Joshi','Justin Harris','Pierce Allston','Bradley Schnee','Mark Frisch','Arielle Eatherton'];
 const PERKS=[{id:'sketchbook',name:'SCB sketchbook (supplied by SCB)',icon:'book',est:0},{id:'coffee',name:'$20 coffee gift card for two',icon:'card',est:20},{id:'notepad',name:'Studio notepad',icon:'pencil',est:2}];
@@ -1954,15 +1954,22 @@ function buildAirport(){const sc=W3.scene,bh=BH*SC,root=new THREE.Group();sc.add
   const s6b=flatPart(star,.05,new THREE.MeshBasicMaterial({color:'#fff2b0'}),gm=>gm.rotateX(Math.PI/2));s6b.scale.setScalar(.55);s6b.position.y=.67+HU;hub.add(s6b);
   W3.airAnim.push(T=>{const k=1+Math.sin(T*2.2)*.06;s6.scale.set(k,1,k);s6.rotation.y=T*.25;s6b.rotation.y=-T*.4});
   root.add(at(box(1.5,.34,.42,C.sky,.012),0,.17,g.z-g.d/2-.1));
-  // a branch: short glass segments along a curve with a rounded nose, chevron-pleated rainbow roof
-  let ci=0;const branch=(h0,dh,len,wid,c0)=>{const n=Math.max(5,Math.round(len/.5)),sl=len/n;let x=Math.cos(h0)*.92,z=hz+Math.sin(h0)*.92,h=h0;const segs=[];
+  // a branch: a wide glass hall along a curve under a long, low ribbed roof (rainbow panels between white ridges), Y columns under the overhang
+  let ci=0;const NS=6,arcY=u=>.38+.07*Math.cos(u*Math.PI);
+  const branch=(h0,dh,len,wid,c0)=>{const n=Math.max(4,Math.round(len/.7)),sl=len/n,ow=wid*1.2;let x=Math.cos(h0)*.92,z=hz+Math.sin(h0)*.92,h=h0;const segs=[];
     for(let i=0;i<n;i++){const hm=h+dh/n/2,cx=x+Math.cos(hm)*sl/2,cz=z+Math.sin(hm)*sl/2,G=new THREE.Group();G.position.set(cx,0,cz);G.rotation.y=-hm;root.add(G);
-      G.add(at(box(sl*1.03,.3,wid,C.paper,.014),0,.15,0));[1,-1].forEach(sd=>{G.add(at(box(sl*1.01,.2,.02,C.sky,.006),0,.17,sd*(wid/2+.01)));G.add(at(box(.02,.2,.03,C.ink,0),sl*.5,.17,sd*(wid/2+.02)))});
-      [-1,1].forEach((sd,j)=>{const p=box(sl*.52,.03,wid*1.16,RB[(c0+i*2+j)%RB.length],.01);p.position.set(sd*sl*.25,.36,0);p.rotation.z=sd*.26;G.add(p)});
+      G.add(at(box(sl*1.02,.07,wid,C.paper,.012),0,.035,0));G.add(at(box(sl*1.01,.27,wid-.06,C.wash,0),0,.2,0));
+      [1,-1].forEach(sd=>{G.add(at(box(sl*1.01,.27,.03,C.sky,.006),0,.2,sd*(wid/2-.02)));[0,.5].forEach(f=>G.add(at(box(.022,.27,.035,C.ink,0),sl*(f-.25)*2,.2,sd*(wid/2-.01))));
+        if(i%2===0){const yc=new THREE.Group();yc.position.set(0,0,sd*(wid/2+.07));yc.add(at(box(.03,.2,.03,C.paper,.008),0,.1,0));
+          [-1,1].forEach(k=>{const arm=box(.026,.2,.026,C.paper,.008);arm.position.set(k*.06,.27,0);arm.rotation.z=-k*.55;yc.add(arm)});G.add(yc)}});
+      for(let k=0;k<NS;k++){const u0=k/NS-.5,u1=(k+1)/NS-.5,um=(u0+u1)/2,y0=arcY(u0*2),y1=arcY(u1*2);
+        const pnl=box(sl*1.04,.03,ow/NS*1.04,RB[(c0+k)%RB.length],0);pnl.position.set(0,(y0+y1)/2,um*ow);pnl.rotation.x=Math.atan2(y1-y0,ow/NS);G.add(pnl)}
+      for(let k=0;k<=NS;k++){const u=k/NS-.5,fin=box(sl*1.04,.05,.026,C.paper,0);fin.position.set(0,arcY(u*2)+.03,u*ow);G.add(fin)}
       segs.push({x:cx,z:cz,h:hm});x+=Math.cos(hm)*sl;z+=Math.sin(hm)*sl;h+=dh/n}
-    const cap=cyl(wid/2,wid/2,.3,C.paper,24,.014);cap.position.set(x,.15,z);root.add(cap);const cr=cyl(wid/2+.06,wid/2+.06,.04,RB[(c0+3)%RB.length],24,.01);cr.position.set(x,.33,z);root.add(cr);
+    const cap=cyl(wid/2,wid/2,.27,C.sky,24,.012);cap.position.set(x,.2,z);root.add(cap);const cr=cyl(ow/2,ow/2,.04,C.paper,24,.01);cr.position.set(x,.36,z);root.add(cr);
+    const cc=cyl(ow/2-.04,ow/2-.08,.05,RB[(c0+2)%RB.length],24,0);cc.position.set(x,.4,z);root.add(cc);
     return{segs,end:{x,z,h},wid}};
-  const west=branch(Math.PI,-.26,6.9,.9,0),east=branch(0,.26,6.9,.9,4);branch(-Math.PI/2,.2,1.6,.82,2);
+  const west=branch(Math.PI,-.26,6.9,1.15,0),east=branch(0,.26,6.9,1.15,3);branch(-Math.PI/2,.2,1.6,1.0,1);
   // front face of a branch nearest a given x (the side facing the board)
   const frontAt=(b,x)=>{let s=b.segs[0];b.segs.forEach(q=>{if(Math.abs(q.x-x)<Math.abs(s.x-x))s=q});let nx=-Math.sin(s.h),nz=Math.cos(s.h);if(nz<0){nx=-nx;nz=-nz}return{x:s.x+nx*b.wid/2,z:s.z+nz*b.wid/2}};
   // rainbow sign above the hub
@@ -1977,9 +1984,6 @@ function buildAirport(){const sc=W3.scene,bh=BH*SC,root=new THREE.Group();sc.add
   const bp=[];for(let x=-2.22;x<=2.22;x+=.185)bp.push([x,.27]);for(let y=.09;y>-.27;y-=.18)bp.push([2.22,y]);for(let x=2.22;x>=-2.22;x-=.185)bp.push([x,-.27]);for(let y=-.09;y<.27;y+=.18)bp.push([-2.22,y]);
   bp.forEach(([x,y])=>{const b=new THREE.Mesh(bg,bOff);b.position.set(x,y,.03);sign.add(b);bulbs.push(b)});
   W3.airAnim.push(T=>{const k=Math.floor(T*9);bulbs.forEach((b,i)=>b.material=(i+k)%3===0?bOn:bOff)});
-  // a rainbow arch springs from the two glass branches over the hub
-  const arch=new THREE.Group();arch.position.set(0,.3,hz-.62);RB.forEach((col,k)=>{const r=2.78-k*.082,a=new THREE.Mesh(new THREE.TorusGeometry(r,.045,8,64,Math.PI),toonM(col));arch.add(a)});
-  const ao=new THREE.Mesh(new THREE.TorusGeometry(2.49,.4,4,64,Math.PI),W3.outMat||new THREE.MeshBasicMaterial({color:C.ink,side:THREE.BackSide}));ao.scale.set(1,1,.16);arch.add(ao);root.add(arch);
   // searchlights behind the terminal sweep the sky for the big moment
   const beamM=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}),beams=[];
   [-5.2,-2.4,2.4,5.2].forEach((x,k)=>{const g2=new THREE.Group();g2.position.set(x,.3,hz-1.35);const geo=new THREE.CylinderGeometry(.55,.05,7,24,1,true);geo.translate(0,3.5,0);g2.add(new THREE.Mesh(geo,beamM));
@@ -2054,7 +2058,7 @@ function buildSky(){
   W3.puffG=puffG;
   buildAirport();
   // clouds drifting around the edges of the table
-  W3.clouds=[];[[-16.5,1.6,-3],[16,2.2,1.5],[-17,1.4,10],[14.5,2.2,-11.5],[-4,3.4,-12.5],[18,3,-6],[17.5,1.4,10]].forEach(([x,y,z],k)=>{
+  W3.clouds=[];[[-16.5,1.6,-3],[16,2.2,1.5],[-17,1.4,10],[14.5,2.2,-11.5],[-4,3.4,-12.5],[18,3,-6],[17.5,1.4,10],[-12,4.2,-14],[6,4.6,-15],[-20,2.6,4],[21,2.4,6],[-9,1.8,14],[10,2,14.5],[0,5.2,-17],[-22,3.6,-8],[23,3.2,-12],[-11,3,-10],[11.5,3.4,-9.5],[-15,1.2,6],[20,1.8,8.5],[-8.5,4.2,-11.5],[8,4.4,-12]].forEach(([x,y,z],k)=>{
     const cg=new THREE.Group();[[0,0,0,.75],[.7,-.1,.1,.55],[-.7,-.12,0,.55],[.3,.35,-.1,.5],[-.3,.3,.15,.45]].forEach(([a,b,c,r])=>{const s=ball(r,C.paper,.05);s.position.set(a,b,c);s.children[0].castShadow=false;cg.add(s)});
     cg.position.set(x,y,z);cg.scale.setScalar(.9+(k%3)*.25);sc.add(cg);W3.clouds.push({g:cg,x0:x,y0:y,sp:.15+(k%4)*.05})})}
 function curve(r,t){const a=(t/r.period+(r.off||0))*Math.PI*2;return r.f(a)}
