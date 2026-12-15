@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio 2 Aviation email</title></head><body style="margin:0;padding:0;background:#FFFFFF"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#FFFFFF" style="width:600px;background:#FFFFFF">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio 2 Aviation email</title></head><body style="margin:0;padding:0 0 24px;background:#EDEDED"><div style="position:sticky;top:0;z-index:5;background:#141414;padding:14px 8px;text-align:center;font-family:Arial,sans-serif">
+<button id="cp" type="button" style="font:bold 20px Arial,sans-serif;background:#E8342A;color:#fff;border:0;border-radius:10px;padding:14px 28px;cursor:pointer">Copy the email</button>
+<button id="cs" type="button" style="font:bold 15px Arial,sans-serif;background:#fff;color:#141414;border:0;border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer">Copy the subject</button>
+<div id="msg" style="color:#FFD23F;font-size:15px;margin-top:10px">1. Press Copy the email. 2. Open a new Outlook email. 3. Click in the body and press Ctrl+V.</div></div>
+<div style="font:bold 14px Arial,sans-serif;max-width:600px;margin:16px auto 8px;color:#141414">Subject: <span id="sj">Now boarding: Studio 2 Aviation's first flight is Wednesday at 4:30</span></div><table id="mail" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#FFFFFF" style="width:600px;background:#FFFFFF">
 <tr><td align="center" style="padding:0"><a href="https://karshisdesigns.github.io/studio2-aviation/#play"><img src="https://iviatyqsvkdtxkzdikpk.supabase.co/functions/v1/countdown?at=2026-12-16T16:30-06:00" width="600" height="250" alt="Countdown to the first Studio 2 Aviation game: Wednesday, Dec 16 at 4:30 PM" border="0" style="display:block;width:600px;height:250px;border:0"></a></td></tr>
 <tr><td align="center" style="padding:0"><a href="https://karshisdesigns.github.io/studio2-aviation/#play"><img src="https://karshisdesigns.github.io/studio2-aviation/email/v4/hero.png" width="600" height="210" alt="Flight S2-001, maiden voyage: Studio 2 Aviation is cleared for takeoff!" border="0" style="display:block;width:600px;height:210px;border:0"></a></td></tr>
 <tr><td height="26" style="height:26px;line-height:26px;font-size:1px">&nbsp;</td></tr>
@@ -30,4 +34,17 @@
 <tr><td height="18" style="height:18px;line-height:18px;font-size:1px">&nbsp;</td></tr>
 <tr><td align="center" style="padding:0 40px;text-align:center"><p align="center" style="margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#141414"><font face="Arial" color="#141414">Have a great day,<br>Alexander Karshis</font></p></td></tr>
 <tr><td height="30" style="height:30px;line-height:30px;font-size:1px">&nbsp;</td></tr>
-</table></body></html>
+</table><script type="application/json" id="subj">"Now boarding: Studio 2 Aviation's first flight is Wednesday at 4:30"</script><script>
+const msg=document.getElementById('msg');
+function selCopy(node){const r=document.createRange();r.selectNode(node);const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');s.removeAllRanges();return ok}
+document.getElementById('cp').onclick=async()=>{
+  const t=document.getElementById('mail');let ok=false;
+  try{ok=selCopy(t)}catch(e){}
+  if(!ok){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t.outerHTML],{type:'text/html'})})]);ok=true}catch(e){}}
+  msg.textContent=ok?'Copied! Now open a new Outlook email, click in the body and press Ctrl+V.':'Copy was blocked. Press Ctrl+A, then Ctrl+C instead.';
+};
+document.getElementById('cs').onclick=async()=>{
+  let ok=false;try{ok=selCopy(document.getElementById('sj'))}catch(e){}if(!ok){try{await navigator.clipboard.writeText(SUBJ);ok=true}catch(e){}}if(ok){msg.textContent='Subject copied. Paste it in the Subject line with Ctrl+V.'}else{msg.textContent='Copy was blocked. Select the subject line and press Ctrl+C.'}
+};
+const SUBJ=JSON.parse(document.getElementById('subj').textContent);
+</script></body></html>
