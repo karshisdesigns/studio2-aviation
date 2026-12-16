@@ -1532,7 +1532,7 @@ function seasonReset(st){(st.players||[]).forEach(p=>{p.pos=0;p.laps=0;p.hold=fa
 function cf4(st){if(!st.budget||st.budget.cf4)return 0;const td=today();
   const given=(st.players||[]).reduce((a,p)=>a+[...(p.perks||[]),...(p.cards||[])].filter(x=>x.d===td&&/coffee card/i.test(x.c||'')).length,0);
   (st.perks||[]).forEach(k=>{if(k.id==='coffee'){k.name='Coffee card (pick one)';k.stock=Math.max(0,12-given)}if(k.id==='leye25')k.stock=0});st.budget.cf4=1;return 1}
-function fresh16(st){if(!st.budget||st.budget.fresh16)return 0;const d=new Date();if(today()!=='2026-12-16'||d.getHours()>=15)return 0;seasonReset(st);st.budget.fresh16=1;return 1}
+function fresh16(st){if(!st.budget||st.budget.fresh16)return 0;const d=new Date();if(today()!=='2026-12-16'||d.getHours()*60+d.getMinutes()>=16*60+25)return 0;seasonReset(st);st.budget.fresh16=1;return 1}
 function mc2(st){if(!st.budget||st.budget.mc2==='m2'||!Array.isArray(st.catalog))return 0;
   const b=st.catalog.find(x=>x.id==='bookud');if(b&&!S_given(st,b.name))b.stock=1;st.budget.mc2='m2';return 1}
 const S_given=(st,n)=>(st.players||[]).some(p=>(p.cards||[]).some(x=>x.c===n));
