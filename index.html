@@ -1023,7 +1023,7 @@ function assignPrizes(tiles,cat){const reg=cat.filter(c=>c.tier!=='special'),sp=
     if(t.type==='terminal'&&sp.length){const c=sp[j%sp.length];t.prize=c.id;t.title=`Terminal ${++j}`;t.text=''}})}
 function buildTiles(){
   const marks=G.marks||[],fixed={};marks.forEach(m=>fixed[m.i]=m.type);
-  const W={create:22,customs:24,prize:9,raffle:14,bonus:11,social:12};
+  const W={create:22,customs:20,prize:9,raffle:14,bonus:11,social:9,meet:6,room:5};
   const slots=N-1-marks.length,tot=Object.values(W).reduce((a,b)=>a+b,0),target={};let sum=0;
   Object.entries(W).forEach(([k,w])=>{target[k]=Math.round(w*slots/tot);sum+=target[k]});target.create+=slots-sum;
   const placed={};Object.keys(W).forEach(k=>placed[k]=0);let last='';
@@ -1032,7 +1032,7 @@ function buildTiles(){
     if(!type){let best=null,bv=-1e9;for(const t of Object.keys(W)){if(placed[t]>=target[t])continue;if(i<=8&&['prize','swap'].includes(t))continue;let v=target[t]*(k+1)/slots-placed[t];if(t===last)v-=.6;if(v>bv){bv=v;best=t}}
       type=best||'create';placed[type]++;k++;last=type}
     const pool=POOLS[type];ctr[type]=(ctr[type]||0);out.push({...pool[ctr[type]++%pool.length]});}
-  const isFree=i=>i>0&&['create','customs','social','blank'].includes(out[i].type);
+  const isFree=i=>i>0&&['create','customs','social','meet','room','blank'].includes(out[i].type);
   out.forEach((t,i)=>{
     if(t.type==='tailwind'){let to=i+5+(i%3);if(to>=N)to=N-1;while(to>i&&!isFree(to))to--;t.to=to>i?to:Math.min(N-1,i+1)}
     if(t.type==='goaround'){let to=i-(5+(i%3));if(to<1)to=1;while(to<i&&!isFree(to))to++;t.to=to<i?to:Math.max(1,i-1)}});
@@ -1065,7 +1065,7 @@ const qOf=n=>S.quarters.find(x=>x.q===n)||S.quarters[0];
 const QDRAWS=false;
 const qLive=()=>{if(!QDRAWS)return null;const q=qOf(curQ().q);return q&&+q.est>0?q:null};
 function defaultBudget(){const L=(cat,name,amount,per,note='')=>({id:uid(),cat,name,amount,per,note});
-  return{v:2,weeks:48,attendance:70,contingency:10,lines:[
+  return{v:2,rm:1,weeks:48,attendance:70,contingency:10,lines:[
     L('grand','Studio Champion of the Year (Control Tower holder at year end): dinner for two',150,'year'),
     L('grand','Frequent Flyer award (most laps around the board): architecture boat tour for two',120,'year'),
     L('grand',SKETCH_LINE,100,'year')]}}
