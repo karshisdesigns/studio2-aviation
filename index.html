@@ -347,6 +347,20 @@ details.acc[open]{padding-bottom:12px}
 .cube .f1{transform:translateZ(100px)} .cube .f6{transform:rotateY(180deg) translateZ(100px)} .cube .f2{transform:rotateY(90deg) translateZ(100px)} .cube .f5{transform:rotateY(-90deg) translateZ(100px)} .cube .f3{transform:rotateX(90deg) translateZ(100px)} .cube .f4{transform:rotateX(-90deg) translateZ(100px)}
 .cube .f1{background:var(--red)} .cube .f1 i.on{background:var(--paper)}
 .bd-num{position:absolute;left:50%;top:calc(50% + 138px);transform:translate(-50%,0) scale(0);font-family:var(--display);font-size:64px;color:var(--sun);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transition:transform .35s cubic-bezier(.3,1.8,.5,1);white-space:nowrap}
+.bd-who{position:absolute;left:50%;top:calc(50% - 165px);z-index:3;transform:translate(-50%,-100%) rotate(-7deg) scale(0);font-family:var(--display);line-height:1;text-align:center;white-space:nowrap;pointer-events:none}
+.bd-who.show{animation:whoIn .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes whoIn{0%{transform:translate(-160%,-100%) rotate(-24deg) scale(.5)}100%{transform:translate(-50%,-100%) rotate(-7deg) scale(1)}}
+.bd-who .wt{display:inline-block;background:var(--ink);color:var(--sun);border-radius:999px;padding:7px 18px 9px;font-size:clamp(16px,2.4vw,24px);margin-bottom:8px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.rbn{display:block;font-size:min(86px,calc(92vw / (var(--n,8) * .86)))}
+.rbn i{display:inline-block;font-style:normal;-webkit-text-stroke:.07em var(--ink);paint-order:stroke fill;text-shadow:.06em .07em 0 var(--ink);animation:ltrBob 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * 80ms)}
+@keyframes ltrBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.14em) rotate(-4deg)}}
+.bigdie.landing .bd-who{opacity:.96}
+@media (max-width:520px){.bd-who{top:calc(50% - 140px)}.rbn{font-size:min(54px,calc(88vw / (var(--n,8) * .86)))}}
+.ph-turn{transform:rotate(-5deg);margin:14px auto 18px;text-align:center;font-family:var(--display);line-height:1;animation:whoPh .6s cubic-bezier(.3,1.6,.5,1)}
+.ph-turn .wt{display:inline-block;background:var(--ink);color:var(--sun);border-radius:999px;padding:5px 14px 7px;font-size:15px;margin-bottom:6px}
+.ph-turn .rbn{font-size:min(52px,calc(84vw / (var(--n,8) * .86)))}
+@keyframes whoPh{0%{transform:rotate(-20deg) scale(.4)}100%{transform:rotate(-5deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.rbn i,.ph-turn{animation:none!important}.bd-who.show{animation:none;transform:translate(-50%,-100%) rotate(-7deg) scale(1)}}
 .bd-hint{position:absolute;left:50%;top:calc(50% + 175px);transform:translateX(-50%);animation:bob 1s ease-in-out infinite;font-size:18px!important;background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink);opacity:0;transition:opacity .2s;white-space:nowrap}
 .bd-hint.show{opacity:1}
 @keyframes bob{50%{transform:translate(-50%,-8px)}}
@@ -696,7 +710,7 @@ body.phone-mode .hud-top,body.phone-mode .dock{visibility:hidden}
   <div class="qr-steps"><div><b>1</b>Scan the code</div><div><b>2</b>Pick your name</div><div><b>3</b>Tap Roll, then stop the die</div></div>
   <p class="qr-count">0 phones connected</p><p class="qr-note">No app or sign-in needed: scan, pick your name and roll. Prizes you win are saved to your name and show up on your phone with how to collect them.</p></div></div>
 <div class="phone" id="phone" hidden><div class="ph-top"><div class="ph-logo"><span style="color:#E8262E">S</span><span style="color:#FF8A1E">T</span><span style="color:#FFD21F">U</span><span style="color:#14A04A">D</span><span style="color:#3CC4F0">I</span><span style="color:#1E5AD6">O</span> <span style="color:#FF5FA8">2</span></div><button class="ph-help" data-ph="how" type="button"><b aria-hidden="true">?</b>How to play</button><button class="ph-board" data-ph="board" type="button">See the board</button><div id="ph-status"></div></div><div id="ph-body"></div><div id="ph-how" class="phh" hidden role="dialog" aria-modal="true" aria-labelledby="phh-title"></div></div>
-<div class="bigdie" id="bigdie" hidden aria-hidden="true"><div class="bd-rays"></div><div class="bd-wrap" id="bd-wrap"><div class="cube" id="cube"></div></div><div class="bd-num" id="bd-num"></div><div class="bd-hint" id="bd-hint">Tap the die to stop it!</div></div>
+<div class="bigdie" id="bigdie" hidden aria-hidden="true"><div class="bd-rays"></div><div class="bd-who" id="bd-who" aria-hidden="true"></div><div class="bd-wrap" id="bd-wrap"><div class="cube" id="cube"></div></div><div class="bd-num" id="bd-num"></div><div class="bd-hint" id="bd-hint">Tap the die to stop it!</div></div>
 <div class="steps" id="steps" aria-hidden="true"></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
 <div class="twr" id="twr" aria-live="polite" hidden><span class="twr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tower"/></svg></span><div><span class="twr-k">Control Tower</span><p id="twr-t"></p></div></div>
@@ -2394,7 +2408,7 @@ let DIEN=0;
 function phoneOnline(pid){try{return !!(ROOM&&ROOM.peers().some(p=>p.presence&&p.presence.role==='phone'&&p.presence.pid===pid))}catch(e){return false}}
 function rollDie(n){
   const gl=initDie3D();
-  const ov=$('#bigdie'),cube=$('#cube'),wrap=$('#bd-wrap'),num=$('#bd-num'),hint=$('#bd-hint');ov.hidden=false;num.classList.remove('show');hint.classList.add('show');ov.style.pointerEvents='auto';
+  const ov=$('#bigdie'),cube=$('#cube'),wrap=$('#bd-wrap'),num=$('#bd-num'),hint=$('#bd-hint');ov.hidden=false;showTurn(curPlayer());num.classList.remove('show');hint.classList.add('show');ov.style.pointerEvents='auto';
   const [tx,ty]=FACE[n];let rx=rand(360),ry=rand(360),vx=620+rand(200),vy=840+rand(200),phase='spin',stopAt=Infinity,last=performance.now(),dec=null,lastFace=0;
   const stop=()=>{if(phase==='spin')stopAt=0};DIESTOP=stop;ov.onclick=stop;const kd=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop()}};document.addEventListener('keydown',kd);ov.classList.add('spinning');
   // 3D state: tumble on a random axis, then ease onto the rolled face (tilted a little so it still reads as a cube)
@@ -2418,12 +2432,15 @@ function rollDie(n){
       if(phase==='land'){const u=Math.min(1,(now-dec.t0)/dec.dur),e=1-Math.pow(1-u,3),hop=Math.abs(Math.sin(u*Math.PI*2.5))*(1-u);
         if(gl){const base=dec.qs.clone().slerp(dec.qt,e);tmp.setFromAxisAngle(dec.ax,(1-e)*dec.turns);die3dPose(tmp.multiply(base),hop*1.2)}
         else{cube.style.transform=`rotateX(${dec.fx+(dec.ex-dec.fx)*e}deg) rotateY(${dec.fy+(dec.ey-dec.fy)*e}deg)`;wrap.style.transform=`translateY(${-hop*90}px)`}
-        if(u>=1){phase='done';DIESTOP=null;dieFace(n);num.textContent=`${n}!`;num.classList.add('show');let gone=0;const fin=()=>{if(gone)return;gone=1;DIESTOP=null;DIEN=0;clearTimeout(ov._ft);document.removeEventListener('keydown',kg);ov.hidden=true;ov.onclick=null;ov.classList.remove('landing','waiting');num.classList.remove('show');hint.classList.remove('show');hint.textContent='Tap the die to stop it!';res()},kg=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fin()}};setTimeout(()=>{DIEN=n;ov.classList.add('waiting');ov.style.pointerEvents='auto';hint.textContent=curRemote?`Tap Fly my plane on your phone`:`Tap to fly ${n} square${n===1?'':'s'}`;hint.classList.add('show');DIESTOP=fin;ov.onclick=fin;document.addEventListener('keydown',kg);if(curRemote&&!phoneOnline(curRemote))ov._ft=setTimeout(fin,30000);lastSent=''},900);return}}
+        if(u>=1){phase='done';DIESTOP=null;dieFace(n);num.textContent=`${n}!`;num.classList.add('show');let gone=0;const fin=()=>{if(gone)return;gone=1;DIESTOP=null;DIEN=0;clearTimeout(ov._ft);document.removeEventListener('keydown',kg);ov.hidden=true;ov.onclick=null;showTurn(null);ov.classList.remove('landing','waiting');num.classList.remove('show');hint.classList.remove('show');hint.textContent='Tap the die to stop it!';res()},kg=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fin()}};setTimeout(()=>{DIEN=n;ov.classList.add('waiting');ov.style.pointerEvents='auto';hint.textContent=curRemote?`Tap Fly my plane on your phone`:`Tap to fly ${n} square${n===1?'':'s'}`;hint.classList.add('show');DIESTOP=fin;ov.onclick=fin;document.addEventListener('keydown',kg);if(curRemote&&!phoneOnline(curRemote))ov._ft=setTimeout(fin,30000);lastSent=''},900);return}}
       requestAnimationFrame(step)};
     requestAnimationFrame(step)})}
 function popSteps(text){const el=$('#steps');el.textContent=text;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 function hideSteps(){const el=$('#steps');el.classList.remove('pop');el.style.transform='';}
 function banner(text,ms=1100,cls){const b=$('#banner');b.textContent=text;b.className='banner'+(cls?' '+cls:'');void b.offsetWidth;b.classList.add('show');return sleep(ms).then(()=>b.classList.remove('show'))}
+function turnName(p){const f=p.name.trim().split(/\s+/),fn=f[0];return S.players.some(q=>q!==p&&q.name.trim().split(/\s+/)[0].toLowerCase()===fn.toLowerCase())&&f[1]?fn+' '+f[1][0]+'.':fn}
+function rainbowName(t){const ch=[...t.toUpperCase()];return `<span class="rbn" style="--n:${Math.max(4,ch.length)}">${ch.map((c,i)=>c===' '?'<i style="--i:'+i+'">&nbsp;</i>':`<i style="--i:${i};color:${RB[i%RB.length]}">${esc(c)}</i>`).join('')}</span>`}
+function showTurn(p){const el=$('#bd-who');if(!el)return;if(!p){el.classList.remove('show');el.innerHTML='';return}el.innerHTML=`<span class="wt">It's your turn</span>${rainbowName(turnName(p))}`;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
 function boardingSeat(){
   const taken=new Set(S.players.filter(x=>x.started).map(x=>x.pos)),near=i=>[...taken].some(t=>Math.abs(t-i)<=2);
   const ok=i=>['blank','create','customs','social'].includes(S.tiles[i].type)&&!taken.has(i);
@@ -2999,7 +3016,7 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
     $('#ph-join-f').onsubmit=e=>{e.preventDefault();phJoin($('#ph-join-n').value)};return}
   if(phWelcome===me.id){phWelcome=null;setTimeout(()=>phPrintPass(me),300)}
   const fn=me.name.split(/\s+/)[0],L=LAST||{},mine=L.pid===me.id,inQ=(L.q||[]).indexOf(me.id),flew=me.lastRoll===today()&&!mine;let act='';
-  if(mine&&L.phase==='spin')act=`<p class="ph-msg">The die is spinning on the big screen…</p><button class="ph-big ph-stop" data-ph="stop">STOP THE DIE</button>`;
+  if(mine&&L.phase==='spin')act=`<div class="ph-turn"><span class="wt">It's your turn</span>${rainbowName(turnName(me))}</div><p class="ph-msg">The die is spinning on the big screen…</p><button class="ph-big ph-stop" data-ph="stop">STOP THE DIE</button>`;
   else if(mine&&L.phase==='rolled')act=`<p class="ph-msg">You rolled a <b>${L.dn||''}</b>! Tap when you're ready to fly.</p><button class="ph-big ph-stop" data-ph="stop">FLY MY PLANE &#9992;</button>`;
   else if(mine&&L.phase==='move')act=`<p class="ph-msg">${esc(L.msg||'Watch the big screen!')}</p><div class="ph-watch">Watch the big screen</div>`;
   else if(mine&&L.phase==='card'&&L.card){const c=L.card;act=`<div class="ph-card"><span class="ph-kind">${esc(c.kind)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text).replace(/\n/g,'<br>')}</p>
@@ -3010,7 +3027,7 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
   else if(me.hold)act=`<p class="ph-msg">Ground stop: you sit out this turn. Tap Roll to check in, and you fly again on your next turn.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
   else if(L.pid&&!mine)act=`<p class="ph-msg">Someone is rolling now. Tap Roll to get in line.</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button>`;
   else if(phCalled!==me.id)act=`<button class="ph-big ph-call" data-ph="call"${board&&conn?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Boarding call</button><p class="ph-msg">${board?'Puts you on the big screen. Then you roll.':'Waiting for the big screen. Ask the host to open the game on the studio TV.'}</p>`;
-  else act=`<p class="ph-msg">You're on the big screen. Your turn!</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button><button class="ph-link" data-ph="call">Boarding call again</button>`;
+  else act=`<div class="ph-turn"><span class="wt">You're up next</span>${rainbowName(turnName(me))}</div><p class="ph-msg">You're on the big screen. Your turn!</p><button class="ph-big" data-ph="roll"${board&&conn?'':' disabled'}>Roll</button><button class="ph-link" data-ph="call">Boarding call again</button>`;
   if(rrOn()&&!mine&&inQ<0&&!flew&&rrMine(me)>0)act=`<p class="ph-msg"><b>Round ${rrMine(me)} done</b> and your raffle ticket is in. Round ${rrRound(me)} is yours whenever you're ready.</p>`+act;
   const stp=mine&&L.phase==='spin'?3:mine&&(L.phase==='rolled'||L.phase==='move'||L.phase==='card')?4:(inQ>=0||flew||me.hold||(L.pid&&!mine))?0:phCalled!==me.id?1:2;
   const steps=stp?`<ol class="ph-steps" aria-label="Your turn">${['Board','Roll','Stop','Square'].map((x,i)=>`<li class="${i+1<stp?'done':i+1===stp?'now':''}"${i+1===stp?' aria-current="step"':''}>${x}</li>`).join('')}</ol>`:'';
