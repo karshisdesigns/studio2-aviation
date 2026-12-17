@@ -539,6 +539,17 @@ body.phone-mode .hud-top,body.phone-mode .dock{visibility:hidden}
 .skv-c i{font-style:normal;color:#555}.skv-win{display:flex;gap:2vw;justify-content:center;flex-wrap:wrap;margin:1.5vw 0}
 .skv-c.big{width:min(44vh,40vw);box-shadow:0 0 0 8px var(--sun),0 0 60px rgba(255,210,31,.6);font-size:clamp(20px,2vw,34px)}
 .skv-x{position:fixed;top:2vh;right:2vw;font:inherit;font-weight:900;padding:10px 18px;border:3px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);cursor:pointer}
+.ph-acct{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;text-align:left;background:var(--sky);border:4px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink);font:inherit;color:var(--ink);cursor:pointer}
+.ph-acct b{display:block;font-family:var(--display);font-weight:400;font-size:19px}.ph-acct span{font-size:13px;font-weight:800}.ph-acct .go{margin-left:auto;background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;flex:none}
+.ac-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.ac-top h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0}
+.ac-turn{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--red);color:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:10px 12px;margin:0 0 12px;font-weight:900;box-shadow:4px 4px 0 var(--ink)}
+.ac-id{display:grid;justify-items:center;text-align:center;gap:8px;background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:16px 12px;box-shadow:5px 5px 0 var(--ink)}
+.ac-id .ph-av{width:112px;height:112px}.ac-id .ph-dot.big{width:104px;height:104px}.ac-id h3{font-family:var(--display);font-weight:400;font-size:24px;margin:2px 0 0}
+.ac-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}.ac-stats div{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 4px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.ac-stats b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}.ac-stats span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.ac-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ac-list li{display:flex;gap:10px;align-items:baseline;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:14px}
+.ac-list time{flex:none;font-size:12px;font-weight:900;opacity:.65;min-width:84px}.ac-list .n{margin-left:auto;flex:none;font-weight:900;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-size:12px}
+.ac-safe{margin:18px 0 4px;font-size:13px;font-weight:700;opacity:.8;text-align:center}
 .ph-sub{font-family:var(--display);font-weight:400;font-size:21px;margin:22px 0 8px}
 .ph-prizes{list-style:none;padding:0;margin:0;display:grid;gap:10px}.ph-prizes li{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink)}.ph-prizes li.got{opacity:.65}
 .ph-prizes b{display:block;font-size:16px}.ph-prizes span{font-size:12px;font-weight:800;opacity:.7}.ph-prizes p{margin:6px 0 0;font-weight:700;font-size:14px}
@@ -1236,7 +1247,7 @@ function tilesSVG(skip){
     }
     h+='</g>';});
   return h;}
-const logIt=m=>{S.log.unshift({d:today(),m});S.log=S.log.slice(0,60)};
+const logIt=m=>{S.log.unshift({d:today(),m})};// the whole log is kept, nothing is trimmed
 function nextPlayer(){rrNext();const td=today(),n=S.players.length;if(!n)return;const i=S.players.findIndex(p=>p.id===S.current);for(let k=1;k<=n;k++){const q=S.players[(i+k)%n];if(q.lastRoll!==td){S.current=q.id;return}}}
 function isJump(t,at){return(t.type==='tailwind'||t.type==='goaround')&&Number.isInteger(t.to)&&t.to>=0&&t.to<N&&t.to!==at}
 function stepForward(p,effects){p.pos=(p.pos+1)%N;if(p.pos===0){p.laps++;effects.push(`Passed Check-In. Passport stamp number ${p.laps}.`)}}
@@ -1265,7 +1276,7 @@ function resolveLanding(p,n,effects){
     if(sb&&!p.small&&!hasSB(p)&&takeStock(sb)){g=sb;line='Everyone wins today: take home a sketchbook and a sketch card too.'}else if(tp&&takeStock(tp)){g=tp;line='Everyone wins today: take home a mini tape measure too.'}
     if(g){prize=g;(p.cards=p.cards||[]).push({d:today(),c:g.name,gift:true});p.won=(p.won||0)+(+g.est||0);effects.push(line);summary+=` Boarding gift: ${g.name}.`}}
   if(!outTix&&rrTicket(p,at)){outTix=true;effects.push(`Raffle round ${rrRound(p)}: every flight wins a raffle ticket for the Final Boarding Call. Grab a paper ticket from the host.`);summary+=` Raffle round ticket.`}
-  (p.fl=p.fl||[]).push({d:today(),r:rrOn()?rrRound(p):null,n,sq:at,to:p.pos,t:t.title||ty.name,w:prize?prize.name:null,tx:sqTix+(outTix?1:0)});p.fl=p.fl.slice(-40);
+  (p.fl=p.fl||[]).push({d:today(),r:rrOn()?rrRound(p):null,n,sq:at,to:p.pos,t:t.title||ty.name,w:prize?prize.name:null,tx:sqTix+(outTix?1:0)});
   if(!(rrOn()&&(t.type==='bonus'||again)))flown(p);logIt(summary);return{at,prize,bonus:t.type==='bonus'||again,again,swap:t.type==='swap',special:false,raffle:outTix||sqTix>0,tix:sqTix}}
 const modal=$('#modal');let lastFocus=null;
 function showModal(){lastFocus=document.activeElement;modal.hidden=false;const f=modal.querySelector('input,select:not([disabled]),textarea,.sheet-foot button');f&&f.focus()}
@@ -1617,7 +1628,8 @@ function tl1(st){if(!st.budget||st.budget.tl1||!Array.isArray(st.tiles)||st.tile
   let n=0;up.forEach(i=>{const t=st.tiles[i];if(t&&t.type==='prize'){st.tiles[i]={type:'raffle',title:'Upgrade',text:''};n++}});
   Object.entries(sk).forEach(([i,[ti,tx]])=>{const t=st.tiles[+i];if(t&&t.type==='prize'){st.tiles[+i]={type:'create',title:ti,text:tx,perk:'sketchbook',nc:1};n++}});
   st.budget.tl1=1;return 1}
-function fresh16(st){if(!st.budget||st.budget.fresh16)return 0;const d=new Date();if(today()!=='2026-12-16'||d.getHours()*60+d.getMinutes()>=16*60+25)return 0;seasonReset(st);st.budget.fresh16=1;return 1}
+function fresh16(st){return 0;// launch-day cleanup is done for good; nothing resets on a timer
+  if(!st.budget||st.budget.fresh16)return 0;const d=new Date();if(today()!=='2026-12-16'||d.getHours()*60+d.getMinutes()>=16*60+25)return 0;seasonReset(st);st.budget.fresh16=1;return 1}
 function mc2(st){if(!st.budget||st.budget.mc2==='m2'||!Array.isArray(st.catalog))return 0;
   const b=st.catalog.find(x=>x.id==='bookud');if(b&&!S_given(st,b.name))b.stock=1;st.budget.mc2='m2';return 1}
 const S_given=(st,n)=>(st.players||[]).some(p=>(p.cards||[]).some(x=>x.c===n));
@@ -1706,7 +1718,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('sh
 
 /* ---------- shared save: one game document everyone sees ---------- */
 let docRef=null,syncState='local',pendingRemote=null,writeChain=Promise.resolve(),warned=false;
-function serialize(){return JSON.parse(JSON.stringify({v:6,N,players:S.players,current:S.current,champion:S.champion||null,log:(S.log||[]).slice(0,80),catalog:S.catalog,tiles:S.tiles,tileV:S.tileV,mega:S.mega,budget:S.budget,perks:S.perks,raffleWinner:S.raffleWinner||null,quarters:S.quarters,rr:S.rr||null,vote:S.vote||null,updatedAt:new Date().toISOString()}))}
+function serialize(){return JSON.parse(JSON.stringify({v:6,N,players:S.players,current:S.current,champion:S.champion||null,log:(S.log||[]),catalog:S.catalog,tiles:S.tiles,tileV:S.tileV,mega:S.mega,budget:S.budget,perks:S.perks,raffleWinner:S.raffleWinner||null,quarters:S.quarters,rr:S.rr||null,vote:S.vote||null,updatedAt:new Date().toISOString()}))}
 function save(){
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}
   if(!docRef)return;const body=serialize();
@@ -2588,7 +2600,7 @@ function renderTab(){
     h+=`<div class="stat-row"><div class="stat"><b>${rows.length}</b><span>This year</span></div><div class="stat"><b>${inQ}</b><span>This season</span></div><div class="stat"><b>${ppl}</b><span>Artists</span></div></div>
       <p class="small">Every Sketch square has a numbered prompt card. Players write the square number on their drawing and keep the card in their sketchbook. Two votes: at the end of each quarter, pick the <b>Sketch of the Season</b> from that quarter's sketches. At the last game of the year, line every sketch up by number and vote for <b>Best Sketch of the Year</b>.</p>
       <ol class="log">${rows.map(r=>`<li><time>${esc(fmtDate(r.x.d))}</time><b>#${r.x.sq??'?'}</b> ${esc(r.x.t||'Sketch')}${qKey(r.x.d)?` <span class="tagp${qKey(r.x.d)===cqk?' done':''}">${qKey(r.x.d).slice(5)}</span>`:''} · <span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.p.color};border:2px solid #141414;vertical-align:middle"></span> ${esc(r.p.name)}</li>`).join('')||'<li>No sketches yet. They show up here when someone taps Done! Collect on a Sketch square.</li>'}</ol>`}
-  if(tab==='log')h+=`<ol class="log">${S.log.slice(0,60).map(l=>`<li><time>${esc(fmtDate(l.d))}</time>${esc(l.m)}</li>`).join('')||'<li>No flights yet. Roll to start the log.</li>'}</ol>`;
+  if(tab==='log')h+=`<ol class="log">${S.log.map(l=>`<li><time>${esc(fmtDate(l.d))}</time>${esc(l.m)}</li>`).join('')||'<li>No flights yet. Roll to start the log.</li>'}</ol>`;
   if(tab==='prizes'){
     const pt=S.tiles.filter(hasPrize),per=S.players.length/N,sum=pt.reduce((a,t)=>a+(+prizeOf(t).est||0),0);
     h+=`<div class="stat-row"><div class="stat"><b>${pt.length}</b><span>Prize squares</span></div><div class="stat"><b>${(per*pt.length).toFixed(1)}</b><span>Prizes a week</span></div><div class="stat"><b>${S.tiles.filter(t=>t.type==='raffle').length}</b><span>Upgrade squares</span></div></div>`;
@@ -2835,7 +2847,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gwOpen)closeGiftWal
 
 /* ---------- phone play: a QR code on the big screen; phones pick a player and roll through the room ---------- */
 const PLAY_URL='https://karshisdesigns.github.io/studio2-aviation/#play';
-let PASS=null,passSeen='',passT=null,phCalled=null,ROOM=null,LEADER=false,curRemote=null,hostQ=[],lastSent='',lastSentAt=0,LAST=null,DIESTOP=null,phPick='';
+let PHA=false;let PASS=null,passSeen='',passT=null,phCalled=null,ROOM=null,LEADER=false,curRemote=null,hostQ=[],lastSent='',lastSentAt=0,LAST=null,DIESTOP=null,phPick='';
 const mySince=Date.now();
 const phoneLike=()=>{try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<620}catch(e){return false}};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
@@ -3000,6 +3012,24 @@ function hvToggle(){if(HV){hvStop();return}HV=true;hvBtn(true);hvBeat(0)}
 function closeHow(){hvStop();const w=$('#ph-how');if(!w||w.hidden)return;w.hidden=true;w.innerHTML='';document.body.style.overflow='';lsSet(HOW_SEEN,'1');const b=$('.ph-help');b&&b.focus({preventScroll:true})}
 $('#ph-how').addEventListener('click',e=>{const b=e.target.closest('[data-hh]');if(!b)return;const k=b.dataset.hh;if(k==='x')closeHow();else if(k==='v')hvToggle();else if(k==='prev')howGo(HOWI-1);else if(k==='next')howGo(HOWI+1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ph-how').hidden)closeHow()});
+const TIX_WHY={term:'Terminal square',up:'Upgrade square',meet:'Get to know you',room:'Room challenge win'};
+function acctHTML(me,items,pf,fm,myTurn){
+  const tk=me.tk||[],fl=(me.fl||[]).slice().reverse(),days=new Set([...tk.map(x=>x.d),...items.map(o=>o.x.d),...(me.fl||[]).map(x=>x.d)].filter(Boolean));
+  const groups=[];tk.forEach(e=>{const why=TIX_WHY[e.x]||(e.r?'Round '+e.r:'Raffle ticket'),g=groups[groups.length-1];if(g&&g.d===e.d&&g.why===why&&g.sq===e.sq)g.n++;else groups.push({d:e.d,why,sq:e.sq,n:1})});groups.reverse();
+  const mine=S.log.filter(l=>String(l.m).includes(me.name));
+  const li=(d,t,n)=>`<li><time>${esc(fmtDate(d))}</time><span>${t}</span>${n?`<span class="n">${n}</span>`:''}</li>`;
+  return`<div class="ac-top"><h2>My account</h2><button class="ph-chipbtn" type="button" data-ph="acctx">Back to the game</button></div>
+  ${myTurn?'<div class="ac-turn">It\'s your turn on the big screen!<button class="ph-chipbtn" type="button" data-ph="acctx">Go</button></div>':''}
+  <div class="ac-id"><button class="ph-av" type="button" data-ph="face" aria-label="${pf?'Change your photo':'Add your photo'}">${dotHTML(me,'ph-dot big')}<span class="ph-cam">${CAM_ICON}</span></button><h3>${esc(me.name)}</h3>
+    <div class="ph-tools"><button class="ph-chipbtn" type="button" data-ph="face"${PHF.busy?' disabled':''}>${pf?'Change photo':'Upload your photo'}</button>${pf?'<button class="ph-chipbtn ghost" type="button" data-ph="noface">Remove</button>':''}</div>${fm?`<div class="ph-face-msg">${esc(fm)}</div>`:pf?'':'<div class="ph-face-msg">Your photo rides on your traveler on the big screen.</div>'}</div>
+  <div class="ac-stats"><div><b>${me.tickets||0}</b><span>Raffle tickets</span></div><div><b>${items.length}</b><span>Prizes</span></div><div><b>${(me.fl||[]).length}</b><span>Flights</span></div><div><b>${days.size}</b><span>Game days</span></div></div>
+  <h3 class="ph-sub">My prizes</h3>${items.length?`<ul class="ph-prizes">${items.map(({x})=>`<li class="${x.got?'got':''}"><b>${esc(x.c)}</b><span>${esc(fmtDate(x.d))}${x.sq!=null?` · square #${x.sq}`:''}</span><p>${x.got?'Collected. Enjoy!':esc(howTo(x.c))}</p></li>`).join('')}</ul>`:'<p class="ph-msg">No prizes yet. Gold squares win prizes.</p>'}
+  <h3 class="ph-sub">My raffle tickets</h3>${groups.length?`<ul class="ac-list">${groups.map(g=>li(g.d,esc(g.why)+(g.sq!=null?' · square #'+g.sq:''),g.n>1?'x'+g.n:'')).join('')}</ul>`:'<p class="ph-msg">No raffle tickets yet.</p>'}
+  <h3 class="ph-sub">My flights</h3>${fl.length?`<ul class="ac-list">${fl.map(f=>li(f.d,`Rolled ${f.n}, landed on #${f.to} ${esc(f.t||'')}${f.w?' · won '+esc(f.w):''}`,f.tx?'+'+f.tx+' ticket'+(f.tx>1?'s':''):'')).join('')}</ul>`:(mine.length?'':'<p class="ph-msg">No flights yet. Roll to start your history.</p>')}
+  ${mine.length?`<h3 class="ph-sub">From the flight log</h3><ul class="ac-list">${mine.map(l=>li(l.d,esc(l.m))).join('')}</ul>`:''}
+  ${skPhoneHTML(me)}
+  <p class="ac-safe">Everything here stays saved to your name for the whole year. Nothing expires.</p>
+  <button class="ph-link" data-ph="acctx">Back to the game</button>`}
 function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;const me=S.players.find(p=>p.id===myPid());
   const conn=ROOM&&ROOM.connected(),board=boardOnline();
   $('#ph-status').innerHTML=!ROOM?'<i class="off"></i>Connecting…':!conn?'<i class="off"></i>Connecting…':board?'<i class="on"></i>Big screen connected':'<i class="off"></i>Big screen not open yet';
@@ -3035,9 +3065,11 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
   const items=[...(me.cards||[]).map((x,i)=>({x,i,kind:'cards'})),...(me.perks||[]).map((x,i)=>({x,i,kind:'perks'})).filter(o=>!o.x.draw)].sort((a,b)=>String(b.x.d).localeCompare(String(a.x.d)));
   const cq=curQ(),qt=(me.qt||{})[cq.key]||0;
   const pf=faceOf(me),sq=me.started?S.tiles[me.pos]||{}:null,sty=sq?TYPES[sq.type]||TYPES.blank:null,fm=PHF.pid===me.id&&PHF.msg?PHF.msg:'';
+  if(PHA){const H2=acctHTML(me,items,pf,fm,mine&&L.phase);if(el._h!==H2){el.innerHTML=H2;el._h=H2}return}
   const H=`<div class="ph-me"><button class="ph-av" type="button" data-ph="face" aria-label="${pf?'Change your photo':'Add your face'}">${dotHTML(me,'ph-dot big')}<span class="ph-cam">${CAM_ICON}</span></button><div><h2>${esc(me.name)}</h2><p>${me.started?`Square ${me.pos} · ${me.laps||0} lap${me.laps===1?'':'s'}`:'Waiting at Gate A'} · ${me.tickets||0} raffle ticket${me.tickets===1?'':'s'}</p>
       <div class="ph-tools"><button class="ph-chipbtn" type="button" data-ph="face"${PHF.busy?' disabled':''}>${pf?'Change photo':'Add your face'}</button>${pf?'<button class="ph-chipbtn ghost" type="button" data-ph="noface">Remove</button>':''}</div>${fm?`<div class="ph-face-msg">${esc(fm)}</div>`:pf?'':'<div class="ph-face-msg">Add a selfie and it rides on your traveler on the big screen.</div>'}</div></div>
     ${me.started?`<button class="ph-pass" type="button" data-ph="pass" aria-label="Open my boarding pass"><span class="pps-rb"></span><span class="pps-m"><span class="pps-k">My boarding pass</span><b>Square ${me.pos}</b><span class="pps-t">${esc(sty.name)}${sq.title&&sq.title!==sty.name?' · '+esc(sq.title):''}</span></span><span class="pps-r"><span class="pps-k">Seat</span><b>${me.pos}</b><span class="pps-open">Open</span></span></button>`:`<button class="ph-pass" type="button" data-ph="pass" aria-label="Open my boarding pass"><span class="pps-rb"></span><span class="pps-m"><span class="pps-k">My boarding pass</span><b>Gate A</b><span class="pps-t">Checked in · seat picked on your first roll</span></span><span class="pps-r"><span class="pps-k">Seat</span><b>TBD</b><span class="pps-open">Open</span></span></button>`}
+    <button class="ph-acct" type="button" data-ph="acct"><span><b>My account</b><span>Your photo, prizes, raffle tickets and history</span></span><span class="go">Open</span></button>
     ${note}<div class="ph-act">${steps}${act}</div>
     <h3 class="ph-sub">${me.started?'Where you landed':'The board'}</h3><div class="pm-card" id="pm-slot"></div>
     ${me.tickets?`<div class="ph-tix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><div><b>You're in the year-end raffle</b><span>${me.tickets} raffle ticket${me.tickets===1?'':'s'}${(me.tk||[]).length?' · won '+me.tk.map(x=>fmtDate(x.d)+(x.sq!=null?' on #'+x.sq:'')).join(', '):''}</span><span>${megaSets().length>1?megaSets().length+' grand prizes, each its own raffle: '+esc(megaSets().map(x=>x.name).join(', '))+'. Drop each paper ticket in the jar for the prize you want.':'Drawn at the last game of the year: '+esc(S.mega.name)}</span>${S.mega.next?`<span>Up next: ${esc(S.mega.next.name)} · ${esc(S.mega.next.when)}</span>`:''}${(S.mega.won||[]).some(x=>x.id===me.id)?`<b class="ph-tix-win">You won: ${esc(S.mega.won.find(x=>x.id===me.id).prize)}!</b>`:''}</div></div>`:''}
@@ -3051,7 +3083,9 @@ function renderPhone(){if(!PHONE)return;const el=$('#ph-body');if(!el)return;con
 $('#phone').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const me=myPid();
   if(t.dataset.pick){lsSet('hp-me',t.dataset.pick);phWelcome=t.dataset.pick;if(ROOM)ROOM.presence({pid:t.dataset.pick}).catch(()=>{});renderPhone();return}
   const ph=t.dataset.ph;if(ph==='how'){openHow();return}
-  if(ph==='switch'){lsSet('hp-me',null);phPick='';phCalled=null;renderPhone();return}
+  if(ph==='acct'){PHA=true;renderPhone();window.scrollTo(0,0);return}
+  if(ph==='acctx'){PHA=false;renderPhone();window.scrollTo(0,0);return}
+  if(ph==='switch'){PHA=false;lsSet('hp-me',null);phPick='';phCalled=null;renderPhone();return}
   if(ph==='board'){if(W3.skipped){lsSet('hp-mode','board');location.hash='';location.reload();return}setPhone(false);return}
   if(ph==='face'){if(!PHF.busy)$('#ph-face-in').click();return}
   if(ph==='noface'){setFace(me,null);PHF.msg='Photo removed.';phRefresh();return}
