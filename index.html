@@ -356,6 +356,29 @@ details.acc[open]{padding-bottom:12px}
 .steps.pop{animation:stepPop .38s cubic-bezier(.3,1.8,.5,1) forwards}
 @keyframes stepPop{0%{transform:translate(-50%,-50%) scale(.3)}100%{transform:translate(-50%,-50%) scale(1)}}
 .banner{position:fixed;z-index:20;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-4deg) scale(0);background:var(--sun);border:5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:10px 22px;font-family:var(--display);font-size:clamp(26px,5vw,44px);pointer-events:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1);white-space:nowrap}
+.twr{position:fixed;z-index:58;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;max-width:min(560px,calc(100vw - 28px));background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:10px 16px 10px 10px;transform:translateY(16px);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+.twr.show{transform:none;opacity:1}
+.twr-ico{flex:none;width:52px;height:52px;border-radius:50%;background:var(--purple);border:3px solid var(--ink);display:grid;place-items:center;color:#fff}
+.twr-ico svg{width:30px;height:30px}
+.twr.talk .twr-ico{animation:twrTalk .5s ease-in-out infinite alternate}
+@keyframes twrTalk{to{transform:scale(1.08) rotate(-4deg)}}
+.twr-k{display:block;font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}
+.twr p{margin:2px 0 0;font-weight:700;font-size:clamp(15px,1.6vw,20px);line-height:1.25}
+.hh{position:fixed;inset:0;z-index:57;pointer-events:none;overflow:hidden}
+.hh-card{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-3deg) scale(.2);opacity:0;background:var(--sun);border:5px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:18px 28px;text-align:center;max-width:min(620px,88vw);transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.hh-card.show{transform:translate(-50%,-50%) rotate(-3deg) scale(1);opacity:1}
+.hh-card svg{width:64px;height:64px;color:var(--ink)}
+.hh-card b{display:block;font-family:var(--display);font-size:clamp(30px,5vw,54px);line-height:1.05;margin:4px 0 8px}
+.hh-card span{display:block;font-weight:700;font-size:clamp(16px,2vw,22px)}
+.hh-fly{position:absolute;top:18%;left:0;display:flex;align-items:center;gap:0;white-space:nowrap;animation:hhFly 9s linear forwards}
+.hh-fly svg{width:110px;height:110px;color:var(--ink);transform:scaleX(-1);flex:none}
+.hh-rope{width:46px;height:3px;background:var(--ink)}
+.hh-ban{background:var(--paper);border:4px solid var(--ink);border-radius:10px;padding:10px 18px;font-family:var(--display);font-size:clamp(18px,2.6vw,30px);box-shadow:5px 5px 0 var(--ink);background-image:linear-gradient(90deg,var(--paper) 0 92%,transparent 92%),linear-gradient(90deg,#E8262E,#FF8A1E,#FFD21F,#14A04A,#3CC4F0,#1E5AD6,#7A3FE0);background-size:100% 100%,100% 8px;background-position:0 0,0 100%;background-repeat:no-repeat}
+@keyframes hhFly{from{transform:translateX(100vw)}to{transform:translateX(-140%)}}
+@media (prefers-reduced-motion:reduce){.hh-fly{animation-duration:14s}.twr.talk .twr-ico{animation:none}}
+.room-ui{display:grid;gap:8px;margin-top:6px;padding:10px;border:3px dashed var(--ink);border-radius:14px}
+.room-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.room-t{font-family:var(--display);font-size:28px;min-width:3ch}
 .banner.show{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
 .banner.gold{background:linear-gradient(135deg,#FFD21F,#FFF4C2 45%,#FFD21F);font-size:clamp(30px,6vw,56px);padding:14px 28px;box-shadow:8px 8px 0 var(--ink),0 0 0 10px rgba(255,210,31,.35)}
 .banner.gold.show{animation:goldPulse .6s ease-in-out infinite alternate}
@@ -676,6 +699,8 @@ body.phone-mode .hud-top,body.phone-mode .dock{visibility:hidden}
 <div class="bigdie" id="bigdie" hidden aria-hidden="true"><div class="bd-rays"></div><div class="bd-wrap" id="bd-wrap"><div class="cube" id="cube"></div></div><div class="bd-num" id="bd-num"></div><div class="bd-hint" id="bd-hint">Tap the die to stop it!</div></div>
 <div class="steps" id="steps" aria-hidden="true"></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
+<div class="twr" id="twr" aria-live="polite" hidden><span class="twr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tower"/></svg></span><div><span class="twr-k">Control Tower</span><p id="twr-t"></p></div></div>
+<div class="hh" id="hh" aria-live="polite" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="pp" id="pp" hidden aria-live="polite"></div>
 <div class="tour" id="tour" hidden><div class="tr-card" id="tr-card"><div class="tr-top"><span class="tr-chip" id="tr-chip"></span><span class="tr-n" id="tr-n"></span></div><div class="tr-body"><p class="tr-text" id="tr-text"></p><div class="tr-side" id="tr-side"></div></div></div>
@@ -709,6 +734,8 @@ const TYPES={
   terminal:{name:'Terminal',fill:C.ink,fg:C.sun,icon:'terminal',blurb:'Land here and collect 5 raffle tickets.'},
   tower:{name:'Control Tower',fill:C.purple,fg:'#fff',icon:'tower',blurb:'Become Studio Champion.'},
   social:{name:'Coffee chat',fill:C.blue,fg:'#fff',icon:'bubble',blurb:'Grab a coffee with someone. The card covers two.'},
+  meet:{name:'Get to know you',fill:C.pink,fg:C.ink,icon:'mic',blurb:'Answer a get-to-know-you question out loud, then pass the mic to two more people.'},
+  room:{name:'Room challenge',fill:C.orange,fg:C.ink,icon:'people',blurb:'A quick mini game the whole room plays together. The winner gets a raffle ticket.'},
   swap:{name:'Seat swap',fill:C.lav,fg:C.ink,icon:'swap',blurb:'Trade places with any player.'},
   tailwind:{name:'Tailwind',fill:C.orange,fg:C.ink,icon:'plane',blurb:'Jump ahead.'},
   goaround:{name:'Go-around',fill:C.pink,fg:C.ink,icon:'loop',blurb:'Circle back.'},
@@ -716,8 +743,11 @@ const TYPES={
   raffle:{name:'Raffle ticket',fill:C.paper,fg:C.ink,icon:'ticket',blurb:'Earn an raffle ticket for the Final Boarding Call, our year-end drawing.',css:'linear-gradient(135deg,#E8262E 0 20%,#FF8A1E 20% 40%,#FFD21F 40% 60%,#14A04A 60% 80%,#1E5AD6 80%)',head:C.wash},
   blank:{name:'Cruising',fill:C.paper,fg:C.ink,icon:'cloud',blurb:'Blank square. Enjoy the view.'},
 };
-const LEGEND_ORDER=['raffle','prize','create','customs','bonus','terminal','tower','social','tailwind','goaround','blank','start'];
+const LEGEND_ORDER=['raffle','prize','create','customs','bonus','terminal','tower','social','meet','room','tailwind','goaround','blank','start'];
 const ICONS={
+  mic:'<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14 15c.8-.4 1.6-.5 2.5-.5 2.7 0 4.5 2 4.5 5"/>',
+  cheers:'<path d="M4.5 3h6l-.6 6.2a2.4 2.4 0 0 1-4.8 0z"/><path d="M7.5 11.6V20M5 20h5"/><path d="M13.5 5h6l-.6 6.2a2.4 2.4 0 0 1-4.8 0z"/><path d="M16.5 13.6V20M14 20h5"/>',
   flag:'<path d="M6 21V3.5M6 4h12l-3 4 3 4H6"/>',
   cloud:'<path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1A3.5 3.5 0 0 0 7 18z"/>',
   pencil:'<path d="M4 20l1.5-5.5L16 4l4 4L9.5 18.5zM14 6l4 4"/>',
@@ -877,6 +907,24 @@ const POOLS={
     T('create','Spotted','Keep an eye out for something aviation this week: a plane overhead, a tail, a hangar, a tower. Sketch it and pin it up next Thursday.'),
     T('create','Thumbnails','Six thumbnail sketches of a terminal roof in six minutes. The studio picks the best one.'),
     T('create','Big two','Sketch the Willis Tower or the John Hancock Center, the two buildings in the year-end raffle. 10 minutes.'),
+  ],
+  meet:[
+    T('meet','Fave Chicago','What is your favorite building in Chicago, and why? Then pass the mic to two more people.'),
+    T('meet','Travel fave','What is your favorite place you have ever traveled, and the one thing everyone should do there? Pass the mic to two more people.'),
+    T('meet','Secret skill','What is your secret talent? A quick demo is welcome, never required. Pass the mic to two more people.'),
+    T('meet','Dream trip','You get a free flight anywhere tomorrow. Where are you going? Pass the mic to two more people.'),
+    T('meet','Best airport','What is the best airport you have ever been through, and what made it great? Pass the mic to two more people.'),
+    T('meet','First job','What was your very first job? Pass the mic to two more people.'),
+    T('meet','Window/aisle','Window or aisle? Make your case in 20 seconds. Pass the mic to two more people.'),
+    T('meet','Off the clock','What is one hobby the studio would never guess you have? Pass the mic to two more people.'),
+  ],
+  room:[
+    T('room','Code battle','Everyone plays. Go around the room naming real airport codes. Repeat one or freeze for 3 seconds and you sit down. Last one standing wins.'),
+    T('room','Sketch-off','Everyone plays. Grab paper and draw an airplane in 30 seconds. The room cheers for the best one, and the loudest cheer wins.'),
+    T('room','Paper plane','Everyone plays. Fold a paper airplane in 60 seconds, then fly them all at once. Longest flight wins.'),
+    T('room','Name it','Everyone plays. The roller describes a famous building in three words. First person to shout the right building wins.'),
+    T('room','Skyline race','Everyone plays. Go around the room naming Chicago buildings. Repeat one or freeze for 3 seconds and you sit down. Last one standing wins.'),
+    T('room','Phonetic','Everyone plays. First person to spell their whole first name in the phonetic alphabet with no mistakes wins. Alpha, Bravo, Charlie...'),
   ],
   social:[
     T('social','Coffee run','Grab a coffee with someone outside your discipline. Ask what they are drawing this week.'),
@@ -1191,12 +1239,14 @@ function resolveLanding(p,n,effects){
     else if(pz.none==='empty'&&!turnAgain){turnAgain=1;again=true;effects.push('Prize already claimed. Roll again!');summary+=' That prize was already claimed, so they roll again.'}
     else{emptyPz=pz.none!=='limit';if(giveTicket(p,at)){outTix=true;effects.push(pz.none==='limit'?'You already won a prize today, so this one is a raffle ticket. Spread the love!':'Those prizes are all claimed, so you get a raffle ticket instead.');summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at} and won a raffle ticket${pz.none==='limit'?' (one prize per day)':' (prizes all claimed)'}.`}
       else{effects.push(pz.none==='limit'?'You already won a prize today. Spread the love!':'Those prizes are all claimed today.');summary=`${p.name} landed on ${t.type==='terminal'?t.title:'square '+at}${pz.none==='limit'?' (one prize per day)':' (prizes all claimed)'}.`}}}
+  else if(t.type==='meet'){if(addTix(p,at,1,'meet')){sqTix=1;summary=`${p.name} answered a get-to-know-you question on square ${at} and won a raffle ticket.`;effects.push('Answer out loud, then pass the mic to two more people. Sharing wins you a raffle ticket. Grab a paper ticket from the host.')}else effects.push('Answer out loud, then pass the mic to two more people.')}
+  else if(t.type==='room'){summary=`${p.name} landed on a room challenge (square ${at}): ${t.title||'Room challenge'}.`;effects.push('Everyone in the room plays. Start the clock, then pick the winner below. The winner gets a raffle ticket.')}
   else if(t.type==='hold'){p.hold=true;effects.push('Skip your next roll.')}
   else if(t.type==='bonus'){effects.push('Roll again right now.')}
   else if(t.type==='create'&&t.sb&&t.sb.id!==p.id&&!turnAgain){turnAgain=1;again=true;effects.push(`Prize already claimed by ${t.sb.name.split(/\s+/)[0]}. Roll again!`);summary+=` Sketch square already claimed by ${t.sb.name}, so they roll again.`}
   // everyone's a winner: a turn that would end with nothing in hand gives a mini tape measure, if you haven't won anything yet today
   const wonToday=saveForOthers(p)||[...(p.cards||[]),...(p.perks||[])].filter(x=>x.d===today()).length>=Math.max(1,rrRound(p));
-  if(!again&&!prize&&!wonToday&&(t.type==='raffle'||t.type==='tower'||t.type==='start'||(isJump(t,at)&&!perkOf(S.tiles[p.pos]))||emptyPz)){
+  if(!again&&!prize&&!wonToday&&(t.type==='raffle'||t.type==='meet'||t.type==='room'||t.type==='tower'||t.type==='start'||(isJump(t,at)&&!perkOf(S.tiles[p.pos]))||emptyPz)){
     const sb=(S.perks||[]).find(x=>x.id==='sketchbook'),tp=S.catalog.find(c=>c.id==='tape');let g=null,line='';
     if(sb&&!p.small&&!hasSB(p)&&takeStock(sb)){g=sb;line='Everyone wins today: take home a sketchbook and a sketch card too.'}else if(tp&&takeStock(tp)){g=tp;line='Everyone wins today: take home a mini tape measure too.'}
     if(g){prize=g;(p.cards=p.cards||[]).push({d:today(),c:g.name,gift:true});p.won=(p.won||0)+(+g.est||0);effects.push(line);summary+=` Boarding gift: ${g.name}.`}}
@@ -1216,7 +1266,7 @@ function openTile(i,land){
   if(pz&&t.type==='prize')$('#m-ico').innerHTML=`<use href="#i-${pz.icon}"/>`;
   let b='';
   if(land)b+=`<p class="landed">${esc(land.name)} rolled a ${land.roll}.</p>`;
-  if(!(land&&(land.prize||land.raffle)))b+=`<p class="prompt">${t.type==='raffle'?`Land here to win a raffle ticket, every time you land. Each grand prize is its own raffle: ${esc(megaSets().map(x=>x.name).join(', '))}.`:t.type==='terminal'?'Land here and collect 5 raffle tickets.':pz?`${t.type==='terminal'?'Special prize. ':''}Land here to win: ${esc(pz.name)}.`:esc(t.text||ty.blurb)}</p>`;
+  if(!(land&&(land.prize||land.raffle))||t.type==='meet'||t.type==='room')b+=`<p class="prompt">${t.type==='raffle'?`Land here to win a raffle ticket, every time you land. Each grand prize is its own raffle: ${esc(megaSets().map(x=>x.name).join(', '))}.`:t.type==='terminal'?'Land here and collect 5 raffle tickets.':pz?`${t.type==='terminal'?'Special prize. ':''}Land here to win: ${esc(pz.name)}.`:esc(t.text||ty.blurb)}</p>`;
   if(t.type==='create')b+=t.nc?`<div class="effect"><span>Sketch the prompt above, then snap a photo and add it under <b>My sketches</b> on your phone. At the end of the game the whole studio votes on the best one.</span></div>`:SHOW_TELL.includes(t.title)?`<div class="effect"><span>Grab prompt card #${i} and bring your find to the next happy hour. The studio wants to see it.</span></div>`:`<div class="effect"><span>Grab prompt card #${i}, sketch it, then snap a photo and add it under <b>My sketches</b> on your phone. At the end of the game the whole studio votes on the best one.</span></div>`;
   if(!land&&(t.type==='tailwind'||t.type==='goaround')&&Number.isInteger(t.to))b+=`<div class="effect">${t.type==='tailwind'?'Jumps ahead':'Goes back'} to square ${t.to}</div>`;
   if(!land&&t.type==='tower'&&S.champion)b+=`<div class="effect">Held by ${esc(S.champion.name)}</div>`;
@@ -1228,6 +1278,7 @@ function openTile(i,land){
   if(pk&&ownSB)b+=`<div class="perk"><span class="sw" style="background:${C.sun}"><svg viewBox="0 0 24 24"><use href="#i-${pk.icon}"/></svg></span><div><span class="fk">Drawing task · tap Done! when it's drawn</span><b>Draw it in your sketchbook</b><span class="fk" style="display:block;margin-top:2px;text-transform:none;letter-spacing:0">You already won your sketchbook. This one earns a raffle ticket.</span></div></div>`;
   else if(pk)b+=`<div class="perk"><span class="sw" style="background:${C.sun}"><svg viewBox="0 0 24 24"><use href="#i-${pk.icon}"/></svg></span><div><span class="fk">${land?'Do it, then tap Done! Collect':'Do it and earn'}</span><b>${esc(pk.id==='sketchbook'&&t.type==='create'?(land&&hasSB(S.players.find(x=>x.id===land.pid))?'Claim this square and pick from the cargo hold':'Claim this square and pick a sketchbook'):pk.name)}</b>${pk.id==='sketchbook'&&t.type==='create'&&land&&hasSB(S.players.find(x=>x.id===land.pid))?`<span class="fk" style="display:block;margin-top:2px;text-transform:none;letter-spacing:0">You already have your sketchbook, so you get a surprise from what's left.</span>`:''}${pk.id==='cargo'?`<span class="fk" style="display:block;margin-top:2px;text-transform:none;letter-spacing:0">A surprise from whatever prizes are still left.</span>`:''}${/coffee/i.test(pk.name)?`<span class="fk" style="display:block;margin-top:2px;text-transform:none;letter-spacing:0">Use it with someone you don't usually get coffee with: someone from another studio, or a friend at SCB.</span>`:''}</div></div>`;
   if(land)(land.effects||[]).forEach(x=>b+=`<div class="effect">${esc(x)}</div>`);
+  if(land&&t.type==='room'){const ppl=S.players.filter(x=>x.started&&!x.small);b+=`<div class="room-ui"><div class="room-row"><button class="btn btn-sm" type="button" id="room-clock" style="background:var(--orange)">Start the clock: 30 seconds</button><span class="room-t" id="room-t" aria-live="polite"></span></div><div class="field"><label for="room-win">Who won the challenge?</label><select id="room-win"><option value="">Pick the winner</option>${ppl.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></div><button class="btn btn-sm" type="button" id="room-crown" style="background:var(--sun)">Crown the winner</button></div>`}
   if(land&&land.swap){const others=S.players.filter(o=>o.id!==land.pid);b+=`<div class="field"><label for="swap-sel">Trade places with</label><select id="swap-sel">${others.map(o=>`<option value="${o.id}">${esc(o.name)} (square ${o.pos})</option>`).join('')}</select></div>`}
   if(t.type==='customs'&&!/<p class="prompt">/.test(b)){const k=b.startsWith('<p class="landed">')?b.indexOf('</p>')+4:0;b=b.slice(0,k)+'<p class="prompt"></p>'+b.slice(k)}
   const qa=t.type==='customs'&&String(t.text||'').match(/^([\s\S]*?)\s*\(Answer:\s*([\s\S]*?)\)\s*$/);
@@ -1249,7 +1300,15 @@ function openTile(i,land){
     if(tqo)$('#m-perk').hidden=true;
     $('#m-perk').onclick=()=>{const pl=S.players.find(x=>x.id===land.pid);if(pl){collectPerk(pl,t,i,pk);save()}const bt=$('#m-perk');bt.disabled=true;bt.textContent=ownSB?'Drawn':'Collected';const cb=$('#m-close');if(cb)cb.textContent=S.players.some(x=>x.lastRoll!==today())?'Next roller':'Done'}}
   if($('#m-close'))$('#m-close').onclick=closeModal;if($('#m-edit'))$('#m-edit').onclick=()=>{afterClose=null;requireUnlock(()=>{setEdit(true);editTile(i)})};
+  if(land&&t.type==='room')roomWire(i);
   showModal();}
+let ROOM_T=null;
+function roomWire(i){clearInterval(ROOM_T);const ck=$('#room-clock'),cr=$('#room-crown');if(!ck||!cr)return;
+  ck.onclick=()=>{clearInterval(ROOM_T);let left=30;const out=$('#room-t');out.textContent=left+'s';ck.textContent='Restart the clock';
+    ROOM_T=setInterval(()=>{left--;const o=$('#room-t');if(!o||modal.hidden){clearInterval(ROOM_T);return}o.textContent=left>0?left+'s':'Time!';if(left===10)tower('Ten seconds left.');if(left<=0){clearInterval(ROOM_T);tower('Time. Hands down, everybody.')}},1000)};
+  cr.onclick=()=>{const w=S.players.find(x=>x.id===$('#room-win').value);if(!w){toast('Pick the winner first');return}
+    addTix(w,i,1,'room');logIt(`${w.name} won the room challenge on square ${i} and got a raffle ticket.`);save();renderHud();cr.disabled=true;cr.textContent='Winner crowned';$('#room-win').disabled=true;
+    const fn=w.name.trim().split(/\s+/)[0];toast(`${fn} wins! Raffle ticket from the host`);burstAt(i);tower(`Tower to the room: ${fn} takes the challenge. One raffle ticket, coming up.`)}}
 // trivia answer choices: the first one listed is the right answer; the order shown is shuffled the same way every time
 const TQ={"Midway Airport is named after what?": ["the Battle of Midway", "the Midway Plaisance", "Midway Airlines", "Its spot halfway to O'Hare"], "Who designed O'Hare's Terminal 1?": ["Helmut Jahn", "Jeanne Gang", "Bertrand Goldberg", "Mies van der Rohe"], "What does ADG stand for?": ["Airplane Design Group", "Airport Development Guide", "Aircraft Departure Gate", "Aviation Data Grid"], "What does FBO stand for?": ["fixed-base operator", "flight booking office", "final boarding order", "forward baggage operation"], "What is a jet bridge officially called?": ["a passenger boarding bridge", "an air stair", "an apron walkway", "a gate gangway"], "Name the three big airline alliances.": ["Star Alliance, oneworld, SkyTeam", "Star Alliance, SkyWest, oneworld", "SkyTeam, JetBlue, Star Alliance", "oneworld, AirLink, SkyTeam"], "Which firm designed the Willis Tower?": ["Skidmore, Owings & Merrill", "Perkins&Will", "Holabird & Root", "Murphy/Jahn"], "Which architect said \"less is more\"?": ["Ludwig Mies van der Rohe", "Louis Sullivan", "Frank Lloyd Wright", "Le Corbusier"], "Who designed Marina City?": ["Bertrand Goldberg", "Ludwig Mies van der Rohe", "Jeanne Gang", "Bruce Graham"], "What year was the Great Chicago Fire?": ["1871", "1893", "1848", "1906"], "Who designed the Robie House?": ["Frank Lloyd Wright", "Louis Sullivan", "Daniel Burnham", "Walter Burley Griffin"], "Which city is airport code MSY?": ["New Orleans", "Memphis", "Minneapolis", "Missoula"], "In the phonetic alphabet, what word stands for X?": ["X-ray", "Xylophone", "Xenon", "Xerox"], "In 1900, Chicago reversed the flow of which river?": ["the Chicago River", "the Des Plaines River", "the Calumet River", "the Illinois River"], "What does the L in Chicago's L train stand for?": ["elevated", "Loop", "Lake", "Line"], "What is the tallest building in Chicago?": ["the Willis Tower", "Trump Tower", "St. Regis Chicago", "the Aon Center"], "What does IATA stand for?": ["International Air Transport Association", "International Airline Travel Authority", "Interstate Air Traffic Agency", "International Airport Terminal Alliance"], "O'Hare's airport code is ORD. What does ORD come from?": ["Orchard Field", "O'Hare Regional Depot", "Old Rail Depot", "Ogden Road"]};
 function tqOpts(q){const o=TQ[String(q||'').trim()];if(!o)return null;let h=0;for(const c of q)h=(h*31+c.charCodeAt(0))>>>0;const a=o.map((t,k)=>({t,ok:k===0,r:(h=(h*1103515245+12345)>>>0)}));return a.sort((x,y)=>x.r-y.r)}
@@ -1373,6 +1432,10 @@ function boardV2(){if(!S.budget||S.budget.boardV>=2)return false;S.budget.boardV
   BOARD_V2.tape.forEach(i=>{if(S.tiles[i]&&S.tiles[i].type==='customs'){S.tiles[i]={type:'prize',title:'Tape measure',text:'',prize:'tape'};n++}});
   Object.entries(BOARD_V2.tasks).forEach(([i,title])=>{i=+i;const q=POOLS.create.find(t=>t.title===title);if(q&&S.tiles[i]&&S.tiles[i].type==='customs'){S.tiles[i]={...q};n++}});
   if(n)assignPerks(S.tiles,false);return n>0}
+// Dec 2026 upgrades (ideas from Robert): get-to-know-you squares and room challenge squares, on repeat trivia cards and a few coffee chats
+const ROBERT_UP={meet:[12,28,52,78,90],room:[44,68,82,96]};
+function robertUp(){if(!S.budget||S.budget.rm>=1)return false;S.budget.rm=1;let n=0;
+  ['meet','room'].forEach(k=>ROBERT_UP[k].forEach((i,j)=>{const t=S.tiles[i];if(!t||!['customs','social'].includes(t.type))return;S.tiles[i]={...POOLS[k][j%POOLS[k].length]};n++}));return n>0}
 // Nov 2026: nobody loses a turn. Ground-stop squares turn into upgrade-ticket squares, and the sketch award gets a seasonal round
 const P800={
   catalog:[
@@ -1616,6 +1679,7 @@ function normalize(){
   coffeeChats(S.tiles);
   placeTape();
   boardV2();if(noJumps())window.__fixPend=true;
+  if(robertUp())window.__fixPend=true;
   happyOnly(S);
   if(!S.players.find(p=>p.id===S.current))S.current=S.players[0].id;}
 normalize();G.marks=landmarkPlan();
@@ -2371,6 +2435,7 @@ async function doRoll(opt){
   if(busy)return;if(!(opt&&opt.bonus))turnAgain=0;const p=curPlayer();if(!p){toast('Add a player first');return}
   if(p.lastRoll===today()&&!(opt&&opt.bonus)&&!editMode){toast(`${p.name.split(/\s+/)[0]} already rolled today. Pick who's next.`);openPicker();return}
   busy=true;$('#btn-roll').disabled=true;
+  if(Date.now()<HH_UNTIL)await sleep(HH_UNTIL-Date.now());
   if(p.hold){p.hold=false;const rt=rrTicket(p,p.pos);flown(p);logIt(`${p.name} sat out a ground stop${rt?' and still got the round\'s raffle ticket':''}.`);setMsg(`Ground stop. ${p.name} sits out this turn${rt?', but still wins a raffle ticket':''}.`);nextPlayer();endRoll();return}
   const first=!p.started;
   const fn=p.name.split(/\s+/)[0];setMsg(`Tap the die to stop it, ${fn}!`);
@@ -2380,7 +2445,7 @@ async function doRoll(opt){
   const effects=[];
   // zoom in on whoever is rolling, then watch them hop square by square
   if(first){const seat=boardingSeat();p.started=true;p.pos=seat;if(curRemote===p.id){PASS={pid:p.id,seat,at:Date.now()};lastSent=''}logIt(`${p.name} boarded at seat ${seat}.`);
-    setMsg(`First flight! ${fn} gets a boarding pass to a random seat.`);await zoomToPiece(p.id,6.5);await banner(`Boarding pass: seat ${seat}`,1500,'pass');
+    setMsg(`First flight! ${fn} gets a boarding pass to a random seat.`);tower(pickLine(TWR_BOARD,fn));await zoomToPiece(p.id,6.5);await banner(`Boarding pass: seat ${seat}`,1500,'pass');
     if(W3.ok)setFollow(true);await hopPiece(p.id,[seat],{dur:1.3,hgt:3.2});burstAt(seat);await sleep(300)}
   setMsg(`${fn} moves ${n} square${n===1?'':'s'}…`);await zoomToPiece(p.id,4.6);await banner(`${fn} moves ${n}`,1800);await sleep(250);
   if(W3.ok)setFollow(true);
@@ -2389,17 +2454,17 @@ async function doRoll(opt){
   const landed=p.pos,lt=S.tiles[landed];
   burstAt(landed);if(W3.ok){const c=tileXZ(landed);setFollow(false);flyTo(c.x,c.z,4.2)}
   await sleep(1400);
-  {const L={prize:['You won a prize!','gold'],terminal:['5 raffle tickets!','gold'],raffle:['Raffle ticket!','gold'],tower:['You took the Control Tower!','gold'],create:['Sketch time!'],customs:['Trivia time!'],social:['Coffee chat!'],bonus:['Roll again!','gold'],swap:['Seat swap!'],hold:['Ground stop'],tailwind:[`Tailwind! Fly to square ${lt.to}`],goaround:[`Go-around! Back to square ${lt.to}`]}[lt.type]||[(TYPES[lt.type]||TYPES.blank).name+'!'];
+  {const L={prize:['You won a prize!','gold'],terminal:['5 raffle tickets!','gold'],raffle:['Raffle ticket!','gold'],tower:['You took the Control Tower!','gold'],create:['Sketch time!'],customs:['Trivia time!'],social:['Coffee chat!'],meet:['Get to know you!'],room:['Room challenge!','gold'],bonus:['Roll again!','gold'],swap:['Seat swap!'],hold:['Ground stop'],tailwind:[`Tailwind! Fly to square ${lt.to}`],goaround:[`Go-around! Back to square ${lt.to}`]}[lt.type]||[(TYPES[lt.type]||TYPES.blank).name+'!'];
     setMsg(`${fn} landed on ${hasPrize(lt)?'a prize square':(TYPES[lt.type]||TYPES.blank).name}!`);
     if(L[1]==='gold'){burstAt(landed);setTimeout(()=>burstAt(landed),350);setTimeout(()=>burstAt(landed),700)}
-    await banner(L[0],L[1]==='gold'?2400:1900,L[1]);await sleep(300)}
+    towerLand(lt,fn);await banner(L[0],L[1]==='gold'?2400:1900,L[1]);await sleep(300)}
 
   const r=resolveLanding(p,n,effects);
   if(p.pos!==landed){if(W3.ok)setFollow(true);await hopPiece(p.id,[p.pos],{dur:1.1,hgt:2.4});burstAt(p.pos);if(W3.ok){const c=tileXZ(p.pos);setFollow(false);flyTo(c.x,c.z,4.6)}await sleep(500)}
 
   if(!r.bonus)nextPlayer();
   endRoll();setMsg(r.bonus?`${fn} gets another roll!`:`Your card, ${fn}.`);
-  afterClose=()=>{if(W3.ok&&!busy)overview();renderHud()};
+  afterClose=()=>{if(W3.ok&&!busy)overview();renderHud();if(!r.bonus)hhAfterTurn()};
   openTile(r.at,{pid:p.id,name:p.name,roll:n,effects,prize:r.prize,swap:r.swap,special:r.special,raffle:r.raffle,bonus:r.bonus});}
 function endRoll(){if(typeof renderPhone==='function')setTimeout(renderPhone,0);busy=false;pendingRemote=null;save();syncPieces();renderHud();if(drawerOpen)renderTab()}
 $('#btn-roll').addEventListener('click',()=>doRoll());
@@ -2567,6 +2632,8 @@ function renderTab(){
       <div class="set-item"><div><b>${sync[0]}</b><p>${sync[1]}</p></div><span class="pill"><span class="sd${syncState==='live'||syncState==='new'?'':' off'}"></span>${syncState==='live'||syncState==='new'?'Shared':'Local'}</span></div>
       <div class="set-item"><div><b>Roll for everyone left today</b><p>Handy at the end of the day for anyone who missed their turn.</p></div><button class="btn btn-sm" type="button" id="s-all">Roll</button></div>
       <div class="set-item"><div><b>This is the studio screen</b><p>${isMain()?'This screen runs the game, even if the link is open somewhere else.':'Turn on for the TV. It stays in charge of the game, even if someone opens the link on a laptop.'}</p></div><button class="btn btn-sm" type="button" id="s-main">${isMain()?'On':'Turn on'}</button></div>
+      <div class="set-item"><div><b>Control Tower narrator</b><p>A voice from the tower calls out each landing on the big screen. ${twrVoice()?'The voice is on.':'Captions only, no voice.'}</p></div><button class="btn btn-sm" type="button" id="s-twr">${twrVoice()?'Mute voice':'Turn voice on'}</button></div>
+      <div class="set-item"><div><b>Happy hour moments</b><p>${hhOn()?'On. Every few turns a cheers break or the drink cart flyover pops up between turns. Any drink counts, water included.':'Off. No cheers breaks or flyovers between turns.'}</p></div><button class="btn btn-sm" type="button" id="s-hh">${hhOn()?'Turn off':'Turn on'}</button><button class="btn btn-sm" type="button" id="s-sip">Cheers now</button><button class="btn btn-sm" type="button" id="s-cart">Flyover now</button></div>
       <div class="set-item"><div><b>Full screen</b><p>Great for the studio TV.</p></div><button class="btn btn-sm" type="button" id="s-fs">Go</button></div>
       <div class="set-item"><div><b>Raffle rounds${rrOn()?`: ${rrOf()} each, at your own pace`:''}</b><p>${rrOn()?`On today. Every turn wins a raffle ticket, one per person each round, and prize limits are lifted so every prize goes home. Everyone flies their rounds whenever they like. Nobody waits for the rest of the studio.`:`For the last game of the year: everyone rolls ${(S.rr&&S.rr.rounds)||2} rounds and every turn wins a raffle ticket.`}</p></div>${false?`<button class="btn btn-sm" type="button" id="s-rrnext">${armed==='rrnext'?'Tap to confirm':'Start round '+(rrRound()+1)}</button>`:''}${editMode?`<button class="btn btn-sm" type="button" id="s-rr">${rrOn()?'Turn off':'Turn on today'}</button>`:''}</div>
       <div class="set-item"><div><b>Best sketch vote</b><p>${voteOn()?`Voting is open on everyone's phone. ${Object.keys(S.vote.votes||{}).length} vote${Object.keys(S.vote.votes||{}).length===1?'':'s'} in so far.`:voteDone()?`Voting is closed and the winner is on the big screen.`:`${skEntrants().length} ${skEntrants().length===1?'person has':'people have'} added sketch photos. At the end of the game, open voting: the sketches show on the big screen and everyone votes on their phone.`}</p></div><button class="btn btn-sm" type="button" id="s-vote">${voteOn()?(armed==='vote'?'Tap to confirm':'Close and show winner'):voteDone()?'Show winner again':'Open voting'}</button>${editMode&&S.vote?`<button class="btn btn-sm" type="button" id="s-vreset">${armed==='vreset'?'Tap to confirm':'Reset vote'}</button>`:''}</div>
@@ -2593,6 +2660,8 @@ function renderTab(){
     const w=pool[rand(pool.length)],pz=ss[k];S.mega.won.push({id:w.id,name:w.name,d:today(),prize:pz.name});if(!k)S.raffleWinner={id:w.id,name:w.name,d:today()};logIt(`${w.name} won the ${ss.length>1?pz.name+' raffle':'Final Boarding Call: '+pz.name}!`);save();renderTab();
     setHead('raffle',w.name,'FINAL CALL');$('#m-kind').textContent='Final Boarding Call winner';$('#m-body').innerHTML=`<div class="gcard"><div class="gc-top"><span>Studio 2 Aviation</span><span>${ss.length>1?ORD[k]+' prize':'First Class prize'}</span></div><div class="gc-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brick"/></svg><div class="gc-amt">${esc(pz.name)}</div></div><div class="gc-to">Won by ${esc(w.name)} with ${w.tickets} ticket${w.tickets===1?'':'s'}</div></div>`;
     $('#m-foot').innerHTML='<button class="btn btn-ink" type="button" id="m-close">Hooray</button>';$('#m-close').onclick=closeModal;showModal()});
+  on('#s-twr',()=>{lsSet('s2a-twr',twrVoice()?'0':'1');if(!twrVoice())try{speechSynthesis.cancel()}catch(e){}renderTab();tower(twrVoice()?'Tower voice is on. Good to hear you, Studio 2.':'Tower going quiet. Captions only.')});
+  on('#s-hh',()=>{lsSet('s2a-hh',hhOn()?'0':'1');renderTab()});on('#s-sip',()=>{closeDrawer();hhMoment('sip')});on('#s-cart',()=>{closeDrawer();hhMoment('cart')});
   on('#s-fs',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Full screen is not available here')}});
   on('#s-edit',()=>{if(editMode){setEdit(false);toast('Edit mode off')}else requireUnlock(()=>{setEdit(true);toast('Edit mode on. Tap any square to change it.')})});
   on('#s-main',()=>{const v=!isMain();lsSet('hp-main',v?'1':null);if(ROOM)ROOM.presence({since:effSince()}).catch(()=>{});renderTab();toast(v?'This is now the studio screen':'Studio screen turned off')});
@@ -2881,7 +2950,7 @@ raffle:`<svg viewBox="0 0 300 180" aria-hidden="true"><defs><linearGradient id="
 <path d="M188 168V64h22v-16h18v-22h14v22h16v32h12v88z" fill="#141414"/><path d="M226 26V8M240 26V12" stroke-width="4"/>
 <g stroke="#FFD21F" stroke-width="3"><path d="M196 80h8M196 96h8M196 112h8M196 128h8M196 144h8M218 64h8M218 80h8M218 96h8M218 112h8M218 128h8M218 144h8M240 80h8M240 96h8M240 112h8M240 128h8M240 144h8M262 96h6M262 112h6M262 128h6M262 144h6"/></g>
 <path d="M176 168h112" stroke-width="5"/></g></svg>`};
-const HOWSQ=[['prize','Prize','Win what is printed on the square.'],['create','Sketch','Draw the prompt, then tap Done! Your first one wins a sketchbook.'],['customs','Trivia','Do the trivia card, then tap Done!'],['social','Coffee chat','Grab a coffee with someone new. A coffee card covers you both.'],['raffle','Upgrade','The rainbow square: a raffle ticket every time you land.'],['terminal','Terminal','5 raffle tickets at once.']];
+const HOWSQ=[['prize','Prize','Win what is printed on the square.'],['create','Sketch','Draw the prompt, then tap Done! Your first one wins a sketchbook.'],['customs','Trivia','Do the trivia card, then tap Done!'],['social','Coffee chat','Grab a coffee with someone new. A coffee card covers you both.'],['meet','Get to know you','Answer the question out loud, then pass the mic to two more people.'],['room','Room challenge','A quick mini game for the whole room. The winner gets a raffle ticket.'],['raffle','Upgrade','The rainbow square: a raffle ticket every time you land.'],['terminal','Terminal','5 raffle tickets at once.']];
 function howCards(){const sets=megaSets().map(x=>String(x.name||'').replace(/^Two /,'two ')).filter(Boolean);const names=sets.length>1?sets.slice(0,-1).join(', ')+' and '+sets[sets.length-1]:(sets[0]||'a grand prize');
   const leg=`<ul class="phh-leg">${HOWSQ.map(([k,n,d])=>{const t=TYPES[k];return `<li><span class="phh-sq" style="background:${t.css||t.fill}"><svg viewBox="0 0 24 24" style="color:${k==='raffle'?C.ink:t.fg}"><use href="#i-${t.icon}"/></svg></span><span><b>${n}</b>${d}</span></li>`}).join('')}</ul>`;
   return [
@@ -3001,6 +3070,39 @@ function buildGuide(root){const g=W3.gate;if(!g)return;const gd=new THREE.Group(
 function openGuide(){if(TOUR_ON)return;$('#guide-pop').hidden=false}
 $('#guide-pop').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(e.target.id==='guide-pop'||(b&&b.dataset.g==='close')){$('#guide-pop').hidden=true;return}if(!b)return;
   $('#guide-pop').hidden=true;if(b.dataset.g==='tour')startTour(true);else{PUBLIC_HOW=true;openDrawer('how')}});
+
+/* ---------- Control Tower narrator and happy hour moments (Dec 2026 upgrades) ---------- */
+const twrVoice=()=>lsGet('s2a-twr')!=='0',hhOn=()=>lsGet('s2a-hh')!=='0';
+const pickLine=(arr,fn)=>arr[rand(arr.length)].replace(/\{n\}/g,fn||'traveler');
+const TWR_BOARD=['Tower here. {n}, you are cleared for boarding. Find your seat.','Welcome aboard, {n}. Tower has you on the board.'];
+const TWR={prize:['Tower to {n}: smooth landing. There is a prize on that square.','Nice touchdown, {n}. Check what you won.'],
+  terminal:['Big landing at the Terminal, {n}. Five raffle tickets coming your way.','{n} pulls into the Terminal. Five tickets. The jars are getting full.'],
+  raffle:['Upgrade approved, {n}. One more raffle ticket.','Tower to {n}: you have been upgraded. Grab a ticket.'],
+  tower:['{n}, you have the Tower. Studio Champion, the frequency is yours.','New voice in the tower. Congratulations, {n}.'],
+  create:['Pencils out. {n} has a sketch prompt.','Tower to {n}: sketch time. The studio wants to see it.'],
+  customs:['Trivia time. {n}, the whole studio is listening.','Tower to {n}: one question for the pilot. No pressure.'],
+  social:['{n}, you are cleared for a coffee chat.','Tower to {n}: pick a coffee buddy you do not usually sit with.'],
+  meet:['Getting to know you, {n}. The floor is yours.','Tower to {n}: you have the mic. Then pass it on.'],
+  room:['Attention all passengers. Room challenge. Everybody plays.','Tower to the whole room: mini game time. Get ready, everybody.'],
+  bonus:['Tower to {n}: cleared for another departure. Roll again.','{n}, you are cleared for takeoff again.'],
+  start:['{n}, welcome back to Check-In. Passport stamped.']};
+let TWR_T=null;
+function tower(text){if(PHONE||TOUR_ON)return;const el=$('#twr');if(!el)return;$('#twr-t').textContent=text;el.hidden=false;void el.offsetWidth;el.classList.add('show');
+  const words=text.split(/\s+/).length,ms=Math.max(4200,words*420+1800);clearTimeout(TWR_T);TWR_T=setTimeout(()=>{el.classList.remove('show','talk');setTimeout(()=>{if(!el.classList.contains('show'))el.hidden=true},350)},ms);
+  if(twrVoice()){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(text),vs=ss.getVoices();let v=null;
+    for(const r of[/Reed/i,/Microsoft (Guy|Davis|Christopher|Andrew|Brian|Eric|Roger|Tony|Jason)/i,/Aaron/i,/Microsoft (David|Mark)/i,/Daniel/i,/\bAlex\b/i,/Fred/i,/male/i]){v=vs.find(x=>r.test(x.name)&&/^en/i.test(x.lang));if(v)break}
+    if(!v)v=vs.find(x=>/en-US/i.test(x.lang));if(v)u.voice=v;u.rate=1.02;u.pitch=.9;u.onstart=()=>el.classList.add('talk');u.onend=u.onerror=()=>el.classList.remove('talk');ss.cancel();ss.speak(u)}catch(e){}}}
+function towerLand(t,fn){const a=TWR[t&&t.type];if(a)tower(pickLine(a,fn))}
+let HH_UNTIL=0,HHN=0,HHK=0;
+const HH_SIP=['Cheers break! Everyone raise your drink and take a sip. Water, soda and coffee all count.','Cheers to Studio 2! Raise a glass, any glass, and take a sip.','Tower calls a toast: everybody take a sip, whatever you are drinking.'];
+const HH_CART='Drink cart coming through. Top off your drinks and get ready for the next flight.';
+function hhMoment(kind){if(PHONE)return;const box=$('#hh');if(!box)return;clearTimeout(box._t);
+  if(kind==='sip'){const line=HH_SIP[rand(HH_SIP.length)];box.innerHTML=`<div class="hh-card"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cheers"/></svg><b>Cheers break!</b><span>${esc(line.replace(/^Cheers break! /,''))}</span></div>`;
+    box.hidden=false;const c=box.firstChild;void c.offsetWidth;c.classList.add('show');tower(line);HH_UNTIL=Date.now()+6500;box._t=setTimeout(()=>{c.classList.remove('show');box._t=setTimeout(()=>{box.hidden=true;box.innerHTML=''},500)},6000)}
+  else{box.innerHTML=`<div class="hh-fly"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg><span class="hh-rope"></span><span class="hh-ban">Drinks refilled and ready? Next flight soon!</span></div>`;
+    box.hidden=false;tower('Attention in the terminal: '+HH_CART.charAt(0).toLowerCase()+HH_CART.slice(1));HH_UNTIL=Date.now()+7000;box._t=setTimeout(()=>{box.hidden=true;box.innerHTML=''},9200)}}
+// every few turns: a cheers break or the drink cart flyover, taking turns, never two in a row
+function hhAfterTurn(){if(PHONE||!hhOn()||TOUR_ON)return;HHN++;if(HHN<3)return;if(HHN<7&&rand(3)!==0)return;HHN=0;const k=HHK++%2===0?'sip':'cart';setTimeout(()=>hhMoment(k),700)}
 
 /* ---------- The Ride: a narrated tour you can read out loud while the camera shows the board ---------- */
 let TOUR_ON=false,TI=0,tAuto=false,tTimer=null,tKey=null,tVoice=false,tAudio=null,tSay=0;
