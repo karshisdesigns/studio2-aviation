@@ -109,6 +109,9 @@ h1{font-family:'Rammetto One',Gabarito,sans-serif;font-weight:400;font-size:clam
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sk a{display:block;border:3px solid var(--ink);border-radius:12px;overflow:hidden;aspect-ratio:1}
 .sk img{width:100%;height:100%;object-fit:cover;display:block}
+.up{display:block;margin-top:12px;box-sizing:border-box;width:100%;cursor:pointer}
+.up.busy{opacity:.6;pointer-events:none}
+.upmsg{margin:10px 0 0;font-weight:800;font-size:14px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .btn{flex:1;min-width:150px;font-weight:900;font-size:16px;padding:13px 16px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-align:center;text-decoration:none;color:var(--ink)}
 .btn.pri{background:var(--scb);color:#fff}
@@ -196,7 +199,7 @@ function prizesOf(p){var all=[].concat(p.cards||[],p.perks||[]).filter(function(
 function countPrizes(p){return [].concat(p.cards||[],p.perks||[]).filter(function(x){return x&&!x.draw}).length}
 /* Grand prizes drawn by hand at the studio (not recorded in the game save). Index = order of the grand prize sets.
    name: the winner's name exactly as on the roster, or null if the prize is handed out but the name isn't filled in here yet. */
-var AWARDED={0:{name:'Prajakti Gautam'},1:{name:null},2:{name:'Prajakti Gautam'}};
+var AWARDED={0:{name:null},1:{name:null},2:{name:null}};
 function wins(){var sets=(S.mega&&S.mega.sets)||[],won=(S.mega&&S.mega.won)||[],out=[];
   sets.forEach(function(s,i){var w=won[i],a=AWARDED[i];
     if(w)out[i]={id:w.id,name:w.name,d:w.d,prize:w.prize||s.name};
@@ -235,13 +238,16 @@ function renderDetail(p){
   var h='<button class="back" type="button" id="back">&larr; All players</button>';
   h+='<div class="pass"><div class="rb"></div><div class="in">'+
     '<div class="ph"><b>STUDIO 2 AVIATION</b><span>BOARDING PASS</span></div>'+
-    '<div class="pax"><div><div class="k">Passenger</div><div class="pname">'+esc(p.name)+'</div></div>'+avatar(p)+'</div>'+
+    '<div class="pax"><div><div class="k">Passenger</div><div class="pname">'+esc(p.name)+'</div></div><span id="pav">'+avatar(p)+'</span></div>'+
     '<div class="route"><div><div class="k">From</div><div class="big">GTA</div><div class="k">Gate A</div></div>'+PLANE+'<div style="text-align:right"><div class="k">To</div><div class="big">'+(started?'SQ '+esc(p.pos):'TBD')+'</div><div class="k">'+(started?esc(T[0]):'First roll')+'</div></div></div>'+
     '<div class="pg"><div><div class="k">Flights</div><div class="v">'+fl.length+'</div></div><div><div class="k">Laps</div><div class="v">'+(+p.laps||0)+'</div></div><div><div class="k">Tickets</div><div class="v">'+(+p.tickets||0)+'</div></div>'+
     '<div><div class="k">Flight</div><div class="v">'+flight+'</div></div><div><div class="k">Group</div><div class="v">'+grp+'</div></div><div><div class="k">Last flew</div><div class="v">'+(lastDay?esc(fmtDay(lastDay).replace(/^\w+, /,'')):'—')+'</div></div></div>'+
     '<div class="dest">'+(started?'<span class="k">Parked at</span><br>Square '+esc(p.pos)+': '+esc(right):'<span class="k">Status</span><br>Checked in at Gate A. Roll at the next game day to get your seat.')+'</div>'+
     '<div class="cut"></div><div class="stub"><div><div class="k">Seat</div><div class="seat">'+(started?esc(p.pos):'TBD')+'</div></div>'+bars(p.name+(started?p.pos:'gateA'))+'</div>'+
     '</div>'+stamp+'</div>';
+
+  // photos
+  h+='<div class="card" id="photos"></div>';
 
   // what you won
   var gs=prizesOf(p),gw=grandWon(p),n=countPrizes(p)+gw.length;
@@ -256,8 +262,8 @@ function renderDetail(p){
 
   // raffle
   var tk=+p.tickets||0,mega=S.mega||{},sets=mega.sets||[],won=wins(),drawn=sets.length&&sets.every(function(s,i){return won[i]});
-  h+='<div class="card"><h2>Raffle tickets</h2><div class="tix"><div class="tstack"><i></i><i></i><i></i><b>'+tk+'</b></div><p>'+(drawn?(tk?'You had <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call. The year-end drawing is done. Here\'s who won.':'The year-end drawing is done. Here\'s who won.'):tk?'You have <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call, the year-end drawing. More tickets, more chances.':'No raffle tickets yet. Land on raffle squares and Terminals to earn them.')+'</p></div>';
-  if(sets.length){h+='<div class="gp">'+sets.map(function(s,i){var w=won[i];return'<div class="gpi'+(w&&w.id===p.id?' won':'')+'"><span class="ic">'+(kindOf(s.name)==='dinner'?ICON.dinner:ICON.brick).replace('<svg','<svg width="26"')+'</span><span>'+esc(s.name)+'<em>'+(w?(w.name?'Won by '+esc(w.name):'Awarded'):'Drawing to be announced')+'</em></span></div>'}).join('')+'</div>'}
+  h+='<div class="card"><h2>Raffle tickets</h2><div class="tix"><div class="tstack"><i></i><i></i><i></i><b>'+tk+'</b></div><p>'+(drawn?(tk?'You had <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call. The year-end drawing is done and the winners have their prizes.':'The year-end drawing is done and the winners have their prizes.'):tk?'You have <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call, the year-end drawing. More tickets, more chances.':'No raffle tickets yet. Land on raffle squares and Terminals to earn them.')+'</p></div>';
+  if(sets.length){h+='<div class="gp">'+sets.map(function(s,i){var w=won[i];return'<div class="gpi'+(w&&w.id===p.id?' won':'')+'"><span class="ic">'+(kindOf(s.name)==='dinner'?ICON.dinner:ICON.brick).replace('<svg','<svg width="26"')+'</span><span>'+esc(s.name)+'<em>'+(w?(w.name?'Won by '+esc(w.name):'Drawn · prize handed out'):'Drawing to be announced')+'</em></span></div>'}).join('')+'</div>'}
   h+='</div>';
 
   // flight log
@@ -271,11 +277,48 @@ function renderDetail(p){
 
   h+='<div class="acts"><button class="btn pri" type="button" id="share">Save my pass link</button><a class="btn" href="../">Open the game</a></div>';
   $('#detail').innerHTML=h;
+  startPhotos(p);
   $('#back').onclick=function(){history.pushState(null,'',location.pathname+location.search);route()};
   $('#share').onclick=function(){var url=location.href,data={title:'My Studio 2 Aviation boarding pass',text:first(p.name)+'\'s Studio 2 Aviation boarding pass',url:url};
     if(navigator.share){navigator.share(data).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){toast(url)})}else toast(url)};
 }
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
+
+/* ---- selfies and photos: each player's uploads live in the public prizes bucket at pass/<id>/1.jpg, 2.jpg ...
+   Uploads only add new files (never overwrite), and the page finds them by checking each numbered slot. */
+var PMAX=12,PH={pid:null,list:[],busy:false,msg:''},SBC=null;
+function client(){if(!SBC&&window.supabase&&window.supabase.createClient)SBC=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});return SBC}
+function pdir(p){return'pass/'+String(p.id||slug(p.name)).replace(/[^A-Za-z0-9_-]/g,'')}
+function purl(p,n){return SB_URL+'/storage/v1/object/public/prizes/'+pdir(p)+'/'+n+'.jpg'}
+function probe(p){var pid=p.id,stamp=Date.now(),slots=[];for(var i=1;i<=PMAX;i++)slots.push(i);
+  return Promise.all(slots.map(function(n){return fetch(purl(p,n)+'?v='+stamp,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok?n:0},function(){return 0})}))
+    .then(function(r){var got=r.filter(Boolean);return pid===PH.pid?got:null})}
+function startPhotos(p){PH={pid:p.id,list:[],busy:false,msg:''};drawPhotos(p);if(!window.fetch||window.__S2PASS_TEST)return;
+  probe(p).then(function(got){if(!got)return;PH.list=got;drawPhotos(p)})}
+function drawPhotos(p){var el=$('#photos');if(!el)return;var L=PH.list.slice().sort(function(a,b){return b-a}),v=PH.v||'';
+  var h='<h2>Selfies &amp; photos'+(L.length?'<span class="pill">'+L.length+'</span>':'')+'</h2>';
+  h+=L.length?'<div class="sk">'+L.map(function(n){var u=purl(p,n)+(v?'?v='+v:'');return'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="Photo" loading="lazy"></a>'}).join('')+'</div>'
+    :'<p class="none">Add a selfie, a photo with your prize, or a moment from game day. Everyone with the link can see it.</p>';
+  h+=L.length>=PMAX?'<p class="none" style="font-size:13px;margin-top:10px">This pass is full ('+PMAX+' photos).</p>'
+    :'<label class="btn pri up'+(PH.busy?' busy':'')+'">'+(PH.busy?'Uploading…':'Add a selfie or photo')+'<input type="file" accept="image/*" id="upin" hidden'+(PH.busy?' disabled':'')+'></label>';
+  if(PH.msg)h+='<p class="upmsg">'+esc(PH.msg)+'</p>';
+  el.innerHTML=h;
+  var inp=$('#upin');if(inp)inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];inp.value='';if(f)upload(p,f)});
+  // a player with no game photo gets their newest selfie on the pass
+  if(!safeUrl(p.face)&&L.length){var pav=$('#pav');if(pav)pav.innerHTML='<img class="av" src="'+esc(purl(p,L[0])+(v?'?v='+v:''))+'" alt="">'}}
+function shrink(file){return new Promise(function(res){var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var s=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b)},'image/jpeg',.86)};
+  img.onerror=function(){URL.revokeObjectURL(u);res(null)};img.src=u})}
+function upload(p,file){var c=client();if(!c||PH.busy)return;if(!/^image\//.test(file.type||'image/')){PH.msg='That file isn\'t a photo.';drawPhotos(p);return}
+  PH.busy=true;PH.msg='';drawPhotos(p);var pid=p.id;
+  function done(msg){if(PH.pid!==pid)return;PH.busy=false;PH.msg=msg;drawPhotos(p);clearTimeout(upload.t);upload.t=setTimeout(function(){if(PH.pid===pid&&!PH.busy){PH.msg='';drawPhotos(p)}},6000)}
+  shrink(file).then(function(b){if(!b){done('That photo could not be read. Try a JPG or a screenshot.');return}
+    var tries=0;function go(){var used=PH.list,n=1;while(used.indexOf(n)>=0)n++;if(n>PMAX){done('This pass is full.');return}
+      c.storage.from('prizes').upload(pdir(p)+'/'+n+'.jpg',b,{contentType:'image/jpeg',upsert:false}).then(function(r){
+        if(r.error){if(/exist|duplicate|409/i.test((r.error.message||'')+(r.error.statusCode||''))&&tries++<PMAX){PH.list=PH.list.concat(n);go();return}done('That photo did not upload. Try again in a moment.');return}
+        PH.list=PH.list.concat(n);PH.v=Date.now();done('Looking good! Your photo is on your pass.')},function(){done('That photo did not upload. Try again in a moment.')})}
+    go()})}
 
 function route(){if(!S)return;var key=decodeURIComponent(location.hash.replace(/^#/,'')),p=key&&(S.players||[]).find(function(x){return slug(x.name)===key});
   if(p){$('#list').hidden=true;$('#detail').hidden=false;renderDetail(p);window.scrollTo(0,0);document.title=first(p.name)+' · Studio 2 Aviation boarding pass'}
