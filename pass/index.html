@@ -194,7 +194,15 @@ function prizesOf(p){var all=[].concat(p.cards||[],p.perks||[]).filter(function(
   var g={};all.forEach(function(x){var nm=niceName(x.c),k=kindOf(x.c);(g[nm]=g[nm]||{name:nm,kind:k,items:[]}).items.push(x)});
   return Object.keys(g).map(function(k){return g[k]})}
 function countPrizes(p){return [].concat(p.cards||[],p.perks||[]).filter(function(x){return x&&!x.draw}).length}
-function grandWon(p){var w=(S.mega&&S.mega.won)||[];return w.filter(function(x){return x&&x.id===p.id})}
+/* Grand prizes drawn by hand at the studio (not recorded in the game save). Index = order of the grand prize sets.
+   name: the winner's name exactly as on the roster, or null if the prize is handed out but the name isn't filled in here yet. */
+var AWARDED={0:{name:'Prajakti Gautam'},1:{name:null},2:{name:'Prajakti Gautam'}};
+function wins(){var sets=(S.mega&&S.mega.sets)||[],won=(S.mega&&S.mega.won)||[],out=[];
+  sets.forEach(function(s,i){var w=won[i],a=AWARDED[i];
+    if(w)out[i]={id:w.id,name:w.name,d:w.d,prize:w.prize||s.name};
+    else if(a){var pl=a.name&&(S.players||[]).find(function(x){return x.name===a.name});out[i]={id:pl?pl.id:null,name:pl?pl.name:null,d:a.d||null,prize:s.name,hand:true}}});
+  return out}
+function grandWon(p){return wins().filter(function(x){return x&&x.id&&x.id===p.id})}
 
 /* ---- list view ---- */
 function renderList(){
@@ -240,16 +248,16 @@ function renderDetail(p){
   h+='<div class="card"><h2>What you won'+(n?'<span class="pill">'+n+' PRIZE'+(n===1?'':'S')+'</span>':'')+'</h2>';
   if(champ)h+='<div class="gpi won" style="margin-bottom:10px"><span class="ic">'+ICON.tower.replace('<svg','<svg width="26"')+'</span><span>Studio Champion<em>Landed on the Control Tower'+(S.champion.date?' on '+esc(fmtDay(S.champion.date)):'')+'</em></span></div>';
   if(gs.length||gw.length){h+='<div class="prizes">'+
-     gw.map(function(x){return'<div class="prize"><div class="pic" style="background:#A6E22E">'+ICON.brick+'</div><div class="tx"><b>'+esc(x.prize)+'</b><span>Final Boarding Call winner'+(x.d?' · '+esc(fmtDay(x.d)):'')+'</span></div></div>'}).join('')+
+     gw.map(function(x){var k=kindOf(x.prize);return'<div class="prize"><div class="pic" style="background:'+(k==='dinner'?'#FFD21F':'#A6E22E')+'">'+picOf(k)+'</div><div class="tx"><b>'+esc(x.prize)+'</b><span>Grand prize · Final Boarding Call'+(x.d?' · '+esc(fmtDay(x.d)):'')+'</span></div></div>'}).join('')+
      gs.map(function(g){var x=g.items.length;return'<div class="prize"><div class="pic" style="background:'+(BG[g.kind]||'#fff')+'">'+picOf(g.kind)+(x>1?'<span class="x">&times;'+x+'</span>':'')+'</div><div class="tx"><b>'+esc(g.name)+'</b><span>'+g.items.map(function(x){return howWon(x,p)}).join('<br>')+'</span></div></div>'}).join('')+'</div>';
      if(gs.some(function(g){return g.kind==='coffee'}))h+='<p class="none" style="font-size:13px;margin-top:10px;opacity:.75">Coffee cards cover two. Take someone you don\'t usually get coffee with.</p>';}
   else if(!champ)h+='<p class="none">'+(started?'No prizes on this trip yet, but your raffle tickets are still in the drawing below.':'Nothing yet. Pick your name at the next game day and roll for prizes.')+'</p>';
   h+='</div>';
 
   // raffle
-  var tk=+p.tickets||0,mega=S.mega||{},sets=mega.sets||[],won=mega.won||[];
-  h+='<div class="card"><h2>Raffle tickets</h2><div class="tix"><div class="tstack"><i></i><i></i><i></i><b>'+tk+'</b></div><p>'+(tk?'You have <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call, the year-end drawing. More tickets, more chances.':'No raffle tickets yet. Land on raffle squares and Terminals to earn them.')+'</p></div>';
-  if(sets.length){h+='<div class="gp">'+sets.map(function(s,i){var w=won[i];return'<div class="gpi'+(w&&w.id===p.id?' won':'')+'"><span class="ic">'+(kindOf(s.name)==='dinner'?ICON.dinner:ICON.brick).replace('<svg','<svg width="26"')+'</span><span>'+esc(s.name)+'<em>'+(w?'Won by '+esc(w.name):'Drawing to be announced')+'</em></span></div>'}).join('')+'</div>'}
+  var tk=+p.tickets||0,mega=S.mega||{},sets=mega.sets||[],won=wins(),drawn=sets.length&&sets.every(function(s,i){return won[i]});
+  h+='<div class="card"><h2>Raffle tickets</h2><div class="tix"><div class="tstack"><i></i><i></i><i></i><b>'+tk+'</b></div><p>'+(drawn?(tk?'You had <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call. The year-end drawing is done. Here\'s who won.':'The year-end drawing is done. Here\'s who won.'):tk?'You have <b>'+tk+' ticket'+(tk===1?'':'s')+'</b> in the Final Boarding Call, the year-end drawing. More tickets, more chances.':'No raffle tickets yet. Land on raffle squares and Terminals to earn them.')+'</p></div>';
+  if(sets.length){h+='<div class="gp">'+sets.map(function(s,i){var w=won[i];return'<div class="gpi'+(w&&w.id===p.id?' won':'')+'"><span class="ic">'+(kindOf(s.name)==='dinner'?ICON.dinner:ICON.brick).replace('<svg','<svg width="26"')+'</span><span>'+esc(s.name)+'<em>'+(w?(w.name?'Won by '+esc(w.name):'Awarded'):'Drawing to be announced')+'</em></span></div>'}).join('')+'</div>'}
   h+='</div>';
 
   // flight log
