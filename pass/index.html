@@ -74,7 +74,7 @@ h1{font-family:'Rammetto One',Gabarito,sans-serif;font-weight:400;font-size:clam
 .stub{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 6px}
 .seat{font-weight:900;font-size:40px;line-height:1}
 .bars{height:46px;flex:1;display:block}
-.stamp{position:absolute;right:14px;top:118px;border:4px solid var(--red);color:var(--red);font-weight:900;font-size:20px;letter-spacing:.08em;padding:3px 10px;border-radius:10px;transform:rotate(-12deg);background:rgba(255,255,255,.8)}
+.stamp{position:absolute;right:18px;bottom:16px;border:4px solid var(--red);color:var(--red);font-weight:900;font-size:20px;letter-spacing:.08em;padding:3px 10px;border-radius:10px;transform:rotate(-12deg);background:rgba(255,255,255,.8)}
 .stamp.gray{border-color:#888;color:#888}
 .stamp.gold{border-color:var(--purple);color:var(--purple)}
 .card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;margin:14px 0;box-shadow:4px 4px 0 var(--ink)}
@@ -83,7 +83,7 @@ h1{font-family:'Rammetto One',Gabarito,sans-serif;font-weight:400;font-size:clam
 .prizes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .prize{border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--wash);display:flex;flex-direction:column}
 .prize .pic{aspect-ratio:1/0.82;display:grid;place-items:center;position:relative}
-.prize .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.prize .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .prize .pic svg{width:58%;height:auto}
 .prize .x{position:absolute;top:6px;right:6px;background:var(--ink);color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:2px 9px}
 .prize .tx{padding:8px 10px 10px;background:#fff;border-top:3px solid var(--ink);flex:1}
@@ -186,9 +186,10 @@ function kindOf(n){n=String(n||'').toLowerCase();if(/coffee/.test(n))return'coff
   if(/invisible|massive change|homes|coloring|book/.test(n))return'book';return'gift'}
 function niceName(n){return String(n||'Prize').replace(/\s*\(pick one\)/i,'').replace(/\s*\(coffee shop downstairs\)/i,'')}
 function picOf(k){if(k==='tape')return'<img src="../img/tape.jpg" alt="">';return ICON[k]||ICON.gift}
-function howWon(x){var t=x.t?'“'+esc(x.t)+'”':'';
+function howWon(x,p){if(x.sq==null&&!x.cargo){var f=(p&&p.fl||[]).find(function(y){return y.w&&niceName(y.w)===niceName(x.c)&&y.d===x.d});if(f)return'Square '+esc(f.to)+(f.t?' · “'+esc(f.t)+'”':'')+' · '+esc(fmtDay(f.d))}
+  var t=x.t?'“'+esc(x.t)+'”':'';
   if(x.cargo)return'From the cargo hold'+(x.sq!=null?' on square '+esc(x.sq):'');
-  if(x.sq!=null)return'Square '+esc(x.sq)+(t?' · '+t:'');return'Prize square'}
+  if(x.sq!=null)return'Square '+esc(x.sq)+(t?' · '+t:'')+(x.d?' · '+esc(fmtDay(x.d)):'');return'Prize'+(x.d?' · '+esc(fmtDay(x.d)):'')}
 function prizesOf(p){var all=[].concat(p.cards||[],p.perks||[]).filter(function(x){return x&&!x.draw});
   var g={};all.forEach(function(x){var nm=niceName(x.c),k=kindOf(x.c);(g[nm]=g[nm]||{name:nm,kind:k,items:[]}).items.push(x)});
   return Object.keys(g).map(function(k){return g[k]})}
@@ -240,7 +241,7 @@ function renderDetail(p){
   if(champ)h+='<div class="gpi won" style="margin-bottom:10px"><span class="ic">'+ICON.tower.replace('<svg','<svg width="26"')+'</span><span>Studio Champion<em>Landed on the Control Tower'+(S.champion.date?' on '+esc(fmtDay(S.champion.date)):'')+'</em></span></div>';
   if(gs.length||gw.length){h+='<div class="prizes">'+
      gw.map(function(x){return'<div class="prize"><div class="pic" style="background:#A6E22E">'+ICON.brick+'</div><div class="tx"><b>'+esc(x.prize)+'</b><span>Final Boarding Call winner'+(x.d?' · '+esc(fmtDay(x.d)):'')+'</span></div></div>'}).join('')+
-     gs.map(function(g){var x=g.items.length;return'<div class="prize"><div class="pic" style="background:'+(BG[g.kind]||'#fff')+'">'+picOf(g.kind)+(x>1?'<span class="x">&times;'+x+'</span>':'')+'</div><div class="tx"><b>'+esc(g.name)+'</b><span>'+g.items.map(howWon).join('<br>')+'</span></div></div>'}).join('')+'</div>';
+     gs.map(function(g){var x=g.items.length;return'<div class="prize"><div class="pic" style="background:'+(BG[g.kind]||'#fff')+'">'+picOf(g.kind)+(x>1?'<span class="x">&times;'+x+'</span>':'')+'</div><div class="tx"><b>'+esc(g.name)+'</b><span>'+g.items.map(function(x){return howWon(x,p)}).join('<br>')+'</span></div></div>'}).join('')+'</div>';
      if(gs.some(function(g){return g.kind==='coffee'}))h+='<p class="none" style="font-size:13px;margin-top:10px;opacity:.75">Coffee cards cover two. Take someone you don\'t usually get coffee with.</p>';}
   else if(!champ)h+='<p class="none">'+(started?'No prizes on this trip yet, but your raffle tickets are still in the drawing below.':'Nothing yet. Pick your name at the next game day and roll for prizes.')+'</p>';
   h+='</div>';
